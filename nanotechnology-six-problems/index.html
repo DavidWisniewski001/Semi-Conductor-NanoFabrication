@@ -1,0 +1,1328 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Nanotechnology in six problems</title><meta name="claude:search" content="An interactive physics lesson in six problems about the nanoscale: cutting a gold cube, Moore's laws, a one-atom wire, glowing quantum dots, building atom by atom and a DNA probe. Each problem has a drawn machine with sliders, live worked steps, a plot and two questions. Ruby and gold on white."><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#120c0e);--ink:light-dark(#1d1215,#f1e8e6);--soft:light-dark(#65565a,#b5a6a8);--rule:light-dark(#ddd3d1,#3d3033);--band:light-dark(#7d0f2c,#4c0a1c);--accent:light-dark(#a5163b,#f0829d);--good:light-dark(#7a5600,#e8bf55);--wash:light-dark(#faf5ec,#1f1712)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Alegreya Sans",Candara,"Gill Sans",sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+sup,sub{line-height:0}
+h1,h2,h3{font-family:Alegreya,Constantia,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 .75em;max-width:66ch}
+.in{max-width:1180px;margin:auto;padding:0 max(16px,4vw)}
+header{background:var(--band);color:#fff;padding:clamp(28px,5vw,60px) 0 clamp(24px,4vw,44px)}
+header .in{display:grid;gap:28px 56px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+h1{font-size:clamp(34px,5vw,54px);font-weight:700;margin-bottom:.4em}
+header p{color:#fbe9e6}header .src{font-size:16px;color:#f3cfd2;margin:0}
+.scale h2{font:700 17px "Alegreya Sans",sans-serif;margin-bottom:10px}
+.scale .rows{position:relative;padding-top:24px;background:repeating-linear-gradient(90deg,#ffffff2e 0 1px,transparent 1px calc(100%/6))}
+.scale .zone{position:absolute;inset:0 auto 0 16.667%;width:33.333%;background:#e3ab2d33;border-inline:1px solid #f2c14f;font-size:14px;color:#ffe3a0;padding:2px 6px;white-space:nowrap}
+.scale .row{position:relative;height:36px}
+.scale .row i{position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:#f2c14f;translate:-50% 0}
+.scale .row span{position:absolute;top:5px;font-size:16px;white-space:nowrap}
+.scale .row b{font-variant-numeric:lining-nums tabular-nums}
+.scale .foot{font-size:14px;margin:10px 0 0;color:#f3cfd2}
+nav{border-bottom:1px solid var(--rule)}
+nav ol{display:flex;gap:4px 24px;margin:0;padding-block:6px;list-style:none;overflow-x:auto}
+nav li{flex:none}nav a{display:block;padding:10px 0;color:var(--accent);text-underline-offset:4px}
+section{padding:clamp(36px,5vw,68px) 0 clamp(20px,3vw,36px);border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(27px,3.4vw,40px);max-width:24ch}
+.ref{font-size:15px;color:var(--soft);margin:10px 0 16px}
+.opt,button{-webkit-tap-highlight-color:transparent}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px 56px;margin-bottom:26px}
+h3{font-size:22px;margin-bottom:.5em}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px;max-width:60ch}legend h3{margin-bottom:.25em}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;cursor:pointer;border-top:1px solid var(--rule)}
+.opt input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
+.ans{min-height:1.5em;margin:8px 0 0}.ans b{color:var(--accent)}.ans[data-right=true] b{color:var(--good)}
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--fig);border:1px solid var(--rule)}
+.fig{padding:10px 8px;align-self:center}
+.side{padding:22px 24px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ctl output{font-weight:700;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--accent);cursor:pointer;touch-action:pan-y}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:start}
+button:hover{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.say{background:var(--wash);border:1px solid var(--rule);border-top:0;padding:12px 24px;margin:0;max-width:none;min-height:52px}
+.under{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 56px;margin:20px 0 34px}
+table{border-collapse:collapse;width:100%;align-self:start}
+th,td{padding:8px 0 8px 12px;border-bottom:1px solid var(--rule);text-align:end;font-variant-numeric:lining-nums tabular-nums;vertical-align:baseline}
+th:first-child,td:first-child{text-align:start;padding-left:0;font-weight:400}
+thead th{font-size:15px;color:var(--soft);font-weight:400}
+.now{font-weight:700}tr[data-dir=up] .now::after{content:" ▲";color:var(--accent);font-size:12px}tr[data-dir=down] .now::after{content:" ▼";color:var(--accent);font-size:12px}
+.start{color:var(--soft)}
+.key h3{font-size:18px}.key ul{margin:0;padding-left:18px;font-size:16px}.key li{margin-bottom:5px}
+.why{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 56px}
+.eq{font-family:Alegreya,Georgia,serif;font-size:23px;padding:10px 0 14px;display:flex;flex-wrap:wrap;gap:4px 36px}.eq span{white-space:nowrap}
+.work{list-style:none;margin:0 0 20px;padding:0}.work li{padding:7px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px}.frac span:first-child{border-bottom:1px solid;padding:0 4px 1px}
+.plot svg{display:block;max-width:100%}.plot text{font:14px "Alegreya Sans",sans-serif;fill:var(--soft)}.plot .tag{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.plot path{fill:none}.plot .grid{stroke:var(--rule)}.plot .line{stroke:var(--ink);stroke-width:2}.plot .dim{stroke:var(--soft);stroke-dasharray:5 4}.plot .ref{stroke:var(--gold);stroke-width:1.5}
+.plot .here{fill:var(--accent);stroke:var(--bg);stroke-width:2}.plot .begin{fill:var(--bg);stroke:var(--accent);stroke-width:2}.plot .seen{fill:var(--accent);opacity:.55}
+.caveats{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 56px;margin:26px 0 30px;padding-top:22px;border-top:1px solid var(--rule)}
+.caveats p{font-size:17px}
+.recap{margin:26px 0 0;font-size:19px}
+footer{padding:28px 0 60px;color:var(--soft);font-size:16px}
+@media(max-width:860px){header .in,.top,.lab,.under,.why,.caveats{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--rule)}.lab{margin-inline:calc(-1*max(16px,4vw));border-inline:0}.fig{overflow:hidden;padding:4px 0}.say{margin-inline:calc(-1*max(16px,4vw));border-inline:0;padding-inline:max(16px,4vw)}}
+@media(max-width:480px){.fig .iso-svg{width:112%;margin-left:-6%}table{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+
+:root{--fig:light-dark(#faf8f5,#181113);--ruby:light-dark(#a5163b,#e0466c);--gold:light-dark(#dba520,#c9961f)}
+.iso.fig{--anatomy-page:light-dark(#f2f2ef,#0b0b0b);--anatomy-card:var(--fig);--anatomy-text:light-dark(#57575a,#a3a3a3);--anatomy-strong:light-dark(#18181a,#e6e6e6);--anatomy-muted:light-dark(#8c8c90,#6e6e6e);--anatomy-paper:var(--fig);--anatomy-face:light-dark(#ffffff,#1b1b1b);--anatomy-top:light-dark(#ffffff,#1c1c1c);--anatomy-shade-0:light-dark(#dcdcd9,#0f0f0f);--anatomy-shade-1:light-dark(#e5e5e2,#121212);--anatomy-shade-2:light-dark(#ededea,#151515);--anatomy-shade-3:light-dark(#f4f4f1,#181818);--anatomy-lit-top:light-dark(#ffffff,#262626);--anatomy-lit-shade:light-dark(#eeeeeb,#1d1d1d);--anatomy-hi:light-dark(#26262a,#d4d4d4);--anatomy-mid:light-dark(#8a8a8f,#6a6a6a);--anatomy-lo:light-dark(#b4b4b8,#3e3e3e);--anatomy-faint:light-dark(#d4d4d6,#2a2a2a);--anatomy-lit:light-dark(#000000,#ffffff);--anatomy-halo:light-dark(#8a8a80,#050505);--anatomy-dot:light-dark(#3a3a3e,#e6e6e6);--anatomy-red:light-dark(#e5484d,#ff6b6b);--anatomy-green:light-dark(#30a46c,#6be0a0);--anatomy-blue:light-dark(#3e63dd,#6b9bff);--anatomy-halo-opacity:.3;--anatomy-weight:.75px}
+.fig .au{--anatomy-top:light-dark(#f0c75a,#c4962c);--anatomy-shade-3:light-dark(#e0b03a,#a87c1c);--anatomy-shade-2:light-dark(#d09c24,#936a12);--anatomy-shade-1:light-dark(#bd8a17,#7e590b);--anatomy-shade-0:light-dark(#a9780c,#6b4a05);--anatomy-paper:light-dark(#bd8a17,#7e590b);--anatomy-hi:light-dark(#6b4a05,#f3d483);--anatomy-faint:light-dark(#6b4a05,#f3d483)}
+.fig .ruby{--anatomy-top:light-dark(#c4365d,#b02b50);--anatomy-shade-3:light-dark(#ad2249,#92193b);--anatomy-shade-2:light-dark(#99173b,#7a122f);--anatomy-shade-1:light-dark(#83102f,#610c23);--anatomy-shade-0:light-dark(#6d0a24,#4a0719);--anatomy-paper:light-dark(#83102f,#610c23);--anatomy-hi:light-dark(#4a0719,#f29ab1);--anatomy-faint:light-dark(#4a0719,#f29ab1)}
+.fig .few{--anatomy-top:light-dark(#b09886,#80705f);--anatomy-shade-3:light-dark(#9b8373,#6a594d);--anatomy-shade-2:light-dark(#8b7363,#5a4a40);--anatomy-shade-1:light-dark(#7b6455,#4b3d34);--anatomy-shade-0:light-dark(#6b5648,#3d3129);--anatomy-paper:light-dark(#7b6455,#4b3d34);--anatomy-hi:light-dark(#3d3129,#cdbbaa);--anatomy-faint:light-dark(#3d3129,#cdbbaa)}
+.fig .tint{--m:color-mix(in srgb,var(--c) var(--pw),var(--fig));--anatomy-top:color-mix(in srgb,var(--m) 78%,white);--anatomy-lit-top:color-mix(in srgb,var(--m) 78%,white);--anatomy-lit-shade:var(--m);--anatomy-shade-3:var(--m);--anatomy-shade-2:color-mix(in srgb,var(--m) 90%,black);--anatomy-shade-1:color-mix(in srgb,var(--m) 80%,black);--anatomy-shade-0:color-mix(in srgb,var(--m) 68%,black);--anatomy-paper:var(--m)}
+.fig .ball circle{stroke:none}.fig .ball .b0{fill:var(--b0,var(--anatomy-shade-0));stroke:var(--be,var(--anatomy-mid));stroke-width:.7}.fig .ball .b1{fill:var(--b1,var(--anatomy-shade-2))}.fig .ball .b2{fill:var(--b2,var(--anatomy-top))}
+.fig .ball.au{--b0:#b8860f;--b1:#dcae36;--b2:#f8dd8c;--be:#6b4a05}.fig .ball.ruby{--b0:#83102f;--b1:#ad2249;--b2:#e27391;--be:#4a0719}.fig .ball.few{--b0:#7b6455;--b1:#9b8373;--b2:#cbb7a7;--be:#3d3129}
+.fig .ball.carbon{--b0:light-dark(#55565c,#3a3b41);--b1:light-dark(#77787f,#5b5c64);--b2:light-dark(#b9bac0,#9a9ba4);--be:light-dark(#2b2c30,#8b8c94)}.fig .ball.live{--b0:#83102f;--b1:#b8244e;--b2:#ee8ba6;--be:#4a0719}
+.fig .qd .ball{--b0:color-mix(in srgb,var(--b) 72%,black);--b1:var(--b);--b2:color-mix(in srgb,var(--b) 35%,white);--be:color-mix(in srgb,var(--b) 45%,black)}.fig .qd.off .ball{--b0:color-mix(in srgb,var(--b) 25%,#55565c);--b1:color-mix(in srgb,var(--b) 25%,#7c7d84);--b2:#b0b1b8}
+.fig .glow{opacity:.2;filter:blur(12px);stroke:none}
+.fig .needle path{stroke:var(--ruby);stroke-width:2}.fig .cutwire path{stroke-width:1.4}
+.fig .iso-face-text{font-weight:600}
+.fig .iso-halo{filter:blur(7px)}</style></head><body>
+<header><div class="in"><div><h1>Nanotechnology in six problems</h1><p>Each problem starts from a claim in Mark and Daniel Ratner’s <cite>Nanotechnology: A Gentle Introduction to the Next Big Idea</cite> (2002). Answer the question, move the sliders on the machine, then read the law behind what you saw.</p><p class="src">The book has no end-of-chapter exercises, so these problems are made from the numbers it works out in the text. Anything added from outside the book is marked. Page numbers are those of the PDF.</p></div>
+<div class="scale"><h2>Sizes the book gives, in nanometers</h2><div class="rows"><div class="zone">nanoscale, 1 to 100 nm</div><div class="row"><i style="left:94.9828334056003%"></i><span style="right:calc(5.017166594399697% + 13px)">Human hair, <b>50,000</b></span></div><div class="row"><i style="left:83.33333333333334%"></i><span style="right:calc(16.666666666666657% + 13px)">Smallest thing the eye can see, <b>10,000</b></span></div><div class="row"><i style="left:60.03433318879937%"></i><span style="right:calc(39.96566681120063% + 13px)">Shortest visible light, <b>400</b></span></div><div class="row"><i style="left:51.89905587178062%"></i><span style="right:calc(48.10094412821938% + 13px)">Chip feature, 2002, <b>130</b></span></div><div class="row"><i style="left:16.666666666666664%"></i><span style="left:calc(16.666666666666664% + 13px)">Carbon-60 molecule, <b>1</b></span></div><div class="row"><i style="left:0%"></i><span style="left:calc(0% + 13px)">One atom, <b>about 0.1</b></span></div></div><p class="foot">Each vertical line is ten times the one to its left. PDF pages 10, 12, 23 and 41.</p></div></div></header>
+<nav aria-label="Problems"><ol class="in"><li><a href="#cube">Cutting gold</a></li><li><a href="#moore">Moore’s laws</a></li><li><a href="#wire">A one-atom wire</a></li><li><a href="#dot">Glowing dots</a></li><li><a href="#build">Atom by atom</a></li><li><a href="#probe">A DNA probe</a></li></ol></nav>
+<main><section id="cube"><div class="in"><h2>Cut a gold cube until it stops being ordinary gold</h2><p class="ref">Chapter 2, “A Different Kind of Small”, PDF pages 14–15; surface area from Chapter 6, “Catalysts”, PDF page 82</p>
+<div class="top"><p>Start with a cube of gold 3 feet on a side. Slice it in half along its length, width and height, so one cube becomes eight. Do the same to every piece, again and again. How many rounds until the pieces are nanoscale, and what has changed by then?</p><fieldset><legend><h3>Predict first</h3>After one round of cuts, the gold weighs the same. What happens to its total surface area?</legend><label class="opt"><input type="radio" name="cube-predict" id="cube-predict-0" value="0">It stays the same</label><label class="opt"><input type="radio" name="cube-predict" id="cube-predict-1" value="1">It doubles</label><label class="opt"><input type="radio" name="cube-predict" id="cube-predict-2" value="2">It grows eightfold</label><p class="ans" id="cube-predict-a" aria-live="polite"></p></fieldset></div>
+<div class="lab"><div class="iso fig"><svg class="iso-svg" viewBox="0 0 640 430" role="img" aria-label="Gold on the table: one block, magnified more after each round. It turns ruby when the pieces reach 100 nm, and shows single atoms below 4 nm. Long scale: side of one piece, 1 m to 1 nm. The ruby strip is the nanoscale. Column: total surface area, one tick per doubling. Small dial beside the table: the weight. It never moves."><g class="base"></g><g class="live"></g></svg></div>
+<div class="side"><div class="ctl"><label for="cube-n"><span>Rounds of cuts, <i>n</i></span><output id="cube-n-v" for="cube-n"></output></label><input type="range" id="cube-n" min="0" max="29" step="1" value="2"></div><div class="ctl"><label for="cube-a0"><span>Side of the first cube, <i>a</i>₀</span><output id="cube-a0-v" for="cube-a0"></output></label><input type="range" id="cube-a0" min="-1" max="-0.03886378261277468" step="any" value="-0.03886378261277468"></div>
+<div class="btns"><button type="button" data-preset="a" id="cube-p-a">Two rounds (book)</button><button type="button" data-preset="b" id="cube-p-b">First nanoscale round</button><button type="button" data-preset="c" id="cube-p-c">Last whole pieces</button><button type="button" id="cube-reset">Reset to starting values</button></div></div></div>
+<p class="say" id="cube-say" aria-live="polite">Move a slider to see what changes.</p>
+<div class="under"><table><thead><tr><th scope="col">Result</th><th scope="col">Now</th><th scope="col">At the starting values</th></tr></thead><tbody><tr><td>Side of one piece</td><td class="now" id="cube-n-edge"></td><td class="start" id="cube-b-edge"></td></tr><tr><td>Number of pieces</td><td class="now" id="cube-n-pieces"></td><td class="start" id="cube-b-pieces"></td></tr><tr><td>Total surface area</td><td class="now" id="cube-n-area"></td><td class="start" id="cube-b-area"></td></tr><tr><td>Atoms on the surface</td><td class="now" id="cube-n-surface"></td><td class="start" id="cube-b-surface"></td></tr><tr><td>Total mass</td><td class="now" id="cube-n-mass"></td><td class="start" id="cube-b-mass"></td></tr></tbody></table>
+<div class="key"><h3>What the machine shows</h3><ul><li>Gold on the table: one block, magnified more after each round. It turns ruby when the pieces reach 100 nm, and shows single atoms below 4 nm.</li><li>Long scale: side of one piece, 1 m to 1 nm. The ruby strip is the nanoscale.</li><li>Column: total surface area, one tick per doubling.</li><li>Small dial beside the table: the weight. It never moves.</li></ul></div></div>
+<div class="why"><div><h3>The law behind it</h3><p>Halving a cube’s side cuts its volume by eight and its area by only four. Small things are therefore mostly surface, and surface is where chemistry happens. That is why the book says catalysts work best as nanoparticles.</p><div class='eq'><span><i>a</i> = <i>a</i>₀ / 2<sup><i>n</i></sup></span><span><i>S</i> = 6<i>a</i>₀² · 2<sup><i>n</i></sup></span></div><p><i>a</i> is the side of one piece, <i>a</i>₀ the side of the first cube, <i>n</i> the rounds of cuts and <i>S</i> the total surface area.</p><p>For most of the cuts nothing else changes. Then, below about 100 nm, the color shifts, and in the last few rounds a large share of the atoms are at a surface with neighbors missing.</p></div><div><h3>Worked with your values</h3><ol class="work" id="cube-work"></ol><h3>Share of atoms on the surface</h3><div class="plot" id="cube-plot" data-label="Share of atoms on the surface"></div></div></div>
+<div class="caveats"><div><h3>Where this model stops</h3><p>Atom counts assume a perfect cube with each gold atom filling a box 0.257 nm on a side (added, from gold’s density). The sliders stop at 1 nm, where the book says a solid gives way to loose atoms and small molecules. The book lists orange, purple, red and greenish gold, depending on particle size; the ruby here stands for all of them. Below about 2 nm gold loses that color (added), so those pieces are drawn brown.</p></div><div><h3>Checking the book</h3><p>The book rounds 18 inches to 50 cm and 9 inches to 25 cm. The exact values are 45.7 cm and 22.9 cm. It also says gold changes color because its energy steps grow as it shrinks. For gold particles the accepted cause is different: light makes the free electrons slosh together, an effect called a surface plasmon. The growing energy steps explain the dots in problem 4.</p></div></div>
+<fieldset><legend><h3>Check yourself</h3>A catalyst is ground from 1 mm grains to 10 nm grains, with the same total mass. How much more surface does it have?</legend><label class="opt"><input type="radio" name="cube-check" id="cube-check-0" value="0">100,000 times</label><label class="opt"><input type="radio" name="cube-check" id="cube-check-1" value="1">100 times</label><label class="opt"><input type="radio" name="cube-check" id="cube-check-2" value="2">10¹⁵ times</label><p class="ans" id="cube-check-a" aria-live="polite"></p></fieldset><p class="recap">Shrinking a thing changes the balance between its surface and its inside. Next: an industry that has been shrinking one thing on schedule for decades. <a href="#moore" style="color:var(--accent)">Moore’s laws</a></p></div></section>
+<section id="moore"><div class="in"><h2>Fit a thousand transistors where one used to be</h2><p class="ref">Chapter 2, “Some Nano Challenges”, and Figure 2.4, PDF pages 19–20</p>
+<div class="top"><p>The space one transistor needs halves every 18 months. The cost of the factory doubles every 36 months. Start in 1995 with 350 nm features, the first point on the book’s chart. What fits in the space of one 1995 transistor 15 years later, and what does the factory cost?</p><fieldset><legend><h3>Predict first</h3>After 15 years, about how many transistors fit where one did?</legend><label class="opt"><input type="radio" name="moore-predict" id="moore-predict-0" value="0">10</label><label class="opt"><input type="radio" name="moore-predict" id="moore-predict-1" value="1">100</label><label class="opt"><input type="radio" name="moore-predict" id="moore-predict-2" value="2">1,000</label><p class="ans" id="moore-predict-a" aria-live="polite"></p></fieldset></div>
+<div class="lab"><div class="iso fig"><svg class="iso-svg" viewBox="0 0 640 430" role="img" aria-label="Gold square: the space one 1995 transistor filled, now divided among its successors. Each ruby bar is one gate; past 16 a side only the grid is drawn. Coins: the cost of the factory, one coin for each $2 billion. Long scale: the year. Column: feature size, falling from 350 nm. The ruby strip starts at 100 nm."><g class="base"></g><g class="live"></g></svg></div>
+<div class="side"><div class="ctl"><label for="moore-t"><span>Years after 1995, <i>t</i></span><output id="moore-t-v" for="moore-t"></output></label><input type="range" id="moore-t" min="0" max="18" step="0.5" value="15"></div><div class="ctl"><label for="moore-p"><span>Months for the area to halve, <i>T</i></span><output id="moore-p-v" for="moore-p"></output></label><input type="range" id="moore-p" min="18" max="36" step="1" value="18"></div>
+<div class="btns"><button type="button" data-preset="a" id="moore-p-a">15 years at 18 months (book)</button><button type="button" data-preset="b" id="moore-p-b">Rate the chart shows</button><button type="button" id="moore-reset">Reset to starting values</button></div></div></div>
+<p class="say" id="moore-say" aria-live="polite">Move a slider to see what changes.</p>
+<div class="under"><table><thead><tr><th scope="col">Result</th><th scope="col">Now</th><th scope="col">At the starting values</th></tr></thead><tbody><tr><td>Transistors in the old space</td><td class="now" id="moore-n-count"></td><td class="start" id="moore-b-count"></td></tr><tr><td>Feature size</td><td class="now" id="moore-n-feature"></td><td class="start" id="moore-b-feature"></td></tr><tr><td>Factory cost</td><td class="now" id="moore-n-cost"></td><td class="start" id="moore-b-cost"></td></tr><tr><td>Year</td><td class="now" id="moore-n-year"></td><td class="start" id="moore-b-year"></td></tr></tbody></table>
+<div class="key"><h3>What the machine shows</h3><ul><li>Gold square: the space one 1995 transistor filled, now divided among its successors. Each ruby bar is one gate; past 16 a side only the grid is drawn.</li><li>Coins: the cost of the factory, one coin for each $2 billion.</li><li>Long scale: the year.</li><li>Column: feature size, falling from 350 nm. The ruby strip starts at 100 nm.</li></ul></div></div>
+<div class="why"><div><h3>The law behind it</h3><p>Anything that doubles at a steady interval grows as a power of two. Both of Moore’s laws have that form. The second runs at half the speed.</p><div class='eq'><span><i>N</i> = 2<sup>12<i>t</i>/<i>T</i></sup></span><span><i>L</i> = 350 nm / √<i>N</i></span><span><i>C</i> = <i>C</i>₀ · √<i>N</i></span></div><p><i>N</i> is the number of transistors in the old space, <i>t</i> the years, <i>T</i> the months per halving, <i>L</i> the feature size, <i>C</i> the factory cost and <i>C</i>₀ its cost in 1995, about $2 billion read off the chart.</p><p>Halving an area shrinks its side by only √2, so features halve every two generations. That is also when the factory cost doubles.</p></div><div><h3>Worked with your values</h3><ol class="work" id="moore-work"></ol><h3>Feature size by year</h3><div class="plot" id="moore-plot" data-label="Feature size by year"></div></div></div>
+<div class="caveats"><div><h3>Where this model stops</h3><p>These are trends in past data, not laws of nature. The book expects trouble near 50 nm around 2010, when features reach sizes where material properties shift and electrons start to leak. The model knows nothing about that and keeps halving.</p></div><div><h3>Checking the book</h3><p>The text and the chart disagree. Figure 2.4 goes from 350 nm in 1995 to about 100 nm in 2003 and 50 nm in 2010. That is one area halving every 27 to 32 months, not every 18. Press “Rate the chart shows” to follow the drawn curve. The ruby dots on the plot are read off the book’s chart by eye.</p></div></div>
+<fieldset><legend><h3>Check yourself</h3>Another process halves its area every 24 months. How long until 64 fit where one did?</legend><label class="opt"><input type="radio" name="moore-check" id="moore-check-0" value="0">6 years</label><label class="opt"><input type="radio" name="moore-check" id="moore-check-1" value="1">12 years</label><label class="opt"><input type="radio" name="moore-check" id="moore-check-2" value="2">128 years</label><p class="ans" id="moore-check-a" aria-live="polite"></p></fieldset><p class="recap">Steady halving drives chips into the nanoscale. Next: what happens to a wire when it gets there. <a href="#wire" style="color:var(--accent)">A one-atom wire</a></p></div></section>
+<section id="wire"><div class="in"><h2>Thin a wire until Ohm’s law needs help</h2><p class="ref">Chapter 1, PDF page 11, and Chapter 3, “Electrical Conduction and Ohm’s Law”, PDF pages 32–33</p>
+<div class="top"><p>The book says a nanoscale wire need not obey Ohm’s law, because electrons cannot flow like a river through a wire one atom wide. Take a square gold wire 130 nm wide, the chip feature size it gives for 2002. Thin it to one atom. When does the everyday formula stop working?</p><fieldset><legend><h3>Predict first</h3>A gold wire is one atom wide and 10 nm long. You make it ten times shorter. What happens to its resistance?</legend><label class="opt"><input type="radio" name="wire-predict" id="wire-predict-0" value="0">It falls to a tenth</label><label class="opt"><input type="radio" name="wire-predict" id="wire-predict-1" value="1">It drops by less than a fifth</label><label class="opt"><input type="radio" name="wire-predict" id="wire-predict-2" value="2">It rises</label><p class="ans" id="wire-predict-a" aria-live="polite"></p></fieldset></div>
+<div class="lab"><div class="iso fig"><svg class="iso-svg" viewBox="0 0 640 430" role="img" aria-label="Wire between the clamps: thickness and length are drawn on a compressed scale. Below 1.2 nm it becomes a row of atoms. Meter: current. Each long mark is ten times the one before. Knob behind the wire: voltage. Column: share of the resistance that comes from the ends."><g class="base"></g><g class="live"></g></svg></div>
+<div class="side"><div class="ctl"><label for="wire-d"><span>Wire width, <i>d</i></span><output id="wire-d-v" for="wire-d"></output></label><input type="range" id="wire-d" min="-0.5376020021010439" max="2.113943352306837" step="any" value="2.113943352306837"></div><div class="ctl"><label for="wire-l"><span>Wire length, <i>L</i></span><output id="wire-l-v" for="wire-l"></output></label><input type="range" id="wire-l" min="0" max="3" step="any" value="3"></div><div class="ctl"><label for="wire-v"><span>Voltage, <i>V</i></span><output id="wire-v-v" for="wire-v"></output></label><input type="range" id="wire-v" min="1" max="100" step="1" value="10"></div>
+<div class="btns"><button type="button" data-preset="a" id="wire-p-a">2002 chip line (book width)</button><button type="button" data-preset="b" id="wire-p-b">One atom wide</button><button type="button" id="wire-reset">Reset to starting values</button></div></div></div>
+<p class="say" id="wire-say" aria-live="polite">Move a slider to see what changes.</p>
+<div class="under"><table><thead><tr><th scope="col">Result</th><th scope="col">Now</th><th scope="col">At the starting values</th></tr></thead><tbody><tr><td>Resistance</td><td class="now" id="wire-n-r"></td><td class="start" id="wire-b-r"></td></tr><tr><td>Everyday formula alone</td><td class="now" id="wire-n-ohm"></td><td class="start" id="wire-b-ohm"></td></tr><tr><td>Resistance from the ends</td><td class="now" id="wire-n-share"></td><td class="start" id="wire-b-share"></td></tr><tr><td>Lanes open to electrons</td><td class="now" id="wire-n-lanes"></td><td class="start" id="wire-b-lanes"></td></tr><tr><td>Current</td><td class="now" id="wire-n-i"></td><td class="start" id="wire-b-i"></td></tr><tr><td>Electrons per second</td><td class="now" id="wire-n-perSecond"></td><td class="start" id="wire-b-perSecond"></td></tr></tbody></table>
+<div class="key"><h3>What the machine shows</h3><ul><li>Wire between the clamps: thickness and length are drawn on a compressed scale. Below 1.2 nm it becomes a row of atoms.</li><li>Meter: current. Each long mark is ten times the one before.</li><li>Knob behind the wire: voltage.</li><li>Column: share of the resistance that comes from the ends.</li></ul></div></div>
+<div class="why"><div><h3>The law behind it</h3><p>Current is still voltage divided by resistance. What changes is where the resistance comes from.</p><div class='eq'><span><i>V</i> = <i>IR</i></span><span><i>R</i> ≈ ρ<i>L</i>/<i>d</i>² + (<i>h</i>/2<i>e</i>²)/<i>M</i></span></div><p>The first term is the everyday one: electrons bump along a wire of length <i>L</i>, width <i>d</i> and resistivity ρ. The second is the price of entry. Electrons are waves, so only a whole number of lanes <i>M</i> fits across the wire. Each lane has a fixed resistance that no shortening removes, <i>h</i>/2<i>e</i>² = 12.9 kΩ, where <i>h</i> is Planck’s constant and <i>e</i> the electron’s charge.</p><p>In a thick wire <i>M</i> is huge and the second term vanishes. At one atom, <i>M</i> = 1.</p></div><div><h3>Worked with your values</h3><ol class="work" id="wire-work"></ol><h3>Resistance against length, at your width</h3><div class="plot" id="wire-plot" data-label="Resistance against length, at your width"></div></div></div>
+<div class="caveats"><div><h3>Where this model stops</h3><p>The book gives this idea without numbers. The gold values (ρ = 24.4 Ω·nm, lanes from <i>M</i> ≈ <i>k</i>²<i>d</i>²/4π with <i>k</i> = 12 per nm), the starting length and the starting voltage are added. Adding the two terms is an estimate. Real thin wires resist more, because electrons also scatter off the sides, and gold chains one atom wide have been pulled only a few atoms long.</p></div><div><h3>Checking the book</h3><p>“Ohm’s law fails” needs care. At small voltages a one-atom contact still has current proportional to voltage. What fails is the rule engineers pair with it, that resistance scales as length over area.</p></div></div>
+<fieldset><legend><h3>Check yourself</h3>A very short gold contact widens from one lane to three. Roughly what is its resistance now?</legend><label class="opt"><input type="radio" name="wire-check" id="wire-check-0" value="0">12.9 kΩ, unchanged</label><label class="opt"><input type="radio" name="wire-check" id="wire-check-1" value="1">4.3 kΩ</label><label class="opt"><input type="radio" name="wire-check" id="wire-check-2" value="2">1.4 kΩ</label><p class="ans" id="wire-check-a" aria-live="polite"></p></fieldset><p class="recap">In a narrow wire, electron waves only fit in whole numbers. Next: trap them in all three directions and the energy itself comes in steps. <a href="#dot" style="color:var(--accent)">Glowing dots</a></p></div></section>
+<section id="dot"><div class="in"><h2>Choose a color by choosing a size</h2><p class="ref">Chapter 3, “Optics”, PDF pages 34–35, and Chapter 8, “Nanoluminescent Tags”, PDF pages 102–103</p>
+<div class="top"><p>The book compares small particles to small bells: the smaller the bell, the higher the note. Biologists use this to tag cells with quantum dots whose color is set by size, all lit by one lamp. Which size glows which color, and which lamp can light them all?</p><fieldset><legend><h3>Predict first</h3>Two dots are made of the same material. The smaller one glows…</legend><label class="opt"><input type="radio" name="dot-predict" id="dot-predict-0" value="0">redder</label><label class="opt"><input type="radio" name="dot-predict" id="dot-predict-1" value="1">bluer</label><label class="opt"><input type="radio" name="dot-predict" id="dot-predict-2" value="2">the same color</label><p class="ans" id="dot-predict-a" aria-live="polite"></p></fieldset></div>
+<div class="lab"><div class="iso fig"><svg class="iso-svg" viewBox="0 0 640 430" role="img" aria-label="Ball in the caliper: the dot you chose, enlarged about ten million times. Gray means it cannot absorb the lamp’s light. Vials: dots of 2 to 7 nm under the same lamp. The one nearest your size is outlined. Column: photon energy from 1.7 to 3.5 eV, one sleeve for the lamp and one for the dot."><g class="base"></g><g class="live"></g></svg></div>
+<div class="side"><div class="ctl"><label for="dot-d"><span>Dot diameter, <i>D</i></span><output id="dot-d-v" for="dot-d"></output></label><input type="range" id="dot-d" min="2" max="7" step="0.1" value="4"></div><div class="ctl"><label for="dot-lamp"><span>Lamp wavelength, λ<sub>lamp</sub></span><output id="dot-lamp-v" for="dot-lamp"></output></label><input type="range" id="dot-lamp" min="365" max="650" step="5" value="400"></div>
+<div class="btns"><button type="button" data-preset="a" id="dot-p-a">4 nm dot, violet lamp</button><button type="button" data-preset="b" id="dot-p-b">Green lamp</button><button type="button" id="dot-reset">Reset to starting values</button></div></div></div>
+<p class="say" id="dot-say" aria-live="polite">Move a slider to see what changes.</p>
+<div class="under"><table><thead><tr><th scope="col">Result</th><th scope="col">Now</th><th scope="col">At the starting values</th></tr></thead><tbody><tr><td>Wavelength of the dot’s light</td><td class="now" id="dot-n-wave"></td><td class="start" id="dot-b-wave"></td></tr><tr><td>Energy step of the dot</td><td class="now" id="dot-n-energy"></td><td class="start" id="dot-b-energy"></td></tr><tr><td>Extra energy from being small</td><td class="now" id="dot-n-extra"></td><td class="start" id="dot-b-extra"></td></tr><tr><td>Energy of a lamp photon</td><td class="now" id="dot-n-lampE"></td><td class="start" id="dot-b-lampE"></td></tr><tr><td>Does it glow?</td><td class="now" id="dot-n-glows"></td><td class="start" id="dot-b-glows"></td></tr></tbody></table>
+<div class="key"><h3>What the machine shows</h3><ul><li>Ball in the caliper: the dot you chose, enlarged about ten million times. Gray means it cannot absorb the lamp’s light.</li><li>Vials: dots of 2 to 7 nm under the same lamp. The one nearest your size is outlined.</li><li>Column: photon energy from 1.7 to 3.5 eV, one sleeve for the lamp and one for the dot.</li></ul></div></div>
+<div class="why"><div><h3>The law behind it</h3><p>An electron confined to a small space can only hold certain energies. The tighter the space, the wider the steps. When it drops a step it gives off one photon with exactly that energy.</p><div class='eq'><span><i>E</i> = <i>hc</i>/λ ≈ 1240 eV·nm / λ</span></div><p><i>E</i> is the energy step, λ the wavelength of the light, <i>h</i> Planck’s constant and <i>c</i> the speed of light. In a large lump of this material the step is 1.74 eV. Everything above that comes from size.</p><p>To light a dot, one lamp photon must carry at least the dot’s energy step. A violet lamp therefore lights every size at once, and each still answers in its own color.</p></div><div><h3>Worked with your values</h3><ol class="work" id="dot-work"></ol><h3>Wavelength against diameter</h3><div class="plot" id="dot-plot" data-label="Wavelength against diameter"></div></div></div>
+<div class="caveats"><div><h3>Where this model stops</h3><p>The book gives no numbers here. The dots are cadmium selenide, using the size curve measured by Yu and co-workers (<i>Chemistry of Materials</i>, 2003), all added. The curve is for absorbed light; the glow is really slightly redder. Colors on a screen are approximate.</p></div><div><h3>Checking the book</h3><p>The book lights two groups with one lamp by choosing sizes whose frequencies are even multiples of each other. That is not needed: any lamp photon with more energy than the dot’s step will do. It also says the dots can be made of nontoxic material. The ones here contain cadmium, which is toxic, and are sealed in a shell for use in cells.</p></div></div>
+<fieldset><legend><h3>Check yourself</h3>You have blue dots (step 2.7 eV) and red dots (1.9 eV) but only a 500 nm lamp (2.5 eV). What glows?</legend><label class="opt"><input type="radio" name="dot-check" id="dot-check-0" value="0">Both</label><label class="opt"><input type="radio" name="dot-check" id="dot-check-1" value="1">Only the red dots</label><label class="opt"><input type="radio" name="dot-check" id="dot-check-2" value="2">Only the blue dots</label><p class="ans" id="dot-check-a" aria-live="polite"></p></fieldset><p class="recap">Size is now a design choice, if you can make particles to order. Next: why nobody makes them one atom at a time. <a href="#build" style="color:var(--accent)">Atom by atom</a></p></div></section>
+<section id="build"><div class="in"><h2>Build a handful of matter one atom at a time</h2><p class="ref">Chapter 4, “Nanobricks and Building Blocks”, PDF page 51</p>
+<div class="top"><p>A few ounces of material holds about 6 × 10²³ atoms. A machine places a million atoms every second. How long does the job take, and how many machines would finish it in a day?</p><fieldset><legend><h3>Predict first</h3>One machine places a million atoms a second. How long for 6 × 10²³ atoms?</legend><label class="opt"><input type="radio" name="build-predict" id="build-predict-0" value="0">About 19 thousand years</label><label class="opt"><input type="radio" name="build-predict" id="build-predict-1" value="1">About 19 million years</label><label class="opt"><input type="radio" name="build-predict" id="build-predict-2" value="2">About 19 billion years</label><p class="ans" id="build-predict-a" aria-live="polite"></p></fieldset></div>
+<div class="lab"><div class="iso fig"><svg class="iso-svg" viewBox="0 0 640 430" role="img" aria-label="Tip: sets one atom, shown in ruby, at a slow speed for show. Pile: grows with the number of atoms to place, on a compressed scale. Rack of pegs: one peg for 1 machine, then one more for every tenfold. Column: time to finish. The marks are 1 second, 1 day, 1 year, 80 years and the age of the universe."><g class="base"></g><g class="live"></g></svg></div>
+<div class="side"><div class="ctl"><label for="build-rate"><span>Atoms per second, each machine, <i>r</i></span><output id="build-rate-v" for="build-rate"></output></label><input type="range" id="build-rate" min="0" max="15" step="1" value="6"></div><div class="ctl"><label for="build-machines"><span>Machines, <i>m</i></span><output id="build-machines-v" for="build-machines"></output></label><input type="range" id="build-machines" min="0" max="15" step="0.1" value="0"></div><div class="ctl"><label for="build-moles"><span>Atoms to place, <i>N</i></span><output id="build-moles-v" for="build-moles"></output></label><input type="range" id="build-moles" min="-15" max="2" step="1" value="0"></div>
+<div class="btns"><button type="button" data-preset="a" id="build-p-a">A million a second (book)</button><button type="button" data-preset="b" id="build-p-b">A billion a second</button><button type="button" data-preset="c" id="build-p-c">Done in a day</button><button type="button" id="build-reset">Reset to starting values</button></div></div></div>
+<p class="say" id="build-say" aria-live="polite">Move a slider to see what changes.</p>
+<div class="under"><table><thead><tr><th scope="col">Result</th><th scope="col">Now</th><th scope="col">At the starting values</th></tr></thead><tbody><tr><td>Time to finish</td><td class="now" id="build-n-seconds"></td><td class="start" id="build-b-seconds"></td></tr><tr><td>Multiple of the universe’s age</td><td class="now" id="build-n-age"></td><td class="start" id="build-b-age"></td></tr><tr><td>Atoms to place</td><td class="now" id="build-n-atoms"></td><td class="start" id="build-b-atoms"></td></tr><tr><td>Machines to finish in a day</td><td class="now" id="build-n-forADay"></td><td class="start" id="build-b-forADay"></td></tr></tbody></table>
+<div class="key"><h3>What the machine shows</h3><ul><li>Tip: sets one atom, shown in ruby, at a slow speed for show.</li><li>Pile: grows with the number of atoms to place, on a compressed scale.</li><li>Rack of pegs: one peg for 1 machine, then one more for every tenfold.</li><li>Column: time to finish. The marks are 1 second, 1 day, 1 year, 80 years and the age of the universe.</li></ul></div></div>
+<div class="why"><div><h3>The law behind it</h3><p>This is a rate problem: work divided by speed. What makes it hopeless is the size of the numerator.</p><div class='eq'><span><i>t</i> = <i>N</i> / (<i>r</i> · <i>m</i>)</span></div><p><i>t</i> is the time, <i>N</i> the number of atoms, <i>r</i> the atoms each machine places per second and <i>m</i> the number of machines.</p><p>Faster tips help tenfold at a time, but you need ten trillion-fold. Only working in parallel gets there. In self-assembly, which the book calls probably the most important way to make nanostructures, every molecule finds its own place at the same moment, so in effect <i>m</i> is as large as <i>N</i>.</p></div><div><h3>Worked with your values</h3><ol class="work" id="build-work"></ol><h3>Time against number of machines</h3><div class="plot" id="build-plot" data-label="Time against number of machines"></div></div></div>
+<div class="caveats"><div><h3>Where this model stops</h3><p>The count is 6.022 × 10²³, the number of atoms in 12 grams of carbon. The model ignores time to fetch atoms, mistakes and repairs, all of which make it slower. The age of the universe, 13.8 billion years, is added.</p></div><div><h3>Checking the book</h3><p>The book quotes 19 million years, then says a million atoms a second would still take 6 × 10¹⁷ seconds. That second number is right, and it equals 19 billion years. The 19 million figure needs a billion atoms a second. The two sentences describe rates a thousand times apart. Press “A billion a second” to see it.</p></div></div>
+<fieldset><legend><h3>Check yourself</h3>A million machines each place a billion atoms a second. How long for 6 × 10²³ atoms?</legend><label class="opt"><input type="radio" name="build-check" id="build-check-0" value="0">About 19 days</label><label class="opt"><input type="radio" name="build-check" id="build-check-1" value="1">About 19 years</label><label class="opt"><input type="radio" name="build-check" id="build-check-2" value="2">About 19,000 years</label><p class="ans" id="build-check-a" aria-live="polite"></p></fieldset><p class="recap">Matter has to build itself. It can, because some molecules recognize each other. Next: the best-known pair of all. <a href="#probe" style="color:var(--accent)">A DNA probe</a></p></div></section>
+<section id="probe"><div class="in"><h2>Find one strand of DNA among billions</h2><p class="ref">Chapter 7, “Biosensors”, PDF pages 90–92</p>
+<div class="top"><p>DNA has four letters. A pairs only with T, and C only with G. To detect a germ, make a short strand that pairs with a piece of its DNA. How long must it be so that random DNA doesn’t set it off by chance? The book works out 6 letters and 15.</p><fieldset><legend><h3>Predict first</h3>You lengthen the probe from 6 letters to 7. How many different strands are possible now?</legend><label class="opt"><input type="radio" name="probe-predict" id="probe-predict-0" value="0">Four more</label><label class="opt"><input type="radio" name="probe-predict" id="probe-predict-1" value="1">Twice as many</label><label class="opt"><input type="radio" name="probe-predict" id="probe-predict-2" value="2">Four times as many</label><p class="ans" id="probe-predict-a" aria-live="polite"></p></fieldset></div>
+<div class="lab"><div class="iso fig"><svg class="iso-svg" viewBox="0 0 640 430" role="img" aria-label="Lower comb: the probe. Upper comb: a strand from the sample. Partner letters have teeth that fill the gap exactly. A wrong letter, in ruby, props the combs apart. Vial of gold dots: ruby when the dots are apart, blue when a match draws them together. Column: false matches expected, on a tenfold scale."><g class="base"></g><g class="live"></g></svg></div>
+<div class="side"><div class="ctl"><label for="probe-n"><span>Probe length, <i>n</i></span><output id="probe-n-v" for="probe-n"></output></label><input type="range" id="probe-n" min="1" max="15" step="1" value="6"></div><div class="ctl"><label for="probe-tested"><span>Random strands in the sample, <i>N</i></span><output id="probe-tested-v" for="probe-tested"></output></label><input type="range" id="probe-tested" min="0" max="10" step="1" value="0"></div><div class="ctl"><label for="probe-wrong"><span>Wrong letters in the sample strand</span><output id="probe-wrong-v" for="probe-wrong"></output></label><input type="range" id="probe-wrong" min="0" max="3" step="1" value="0"></div>
+<div class="btns"><button type="button" data-preset="a" id="probe-p-a">6 letters (book)</button><button type="button" data-preset="b" id="probe-p-b">15 letters (book)</button><button type="button" data-preset="c" id="probe-p-c">The book’s CGCGTTC</button><button type="button" id="probe-reset">Reset to starting values</button></div></div></div>
+<p class="say" id="probe-say" aria-live="polite">Move a slider to see what changes.</p>
+<div class="under"><table><thead><tr><th scope="col">Result</th><th scope="col">Now</th><th scope="col">At the starting values</th></tr></thead><tbody><tr><td>Possible strands</td><td class="now" id="probe-n-combos"></td><td class="start" id="probe-b-combos"></td></tr><tr><td>Chance one random strand matches</td><td class="now" id="probe-n-chance"></td><td class="start" id="probe-b-chance"></td></tr><tr><td>False matches expected</td><td class="now" id="probe-n-expected"></td><td class="start" id="probe-b-expected"></td></tr><tr><td>Mass of the paired letters</td><td class="now" id="probe-n-mass"></td><td class="start" id="probe-b-mass"></td></tr><tr><td>Does this strand bind?</td><td class="now" id="probe-n-binds"></td><td class="start" id="probe-b-binds"></td></tr></tbody></table>
+<div class="key"><h3>What the machine shows</h3><ul><li>Lower comb: the probe. Upper comb: a strand from the sample. Partner letters have teeth that fill the gap exactly.</li><li>A wrong letter, in ruby, props the combs apart.</li><li>Vial of gold dots: ruby when the dots are apart, blue when a match draws them together.</li><li>Column: false matches expected, on a tenfold scale.</li></ul></div></div>
+<div class="why"><div><h3>The law behind it</h3><p>Each letter multiplies the possibilities by four, so a slightly longer probe is enormously choosier.</p><div class='eq'><span><i>W</i> = 4<sup><i>n</i></sup></span><span><i>F</i> = <i>N</i> / 4<sup><i>n</i></sup></span></div><p><i>W</i> is the number of possible strands, <i>n</i> the probe length, <i>N</i> the random strands it meets and <i>F</i> the false matches to expect. The probe is safe when <i>F</i> is far below 1.</p><p>One pair weighs about 10⁻²¹ grams, too little to weigh. So the book’s sensor ties the strands to gold dots. When a match pulls the dots together, the whole liquid changes color.</p></div><div><h3>Worked with your values</h3><ol class="work" id="probe-work"></ol><h3>False matches against probe length</h3><div class="plot" id="probe-plot" data-label="False matches against probe length"></div></div></div>
+<div class="caveats"><div><h3>Where this model stops</h3><p>The model treats the sample as random letters and every match as all or nothing. Real genomes repeat themselves, and long strands with one wrong letter can still stick if the liquid is too cool. Test designers control temperature and salt for that reason. This lesson is for learning, not for designing a medical test.</p></div><div><h3>Checking the book</h3><p>The book says a probe of 10 to 15 letters can sense its target “without any errors”, and gives one chance in a billion for 15. The exact odds are 1 in 1,073,741,824 for each strand tested. With billions of strands in a sample, a few false matches are expected even at 15. Letters after the first seven are added.</p></div></div>
+<fieldset><legend><h3>Check yourself</h3>A 12-letter probe (16.8 million possible strands) meets a billion random strands. How many false matches should you expect?</legend><label class="opt"><input type="radio" name="probe-check" id="probe-check-0" value="0">None</label><label class="opt"><input type="radio" name="probe-check" id="probe-check-1" value="1">About 60</label><label class="opt"><input type="radio" name="probe-check" id="probe-check-2" value="2">About a billion</label><p class="ans" id="probe-check-a" aria-live="polite"></p></fieldset><p class="recap">That closes the loop: size changes what matter does, and recognition lets it assemble and sense by itself. The book goes on to solar cells, memories and molecular electronics in Chapter 9, none of which are covered here.</p></div></section></main>
+<script type="module">
+/* Drawing kit: Anatomy, github.com/wheresryan22/anatomy
+MIT License
+
+Copyright (c) 2026 Ryan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const kit = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}<\/style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}<\/style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}<\/body><\/html>`;
+}
+
+
+
+return { AZIMUTH, ELEVATION, SHADES, axisVector, boxCorners, cameraOf, circleRing, coil, corners, cylinder, depthOf, dotGrid, dotsSvg, extrude, faceTextSvg, fadeLineSvg, fadedSvg, fitProjection, groupSvg, haloOf, holdStill, insetPlan, iso, joinPaths, knurl, lineOnTop, lineSvg, onTop, pathOf, planOutline, pointsAt, radialTicks, ring, ringOf, ringSeam, rise, roundedPlan, screenRise, segment, sideArc, sideMatrix, sideRing, sideSeam, sideTicks, slabOf, solidSvg, topMatrix, topTicks, towardViewer, translateAlong, wireSvg };
+})();
+const M = (() => {
+// Pure models. Inputs in, every output out. No drawing code here.
+const NA = 6.02214076e23, QE = 1.602176634e-19, YEAR = 3.15576e7, HC = 1239.84198; // eV nm
+const G0R = 12906.4037; // ohm, h / 2e^2
+
+// 1. Cut a gold cube. a0 in m, n = rounds of halving.
+const ATOM = 0.257; // nm, side of the box each gold atom fills in the solid
+const maxCuts = (a0) => Math.floor(Math.log2(a0 * 1e9 / 1) + 1e-9);
+function cube({ n, a0 }) {
+  const edge = a0 / 2 ** n, nm = edge * 1e9, m = nm / ATOM;
+  const inner = Math.max(0, m - 2);
+  return { edge, nm, pieces: 8 ** n, area: 6 * a0 * a0 * 2 ** n, gain: 2 ** n, surface: 1 - (inner / m) ** 3, across: m, nano: nm <= 100 };
+}
+
+// 2. Moore's two laws. t in years, p = months for the area per transistor to halve.
+const F0 = 350, C0 = 2;
+function moore({ t, p }) {
+  const gens = 12 * t / p;
+  return { gens, count: 2 ** gens, feature: F0 * 2 ** (-gens / 2), cost: C0 * 2 ** (gens / 2), costTimes: 2 ** (gens / 2), year: 1995 + t };
+}
+
+// 3. A square gold wire. v in V, d and l in nm.
+const RHO = 24.4, KF = 12.0; // ohm nm, 1/nm (gold)
+function wire({ v, d, l }) {
+  const area = d * d, lanes = Math.max(1, Math.round(KF * KF * area / (4 * Math.PI)));
+  const bulk = RHO * l / area, contact = G0R / lanes, r = bulk + contact, i = v / r;
+  return { area, lanes, bulk, contact, r, i, ohmOnly: v / bulk, perSecond: i / QE, share: contact / r };
+}
+
+// 4. CdSe dots: measured sizing curve (Yu and co-workers, 2003), D in nm from wavelength in nm.
+const sizing = (w) => 1.6122e-9 * w ** 4 - 2.6575e-6 * w ** 3 + 1.6242e-3 * w ** 2 - 0.4277 * w + 41.57;
+const BULK = 1.74;
+function dot({ d, lamp }) {
+  let lo = 420, hi = 660;
+  for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (sizing(mid) < d) lo = mid; else hi = mid; }
+  const wave = (lo + hi) / 2, energy = HC / wave, lampE = HC / lamp;
+  return { wave, energy, extra: energy - BULK, lampE, glows: lampE > energy, spare: lampE - energy };
+}
+
+// 5. Build atom by atom. moles of atoms, rate per machine per second, machines.
+function build({ moles, rate, machines }) {
+  const atoms = moles * NA, seconds = atoms / (rate * machines);
+  return { atoms, seconds, years: seconds / YEAR, forADay: atoms / (rate * 86400) };
+}
+
+// 6. DNA probe. n bases, wrong = bases that do not pair, tested = random strands.
+const TARGET = "CGCGTTCATGGACTA"; // first seven are the book's example
+const PAIR = { A: "T", T: "A", C: "G", G: "C" }, WRONG = { A: "G", C: "T", G: "T" };
+const complement = (s) => [...s].map((c) => PAIR[c]).join("");
+const BASE_PAIR_G = 650 / NA;
+function probe({ n, wrong, tested }) {
+  const combos = 4 ** n, expected = tested / combos;
+  const strand = [...TARGET.slice(0, n)];
+  // Wrong bases are placed only where the target has A, C or G, spread from the middle out.
+  const open = strand.map((c, i) => [c, i]).filter(([c]) => c !== "T").map(([, i]) => i).sort((a, b) => Math.abs(a - n / 2) - Math.abs(b - n / 2));
+  const bad = [0, 2, 4].map((i) => open[Math.min(i, open.length - 1)]).filter((v, i, all) => all.indexOf(v) === i).slice(0, wrong);
+  bad.forEach((i) => { strand[i] = WRONG[strand[i]]; });
+  return { combos, expected, any: -Math.expm1(-expected), strand: strand.join(""), probe: complement(TARGET.slice(0, n)), bad, binds: bad.length === 0, mass: n * BASE_PAIR_G };
+}
+
+// Screen colour for a wavelength in nm (approximate).
+function rgbOf(w) {
+  let r = 0, g = 0, b = 0;
+  if (w < 440) { r = (440 - w) / 60; b = 1; } else if (w < 490) { g = (w - 440) / 50; b = 1; } else if (w < 510) { g = 1; b = (510 - w) / 20; }
+  else if (w < 580) { r = (w - 510) / 70; g = 1; } else if (w < 645) { r = 1; g = (645 - w) / 65; } else r = 1;
+  const c = (v) => Math.round(255 * Math.max(0, Math.min(1, v)) ** 0.8);
+  return `rgb(${c(r)},${c(g)},${c(b)})`;
+}
+
+return { ATOM, BASE_PAIR_G, BULK, C0, F0, G0R, HC, KF, NA, QE, RHO, TARGET, YEAR, build, complement, cube, dot, maxCuts, moore, probe, rgbOf, sizing, wire };
+})();
+// Six machines drawn with the anatomy kit. draw(v) takes eased inputs plus the model's outputs.
+function makeFigs(k, M, NAMES) {
+  const W = 640, H = 430, A = 58;
+  const S = k.solidSvg, L = k.lineSvg, D = k.dotsSvg;
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const tint = (c, svg, power = 100) => `<g style="--c:${c};--pw:${power}%" class="tint">${svg}</g>`;
+
+  function kit(P) {
+    const at = (p) => k.iso(p, P);
+    const box = (x, y, z, w, d, h, o = {}) => S(k.slabOf({ x, y, w, d, r: o.r ?? 1.2 }, z, h, P, o.steps ?? 3, o.bevel ?? 0.4), { tone: "mid", ...o });
+    const cyl = (x, y, r, z, h, o = {}) => S(k.cylinder(x, y, r, z, h, P, o.steps ?? 28, o.bevel ?? 0), { tone: "mid", ...o });
+    const dots = (list, o) => D(list.map(at), { size: 0.55, ...o });
+    const seg = (a, b, tone = "lo", free) => L(k.segment(a, b, P), { tone, free });
+    const wall = (y, pts, tone = "lo", closed = true) => L(k.pathOf(pts.map(([x, z]) => at([x, y, z])), closed), { tone });
+    const wallCircle = (x, y, z, r, tone) => wall(y, Array.from({ length: 48 }, (_, i) => [x + r * Math.cos(i * Math.PI / 24), z + r * Math.sin(i * Math.PI / 24)]), tone);
+    const text = (x, y, z, t, size = 5, tone = "mid", anchor = "middle") => k.faceTextSvg(k.sideMatrix([x, y], z, P, "left"), t, { size, tone, anchor });
+    const topText = (x, y, z, t, size = 5, tone = "mid", anchor = "middle") => k.faceTextSvg(k.topMatrix([x, y], z, P, "x"), t, { size, tone, anchor });
+    const ball = (p, r, cls = "") => { const [x, y] = at(p), s = r * P.scale * Math.sqrt(1.6); return `<g class="ball ${cls}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" class="b0"/><circle cx="${(x - s * 0.22).toFixed(1)}" cy="${(y - s * 0.24).toFixed(1)}" r="${(s * 0.62).toFixed(1)}" class="b1"/><circle cx="${(x - s * 0.34).toFixed(1)}" cy="${(y - s * 0.38).toFixed(1)}" r="${(s * 0.24).toFixed(1)}" class="b2"/></g>`; };
+    const byDepth = (pts) => [...pts].sort((a, b) => k.depthOf([a[0], a[1], a[2] ?? 0], P) - k.depthOf([b[0], b[1], b[2] ?? 0], P));
+    const knob = (x, y, z, r, h, turn = 0) => cyl(x, y, r + 1.6, z, 1.2) + cyl(x, y, r, z + 1.2, h) + L(k.knurl(x, y, r, z + 1.2, z + 1.2 + h, 32, P), { tone: "lo" }) + L(k.lineOnTop([x, y], [x + r * Math.sin(turn), y - r * Math.cos(turn)], z + 1.2 + h, P), { tone: "hi" }) + dots([[x, y, z + 1.2 + h]], { tone: "hi" });
+    const bench = (B) => {
+      let o = `<path class="iso-halo" d="${k.haloOf(B, -17, 12, P)}"/>`;
+      for (const [x, y] of byDepth(k.corners(B, 20))) o += cyl(x, y, 7, -17, 1.6, { tone: "lo" }) + cyl(x, y, 5.4, -15.4, 3.4);
+      o += S(k.slabOf(B, -12, 12, P, 8, 1.6), { tone: "mid", inner: L(k.sideSeam(B, -8.5, P, 8), { tone: "faint" }) });
+      o += L(k.planOutline(k.insetPlan(B, 4.5), 0, P), { tone: "faint" });
+      const c = k.corners(B, 10);
+      o += L(c.map(([x, y]) => k.ring(x, y, 2.2, 0, P, 16)).join(""), { tone: "lo" }) + dots(c.map(([x, y]) => [x, y, 0]));
+      return o;
+    };
+    // a log or linear scale lying on the bench, with a sliding pointer
+    const rail = (x0, x1, y, n, every, zone) => {
+      let o = S(k.slabOf({ x: x0 - 5, y, w: x1 - x0 + 10, d: 10, r: 1.4 }, 0, 2.2, P, 3, 0.4), { tone: "mid" });
+      if (zone) o += tint("var(--ruby)", box(x0 + (x1 - x0) * zone[0], y + 6.4, 2.2, (x1 - x0) * (zone[1] - zone[0]), 2.8, 0.8, { r: 0.3, bevel: 0 }));
+      const step = (x1 - x0) / n, t = k.topTicks(x0, x1 + 0.01, step, every, y + 0.4, 2.2, [2.2, 4.2], P);
+      return o + L(t.minor, { tone: "lo" }) + L(t.major, { tone: "mid" }) + [x0 - 7, x1 + 5].map((x) => box(x, y - 1, 0, 3.4, 12, 5, { r: 0.8 })).join("") + dots([[x0 - 5.3, y + 5, 5], [x1 + 6.7, y + 5, 5]]);
+    };
+    const cursor = (x, y) => box(x - 3.4, y - 1.4, 2.2, 6.8, 12.8, 3, { lit: true }) + box(x - 1.6, y + 1, 5.2, 3.2, 7, 4, { lit: true, r: 0.8 }) + L(k.lineOnTop([x, y - 1.4], [x, y + 11.4], 5.3, P), { tone: "lit" });
+    // a standing column with tick marks on its front face and a sleeve that rides up and down
+    const column = (x, y, h, ticks, w = 13) => {
+      let o = box(x - 4, y - 4, 0, w + 8, 18, 4, { r: 2 }) + dots([[x - 1.6, y + 11.6, 4], [x + w + 1.6, y + 11.6, 4], [x + w + 1.6, y - 1.6, 4]]);
+      o += box(x, y, 4, w, 10, h, { r: 0.6, bevel: 0.3 });
+      for (const [f, big] of ticks) o += seg([x + w - (big ? 5.5 : 3), y + 10, 4 + h * f], [x + w, y + 10, 4 + h * f], big ? "mid" : "lo", true);
+      return o + box(x - 1.4, y - 1.4, 4 + h, w + 2.8, 12.8, 3, { r: 1 }) + dots([[x + w / 2, y + 5, 7 + h]]);
+    };
+    const sleeve = (x, y, h, f, w = 13, o = {}) => { const z = 4 + clamp(f, 0, 1) * (h - 5); return box(x - 1.8, y - 1.8, z, w + 3.6, 13.6, 5, { lit: true, r: 1, ...o }) + seg([x - 1.8, y + 11.8, z + 2.5], [x + w + 1.8, y + 11.8, z + 2.5], "lit", true); };
+    const ends = (x0, x1, y, a, b, mid) => topText(x0 + 9, y - 6, 0, a, 8, "hi", "start") + topText(x1 - 9, y - 6, 0, b, 8, "hi", "end") + (mid ? topText(...mid, 8, "hi") : "");
+    const foot = (x, y, t) => topText(x + 6.5, y + 26, 0, t, 8, "hi");
+    const plate = (x, y, w) => box(x, y, 0, w, 11, 0.9, { r: 1, bevel: 0, tone: "lo" }) + [0.8, 0.6, 0.7].map((f, i) => L(k.lineOnTop([x + 4, y + 3 + i * 2.6], [x + 4 + (w - 8) * f, y + 3 + i * 2.6], 0.9, P), { tone: "lo", free: true })).join("");
+    // panel meter: box with a round dial on its front face
+    const meter = (x, y, z, w, d, h, frac, r = Math.min(w, h) * 0.36) => {
+      const cx = x + w / 2, cz = z + h / 2 + 1, f = y + d, ang = (t) => (210 - 240 * t) * Math.PI / 180;
+      let o = box(x, y, z, w, d, h, { r: 2, bevel: 0.8 }) + wallCircle(cx, f, cz, r + 2.2, "mid") + wallCircle(cx, f, cz, r, "hi");
+      for (let i = 0; i <= 16; i++) { const a = ang(i / 16), q = r - 0.6, p = q - (i % 2 ? 1.6 : 3.2); o += seg([cx + p * Math.cos(a), f, cz + p * Math.sin(a)], [cx + q * Math.cos(a), f, cz + q * Math.sin(a)], i % 2 ? "lo" : "mid", "start"); }
+      const a = ang(clamp(frac, 0, 1));
+      o += `<g class="needle">${seg([cx - 3 * Math.cos(a), f, cz - 3 * Math.sin(a)], [cx + (r - 3) * Math.cos(a), f, cz + (r - 3) * Math.sin(a)], "lit", true)}</g>` + wallCircle(cx, f, cz, 1.4, "hi");
+      return o + dots([[x + 3, f, z + 3], [x + w - 3, f, z + 3], [x + 3, f, z + h - 3], [x + w - 3, f, z + h - 3]]);
+    };
+    return { P, at, box, cyl, dots, seg, wall, wallCircle, text, topText, ball, byDepth, knob, bench, rail, cursor, column, sleeve, plate, meter, ends, foot };
+  }
+  const B = { x: -150, y: -74, w: 300, d: 148, r: 9 };
+  const cam = (top, az = A) => k.fitProjection([...k.boxCorners(B, -17, 0), [B.x + 20, B.y + 10, top], [B.x + B.w - 20, B.y + 10, top]], W, H, { pad: 16, azimuth: az });
+  const every = (n, m) => Array.from({ length: n + 1 }, (_, i) => [i / n, i % m === 0]);
+
+  // ---------- 1. cutting table ----------
+  const cube = (() => {
+    const g = kit(cam(128)), { P } = g, X = -42, Y = -10, T = 14, R0 = -128, R1 = 128, SIDE = 60, CX = 108, CY = -52, CH = 104;
+    const base = g.bench(B) + g.rail(R0, R1, 55, 27, 3, [7 / 9, 1]) + g.ends(R0, R1, 55, ...NAMES.cube.rail) + g.plate(66, 12, 34)
+      + g.column(CX, CY, CH, every(30, 10)) + g.foot(CX, CY, NAMES.cube.column)
+      // rear uprights of the wire cutter
+      + [X - 50, X + 50].map((x) => g.box(x - 9, Y - 47, 0, 18, 16, 5, { r: 2 }) + g.dots([[x - 6, Y - 34, 5], [x + 6, Y - 34, 5]]) + g.box(x - 4, Y - 43, 5, 8, 8, 112, { r: 1 }) + g.seg([x - 2, Y - 35, 5], [x - 2, Y - 35, 117], "faint")).join("")
+      + g.box(X - 58, Y - 45, 117, 116, 12, 7, { r: 1.5, bevel: 0.8 }) + g.dots([-52, -46, 46, 52].map((x) => [X + x, Y - 39, 124]))
+      + g.box(X - 7, Y - 42, 124, 14, 8, 5) + g.knob(X, Y - 38, 129, 5, 3.5, 0.7)
+      // table on a weighing platform
+      + g.box(X - 46, Y - 32, 0, 92, 84, 6, { r: 3, bevel: 0.6 }) + g.box(X - 42, Y - 28, 6, 84, 76, 2, { r: 2, tone: "lo" }) + g.box(X - 40, Y - 26, 8, 80, 72, 6, { r: 2, bevel: 0.8 })
+      + L(k.planOutline(k.insetPlan({ x: X - 40, y: Y - 26, w: 80, d: 72, r: 2 }, 3), T, P), { tone: "faint" })
+      // the scale's own dial, which never moves
+      + g.box(X + 58, Y + 8, 0, 30, 24, 7, { r: 3, bevel: 0.6 }) + g.cyl(X + 73, Y + 20, 10, 7, 4, { steps: 48, bevel: 0.5 })
+      + L(k.radialTicks(X + 73, Y + 20, 9.2, 24, 6, 11, [1.2, 2.4], P).minor, { tone: "lo" }) + L(k.radialTicks(X + 73, Y + 20, 9.2, 24, 6, 11, [1.2, 2.4], P).major, { tone: "mid" })
+      + L(k.lineOnTop([X + 73, Y + 20], [X + 78, Y + 14.5], 11.1, P), { tone: "hi", free: true }) + g.dots([[X + 73, Y + 20, 11.1]], { tone: "hi" })
+      + g.box(X + 46, Y + 16, 1, 12, 6, 4, { r: 0.6 });
+    const cluster = (n, o) => {
+      const cls = o.nm > 100 ? "au" : o.nm >= 2 ? "ruby" : "few", x0 = X - SIDE / 2, y0 = Y - 20, out = [];
+      if (o.nm < 4) {
+        const m = Math.max(2, Math.round(o.across)), s = SIDE / m, r = s / 2;
+        const list = [];
+        for (let a = 0; a < m; a++) for (let b = 0; b < m; b++) for (let c = 0; c < m; c++) if (a === m - 1 || b === m - 1 || c === m - 1) list.push([x0 + s * (a + 0.5), y0 + s * (b + 0.5), T + s * (c + 0.5)]);
+        return g.byDepth(list).map((p) => g.ball(p, r, cls)).join("");
+      }
+      const per = n < 0.5 ? 1 : n < 1.5 ? 2 : 4, g1 = per > 1 ? 5 : 0, g2 = per > 2 ? 1.8 : 0;
+      const s = (SIDE - g1 - (per > 2 ? 2 * g2 : 0)) / per;
+      const pos = (i) => i * s + (per > 1 && i >= per / 2 ? g1 : 0) + (per > 2 ? (Math.floor(i / 2) + (i % 2)) * g2 : 0);
+      for (let c = 0; c < per; c++) for (let b = 0; b < per; b++) for (let a = 0; a < per; a++) out.push([a, b, c]);
+      return `<g class="${cls}">` + out.sort((p, q) => p[2] - q[2] || k.depthOf([p[0], p[1], 0], P) - k.depthOf([q[0], q[1], 0], P)).filter(([a, b, c]) => per < 4 || a > 0 || b > 0 || c > 0)
+        .map(([a, b, c]) => g.box(x0 + pos(a), y0 + pos(b), T + pos(c), s, s, s, { r: Math.min(1.2, s * 0.06), steps: 2, bevel: per === 4 ? 0 : 0.8, tone: "hi" })).join("") + "</g>";
+    };
+    const draw = (v, o) => {
+      const dip = Math.sin(Math.PI * v.n) ** 2, z = 96 - dip * 16;
+      const head = [X - 50, X + 50].map((x) => g.box(x - 6, Y - 45, z, 12, 12, 10, { r: 1 }) + g.dots([[x, Y - 33, z + 5]])).join("");
+      const wires = [-14, 14].map((x) => `<g class="cutwire">${g.seg([X - 47, Y + 10 + x, z + 5], [X + 47, Y + 10 + x, z + 5], "lit")}</g>`).join("") + g.dots([-14, 14].flatMap((x) => [[X - 47, Y + 10 + x, z + 8], [X + 50, Y + 10 + x, z + 8]]));
+      const f = clamp((0 - Math.log10(o.edge)) / 9, 0, 1);
+      return head + g.box(X - 53, Y - 33, z + 2, 6, 76, 6, { r: 1 }) + cluster(v.n, o) + wires + g.box(X + 47, Y - 33, z + 2, 6, 76, 6, { r: 1 }) + g.sleeve(CX, CY, CH, v.n / 30) + g.cursor(lerp(R0, R1, f), 55);
+    };
+    return { base, draw };
+  })();
+
+  // ---------- 2. probe station ----------
+  const moore = (() => {
+    const g = kit(cam(112)), { P } = g, X = -36, Y = -10, R0 = -128, R1 = 128, T = 21, SZ = 60, CX = 118, CY = -56, CH = 96;
+    const probe = (x, y, dx) => g.box(x - 9, y - 9, 0, 18, 18, 8, { r: 2 }) + g.dots([[x - 6, y + 6, 8], [x + 6, y + 6, 8]]) + g.cyl(x, y, 4, 8, 26) + L(k.sideArc(x, y, 4, 22, P, 16), { tone: "faint" }) + g.box(Math.min(x, x + dx * 24) - 3, y - 3, 34, 30, 6, 5, { r: 1 }) + g.knob(x, y, 39, 4.4, 4, 0.4);
+    const base = g.bench(B) + g.rail(R0, R1, 55, 18, 5) + g.ends(R0, R1, 55, ...NAMES.moore.rail) + g.plate(24, 22, 28) + g.column(CX, CY, CH, every(12, 4)) + tint("var(--ruby)", g.box(CX + 1.5, CY + 10, 4 + CH * 0.28, 3, 0.6, CH * 0.72, { r: 0.1, steps: 1, bevel: 0 })) + g.foot(CX, CY, NAMES.moore.column)
+      + g.cyl(X, Y, 52, 0, 5, { steps: 64, bevel: 0.6 }) + g.cyl(X, Y, 46, 5, 8, { steps: 64 }) + L(k.knurl(X, Y, 46, 5, 13, 90, P), { tone: "lo" })
+      + g.cyl(X, Y, 50, 13, 4, { steps: 64, bevel: 0.6 }) + L(k.radialTicks(X, Y, 49, 72, 6, 17, [1.4, 3], P).minor, { tone: "lo" }) + L(k.radialTicks(X, Y, 49, 72, 6, 17, [1.4, 3], P).major, { tone: "mid" })
+      + g.box(X - 33, Y - 33, 17, 66, 66, 4, { r: 1.5, bevel: 0.7, tone: "hi" })
+      + probe(-124, -52, 1) + probe(28, -56, -1)
+      // coin tray and its guide posts
+      + g.box(58, -30, 0, 44, 44, 4, { r: 4, bevel: 0.7 }) + L(k.ring(80, -8, 18, 4, P, 48), { tone: "lo" })
+      + [[63, -25], [97, -25]].map(([x, y]) => g.cyl(x, y, 1.8, 4, 104) + g.cyl(x, y, 2.6, 108, 2)).join("");
+    const draw = (v, o) => {
+      const side = 2 ** (o.gens / 2), c = SZ / side, x0 = X - SZ / 2, y0 = Y - SZ / 2, out = [];
+      out.push(tint("var(--gold)", g.box(x0, y0, T, SZ, SZ, 0.8, { r: 0.4, bevel: 0, tone: "hi" })));
+      const z = T + 0.8, lines = [];
+      for (let i = 1; i * c < SZ - 0.05; i++) { lines.push(k.lineOnTop([x0 + i * c, y0], [x0 + i * c, y0 + SZ], z, P), k.lineOnTop([x0, y0 + i * c], [x0 + SZ, y0 + i * c], z, P)); }
+      out.push(L(lines.join(""), { tone: side > 24 ? "lo" : "mid" }));
+      if (c > 3.4) for (let i = 0; i * c < SZ - 0.05; i++) for (let j = 0; j * c < SZ - 0.05; j++) {
+        const x = x0 + i * c, y = y0 + j * c; if (x + c > x0 + SZ + 0.1 || y + c > y0 + SZ + 0.1) continue;
+        out.push(L(k.planOutline({ x: x + c * 0.14, y: y + c * 0.3, w: c * 0.72, d: c * 0.4, r: c * 0.04 }, z, P, 2), { tone: "mid" }), tint("var(--ruby)", g.box(x + c * 0.42, y + c * 0.16, z, c * 0.16, c * 0.68, Math.min(4, c * 0.12), { r: 0.1, steps: 1, bevel: 0, crease: "none", tone: "hi" })));
+      }
+      // probe needles land on the die's edge
+      const tip = (a, b) => g.seg(a, b, "lit") + g.dots([b], { size: 1.1, tone: "hi" });
+      out.push(tip([-97, -52, 36], [x0 + 2, y0 + 6, z]), tip([1, -56, 36], [x0 + SZ - 4, y0 + 3, z]));
+      const coins = o.cost / 2, whole = Math.floor(coins + 1e-6);
+      for (let i = 0; i < whole; i++) out.push(tint("var(--gold)", g.cyl(80, -8, 15, 4 + i * 1.5, 1.5, { steps: 32, tone: i === whole - 1 ? "hi" : "mid", crease: i === whole - 1 ? "lo" : "none" })));
+      if (whole) out.push(L(k.ring(80, -8, 11.5, 4 + whole * 1.5, P, 36), { tone: "mid" }));
+      out.push(g.cyl(97, 9, 1.8, 4, 104) + g.cyl(97, 9, 2.6, 108, 2));
+      out.push(g.sleeve(CX, CY, CH, Math.log(350 / o.feature) / Math.log(350 / 4)), g.cursor(lerp(R0, R1, v.t / 18), 55));
+      return out.join("");
+    };
+    return { base, draw };
+  })();
+
+  // ---------- 3. wire bench ----------
+  const wire = (() => {
+    const g = kit(cam(104)), { P } = g, R0 = -58, R1 = 86, Y = 4, CX = 122, CY = -40, CH = 92, ZW = 34;
+    const base = g.bench(B) + g.rail(R0, R1 - 20, 50, 30, 10) + g.ends(R0, R1 - 20, 50, ...NAMES.wire.rail) + g.plate(-128, 44, 34)
+      + g.box(-128, -66, 0, 104, 34, 6, { r: 2 })
+      + g.column(CX, CY, CH, every(10, 5)) + g.foot(CX, CY, NAMES.wire.column)
+      + g.box(-20, -52, 0, 136, 7, 5, { r: 1, bevel: 0.5 }) + g.dots([-14, 30, 74, 110].map((x) => [x, -48.5, 5]))
+      + g.box(-24, -50, 0, 6, 12, 14, { r: 1 })
+      + [-14, 16].map((y) => g.box(-66, y, 0, 180, 6, 4, { r: 1, bevel: 0.4 })).join("")
+      + g.box(-126, -14, 0, 44, 40, 6, { r: 2, bevel: 0.5 });
+    const block = (x, w) => g.box(x, Y - 16, 6, w, 34, 5, { r: 1.5 }) + g.box(x + 2, Y - 12, 11, w - 4, 26, 16, { r: 1.2, bevel: 0.6 }) + L(k.planOutline({ x: x + 4, y: Y - 10, w: w - 8, d: 22, r: 1 }, 27, P, 3), { tone: "faint" });
+    const cap = (x, w) => g.box(x + 3, Y - 10, 27, w - 6, 22, 20, { r: 1.2, bevel: 0.6, tone: "hi" }) + g.dots([[x + 6, Y + 9, 47], [x + w - 6, Y + 9, 47]]) + g.knob(x + w / 2, Y - 2, 47, 5, 5, 0.9);
+    const draw = (v, o) => {
+      const gap = lerp(R0, R1 - 20, Math.log10(v.l) / 3), th = lerp(2.4, 24, Math.log(v.d / 0.29) / Math.log(130 / 0.29)), x1 = gap + 6;
+      const from = -84, to = x1 + 4, y = Y + 1 - th / 2, z = ZW + 3 - th / 2;
+      let w;
+      if (v.d < 1.2) {
+        const r = 2.9, count = Math.max(3, Math.round((to - from) / (2 * r))), rr = (to - from) / count / 2;
+        w = Array.from({ length: count }, (_, i) => g.ball([from + rr * (2 * i + 1), Y + 1, ZW + 3], rr, "au")).join("");
+      } else {
+        w = `<g class="au">${g.box(from, y, z, to - from, th, th, { r: Math.min(1, th * 0.1), tone: "hi", bevel: 0.3 })}</g>`;
+        const lanes = Math.min(7, Math.max(1, Math.round(th / 4)));
+        for (let i = 0; i < lanes; i++) { const yy = y + th * (i + 0.5) / lanes; w += L(k.lineOnTop([from, yy], [to, yy], z + th + 0.1, P), { tone: "hi", flow: true }); }
+      }
+      const amp = clamp((Math.log10(o.i) + 9) / 8, 0, 1);
+      const back = g.box(-74, -60, 6, 26, 16, 38, { r: 1.5 }) + g.meter(-92, -62, 44, 62, 20, 54, amp, 20) + g.box(-22, -72, 0, 40, 18, 40, { r: 1.5, bevel: 0.5 }) + g.knob(-2, -63, 40, 7.5, 6, -2.2 + 4.4 * v.v / 0.1) + g.dots([[-18, -54, 5], [14, -54, 5]]);
+      const tie = g.box(-118, -38, 0, 12, 24, 5, { r: 1 });
+      const carriage = g.box(x1 + 9, -54, 5, 10, 11, 4, { r: 1 }) + g.box(x1 + 11, -44, 5, 6, 34, 4, { r: 0.8 }) + g.box(x1, Y - 20, 4, 30, 44, 2.4, { r: 1.5 });
+      // the wire's two ends sit inside the clamps: blocks behind, wire, then the caps over its ends
+      const leftX = -122, lw = 38, rw = 30;
+      return back + tie + block(leftX, lw) + carriage + block(x1, rw) + w + cap(leftX, lw) + `<g>${cap(x1, rw)}</g>` + g.sleeve(CX, CY, CH, o.share) + g.cursor(gap, 50);
+    };
+    return { base, draw };
+  })();
+
+  // ---------- 4. dot caliper under a lamp ----------
+  const dot = (() => {
+    const g = kit(cam(118)), { P } = g, R0 = -128, R1 = 14, X = -56, Y = 4, CX = 122, CY = -56, CH = 104, VX = 34;
+    const sizes = [2, 3, 4, 5, 6, 7];
+    const base = g.bench(B) + g.rail(R0, R1, 54, 25, 5) + g.ends(R0, R1, 54, ...NAMES.dot.rail) + g.plate(98, 48, 34) + g.column(CX, CY, CH, every(18, 5)) + g.foot(CX, CY, NAMES.dot.column)
+      + g.box(-136, -66, 0, 30, 22, 6, { r: 2 }) + g.box(92, -66, 0, 22, 22, 6, { r: 2 })
+      + g.box(-126, -60, 6, 10, 10, 98, { r: 1.2 }) + g.box(98, -60, 6, 10, 10, 98, { r: 1.2 })
+      + g.seg([-122, -50, 6], [-122, -50, 104], "faint") + g.seg([102, -50, 6], [102, -50, 104], "faint")
+      + g.dots([[-131, -48, 6], [-111, -48, 6], [97, -48, 6], [110, -48, 6]])
+      + g.box(-126, 0, 0, 142, 8, 5, { r: 1.2, bevel: 0.5 }) + g.dots([[-121, 4, 5], [11, 4, 5]])
+      + g.cyl(X, Y, 13, 5, 3) + g.cyl(X, Y, 9, 8, 4, { bevel: 0.4 })
+      + g.box(VX - 10, -26, 0, 76, 58, 5, { r: 3, bevel: 0.6 }) + g.dots([[VX - 5, 27, 5], [VX + 61, 27, 5], [VX + 61, -21, 5]]);
+    const draw = (v, o) => {
+      const c = M.rgbOf(o.wave), lampC = v.lamp < 400 ? "rgb(120,90,255)" : M.rgbOf(v.lamp), r = lerp(8, 26, (v.d - 2) / 5), zc = 12 + r, out = [];
+      out.push(g.box(-130, -64, 104, 246, 20, 12, { r: 3, bevel: 0.8 }), g.dots([[-124, -47, 116], [110, -47, 116], [-7, -47, 116]]), g.knob(70, -54, 116, 6, 4, (v.lamp - 365) / 60));
+      out.push(tint(lampC, g.box(-104, -44, 105.5, 190, 5, 8, { r: 2, tone: "hi" })), [-108, 86].map((x) => g.box(x, -44.6, 104.5, 5, 7, 10, { r: 1 })).join(""));
+      // caliper jaws: the far jaw, the dot, then the near jaw
+      const jaw = (x) => g.box(x, Y - 8, 5, 7, 16, 9, { r: 1 }) + g.box(x + 1.4, Y - 4, 14, 4.2, 8, zc + 4 - 14, { r: 0.8, tone: "hi" }) + g.dots([[x + 3.5, Y + 6, 14]]);
+      out.push(jaw(X - r - 5.8));
+      if (o.glows) { const [x, y] = g.at([X, Y, zc]); out.push(`<circle class="glow" cx="${x}" cy="${y}" r="${(r * P.scale * 2.3).toFixed(1)}" style="fill:${c}"/>`); }
+      out.push(`<g style="--b:${c}" class="qd${o.glows ? "" : " off"}">${g.ball([X, Y, zc], r, "q")}</g>`);
+      out.push(jaw(X + r - 1.2));
+      // rack of six vials, one per whole nanometre
+      const vials = sizes.map((s, i) => [VX + 6 + (i % 3) * 22, i < 3 ? -12 : 16, s]);
+      vials.forEach(([x, y, s]) => {
+        const m = M.dot({ d: s, lamp: v.lamp }), cc = M.rgbOf(m.wave), near = Math.abs(s - v.d) < 0.5;
+        out.push(g.cyl(x, y, 8.6, 5, 3), tint(cc, g.cyl(x, y, 6.6, 8, 24, { tone: near ? "hi" : "mid", lit: near }), m.glows ? 100 : 22), g.cyl(x, y, 6.6, 32, 7, { tone: near ? "hi" : "mid" }), g.cyl(x, y, 7.6, 39, 6), L(k.knurl(x, y, 7.6, 39, 45, 26, P), { tone: "lo" }), g.topText(x, y + 2.4, 45, String(s), 7, "hi"));
+      });
+      const f = (e) => clamp((e - 1.7) / 1.8, 0, 1);
+      out.push(tint(lampC, g.sleeve(CX, CY, CH, f(o.lampE), 13, { lit: false, tone: "hi" })), tint(c, g.sleeve(CX, CY, CH, f(o.energy), 13, { lit: false, tone: "hi" })), g.cursor(lerp(R0, R1, (v.d - 2) / 5), 54));
+      return out.join("");
+    };
+    return { base, draw };
+  })();
+
+  // ---------- 5. atom placer ----------
+  const build = (() => {
+    const g = kit(cam(122)), { P } = g, X = -50, Y = -2, T = 12, CX = 118, CY = -56, CH = 112, HX = -116, HY = 6;
+    const base = g.bench(B) + g.rail(-128, 128, 55, 30, 10) + g.ends(-128, 128, 55, ...NAMES.build.rail) + g.foot(CX, CY, NAMES.build.column) + g.topText(67, 34, 0, NAMES.build.rack, 8, "hi")
+      + g.column(CX, CY, CH, [[0, true], [4.94 / 20, true], [7.5 / 20, true], [9.4 / 20, true], [17.64 / 20, true], ...every(20, 100)])
+      + [-128, 14].map((x) => g.box(x - 6, -66, 0, 20, 18, 6, { r: 2 }) + g.dots([[x - 2, -51, 6], [x + 10, -51, 6]]) + g.box(x, -62, 6, 8, 10, 100, { r: 1 }) + g.seg([x + 2, -52, 6], [x + 2, -52, 106], "faint")).join("")
+      + g.box(X - 32, Y - 30, 0, 64, 64, 6, { r: 3, bevel: 0.6 }) + g.box(X - 28, Y - 26, 6, 56, 56, 6, { r: 2, bevel: 0.6 })
+      // hopper of loose atoms
+      + g.box(HX - 14, HY - 20, 0, 28, 40, 4, { r: 2 })
+      // rack that holds one peg per tenfold of machines
+      + g.box(34, -40, 0, 66, 60, 5, { r: 3, bevel: 0.6 }) + g.dots([[38, 16, 5], [96, 16, 5], [96, -36, 5]]);
+    const pile = [[-7, -12], [1, -12], [8, -13], [-8, -3], [0, -4], [8, -4], [-7, 5], [1, 5], [8, 5], [-6, 13], [2, 13], [9, 13]];
+    const draw = (v, o, clock = 0) => {
+      const out = [], per = 7, s = 48 / per, r = s / 2, x0 = X - 24, y0 = Y - 22;
+      out.push(g.box(-134, -64, 106, 158, 14, 9, { r: 2, bevel: 0.8 }), g.dots([[-130, -52, 115], [20, -52, 115]]));
+      out.push(pile.map(([a, b]) => g.ball([HX + a, HY + b, 8], 4, "carbon")).join("") + [[-3, -8], [4, -8], [-3, 1], [5, 1], [-2, 9], [5, 9]].map(([a, b]) => g.ball([HX + a, HY + b, 13.5], 4, "carbon")).join(""));
+      // the pile grows one layer for every four tenfolds of atoms
+      const total = clamp(Math.round((Math.log10(o.atoms) - 5) / 21 * per * per * 6), 12, per * per * 6), list = [];
+      for (let i = 0; i < total; i++) { const c = Math.floor(i / (per * per)), j = i % (per * per); list.push([x0 + s * ((j % per) + 0.5), y0 + s * (Math.floor(j / per) + 0.5), T + s * (c + 0.5), c]); }
+      out.push(list.map((p) => g.ball(p, r, "carbon")).join(""));
+      const last = list[list.length - 1], swing = (1 - Math.cos(clock * 1.6)) / 2, px = last[0], lift = 16 * swing, tipZ = last[2] + r * 2 + 3 + lift;
+      out.push(g.ball([px, last[1], tipZ - r], r, "live"));
+      out.push(g.cyl(px, last[1], 1.4, tipZ, 6, { steps: 12, lit: true }), g.cyl(px, last[1], 3.4, tipZ + 6, 8, { steps: 20 }), g.cyl(px, last[1], 5, tipZ + 14, 98 - tipZ - 14, { steps: 24 }), L(k.sideArc(px, last[1], 5, 88, P, 16), { tone: "faint" }));
+      out.push(g.box(px - 8, last[1] - 8, 98, 16, 16, 6, { r: 2, bevel: 0.5 }), g.box(px - 5, -54, 104, 10, last[1] + 60, 5, { r: 1.4, bevel: 0.5 }), g.knob(px, last[1], 109, 4.4, 4, clock * 0.4), g.box(px - 10, -67, 115, 20, 20, 4, { r: 1.6, bevel: 0.5 }), g.dots([[px - 6, -50, 119], [px + 6, -50, 119]]));
+      const lit = Math.floor(v.machines + 0.02) + 1;
+      for (let i = 0; i < 16; i++) { const x = 44 + (i % 4) * 15, y = -30 + Math.floor(i / 4) * 14; out.push(g.cyl(x, y, 4.6, 5, 2, { steps: 20 })); if (i < lit) out.push(g.cyl(x, y, 3, 7, 14, { steps: 18, lit: true }), g.cyl(x, y, 1, 21, 5, { steps: 10, lit: true })); else out.push(L(k.ring(x, y, 2.4, 7, P, 18), { tone: "lo" })); }
+      out.push(g.sleeve(CX, CY, CH, Math.log10(Math.max(1, o.seconds)) / 20), g.cursor(lerp(-128, 128, clamp(v.rate / 15, 0, 1)), 55));
+      return out.join("");
+    };
+    return { base, draw, alive: true };
+  })();
+
+  // ---------- 6. base-pair comb ----------
+  const probe = (() => {
+    const g = kit(cam(110, 62)), { P } = g, LEN = 170, X0 = -128, Y = -14, CX = 120, CY = -56, CH = 96;
+    const TALL = { A: 6, G: 10, C: 14, T: 18 }, Z0 = 16, FULL = 24;
+    const post = (x) => g.cyl(x, Y, 3, 5, 82) + L(k.sideArc(x, Y, 3, 12, P, 14), { tone: "faint" }) + g.cyl(x, Y, 4.4, 87, 3);
+    const base = g.bench(B) + g.rail(-128, 128, 55, 30, 3) + g.ends(-128, 128, 55, ...NAMES.probe.rail) + g.plate(-20, 32, 32) + g.column(CX, CY, CH, every(20, 5)) + g.foot(CX, CY, NAMES.probe.column)
+      + g.box(X0 - 8, Y - 18, 0, LEN + 16, 38, 5, { r: 3, bevel: 0.6 }) + g.dots([[X0 - 4, Y + 16, 5], [X0 + LEN + 4, Y + 16, 5]])
+      + post(X0 - 1) + post(X0 + LEN + 1)
+      + g.box(66, -26, 0, 40, 44, 4, { r: 3, bevel: 0.6 }) + g.cyl(86, -4, 15, 4, 3);
+    const draw = (v, o) => {
+      const n = o.strand.length, pitch = Math.min(17, (LEN - 14) / n), w = pitch * 0.72, x0 = X0 + LEN / 2 - pitch * n / 2, out = [];
+      const lift = Math.max(0, ...o.bad.map((i) => TALL[o.strand[i]] + TALL[o.probe[i]] - FULL)), open = v.open, zt = Z0 + FULL + lift + open;
+      out.push(g.box(X0 + 6, Y - 9, 5, LEN - 12, 20, Z0 - 5, { r: 1.4, bevel: 0.5 }));
+      const cx = (i) => x0 + pitch * i + (pitch - w) / 2;
+      for (let i = 0; i < n; i++) {
+        const h = TALL[o.probe[i]], t = TALL[o.strand[i]], bad = o.bad.includes(i);
+        out.push(g.box(cx(i), Y - 6, Z0, w, 14, h, { r: 0.6, steps: 2, tone: "hi", bevel: 0.3 }));
+        const top = g.box(cx(i), Y - 6, zt - t, w, 14, t, { r: 0.6, steps: 2, tone: "hi", bevel: 0.3 });
+        out.push(bad ? tint("var(--ruby)", top) : tint("var(--gold)", top));
+      }
+      if (pitch > 8) for (let i = 0; i < n; i++) out.push(g.text(cx(i) + w / 2, Y + 11, 8, o.probe[i], 7.5, "hi"));
+      out.push(g.box(X0 + 6, Y - 9, zt, LEN - 12, 20, 10, { r: 1.4, bevel: 0.6 }));
+      if (pitch > 8) for (let i = 0; i < n; i++) out.push(g.text(cx(i) + w / 2, Y + 11, zt + 2.4, o.strand[i], 7.5, "hi"));
+      out.push(g.knob(X0 + LEN / 2, Y, zt + 10, 6, 4, 0.3), g.dots([[X0 + 11, Y + 8, zt + 10], [X0 + LEN - 11, Y + 8, zt + 10]]));
+      // gold-dot solution: ruby when the dots are apart, blue when a match pulls them together
+      const bound = o.binds && open < 1, c = bound ? "#3d5fc4" : "#b3173f";
+      out.push(tint(c, g.cyl(86, -4, 12, 7, 30, { steps: 40, tone: "hi" })), g.cyl(86, -4, 12, 37, 10, { steps: 40, tone: "hi" }), g.cyl(86, -4, 13.4, 47, 8, { steps: 40 }), L(k.knurl(86, -4, 13.4, 47, 55, 44, P), { tone: "lo" }), L(k.ring(86, -4, 9, 55, P, 40), { tone: "faint" }));
+      out.push(g.sleeve(CX, CY, CH, (Math.log10(o.expected) + 10) / 20), g.cursor(lerp(-128, 128, v.tested / 10), 55));
+      return out.join("");
+    };
+    return { base, draw };
+  })();
+
+  return { W, H, cube, moore, wire, dot, build, probe };
+}
+
+const T = {"lang":"en","title":"Nanotechnology in six problems","search":"An interactive physics lesson in six problems about the nanoscale: cutting a gold cube, Moore's laws, a one-atom wire, glowing quantum dots, building atom by atom and a DNA probe. Each problem has a drawn machine with sliders, live worked steps, a plot and two questions. Ruby and gold on white.","lead":"Each problem starts from a claim in Mark and Daniel Ratner’s \u003ccite>Nanotechnology: A Gentle Introduction to the Next Big Idea\u003c/cite> (2002). Answer the question, move the sliders on the machine, then read the law behind what you saw.","sourceNote":"The book has no end-of-chapter exercises, so these problems are made from the numbers it works out in the text. Anything added from outside the book is marked. Page numbers are those of the PDF.","scaleTitle":"Sizes the book gives, in nanometers","scaleBand":"nanoscale, 1 to 100 nm","scale":[["Human hair",50000,"50,000"],["Smallest thing the eye can see",10000,"10,000"],["Shortest visible light",400,"400"],["Chip feature, 2002",130,"130"],["Carbon-60 molecule",1,"1"],["One atom",0.1,"about 0.1"]],"scaleFoot":"Each vertical line is ten times the one to its left. PDF pages 10, 12, 23 and 41.","nav":"Problems","ui":{"predict":"Predict first","check":"Check yourself","quantity":"Result","now":"Now","book":"At the starting values","reset":"Reset to starting values","why":"The law behind it","work":"Worked with your values","start":"Move a slider to see what changes.","up":"up","down":"down","same":"unchanged","right":"Right.","wrong":"Not quite.","you":"now","begin":"start","off":"Your pieces are still too large for this chart.","next":"Next","figKey":"What the machine shows","limits":"Where this model stops","note":"Checking the book"},"figs":{"cube":{"rail":["1 m","1 nm"],"column":"area"},"moore":{"rail":["1995","2013"],"column":"size"},"wire":{"rail":["1 nm","1 µm"],"column":"ends"},"dot":{"rail":["2 nm","7 nm"],"column":"eV"},"build":{"rail":["1/s","10¹⁵/s"],"column":"time","rack":"machines"},"probe":{"rail":["1 strand","10¹⁰"],"column":"false hits"}},"problems":[{"id":"cube","nav":"Cutting gold","title":"Cut a gold cube until it stops being ordinary gold","ref":"Chapter 2, “A Different Kind of Small”, PDF pages 14–15; surface area from Chapter 6, “Catalysts”, PDF page 82","problem":"Start with a cube of gold 3 feet on a side. Slice it in half along its length, width and height, so one cube becomes eight. Do the same to every piece, again and again. How many rounds until the pieces are nanoscale, and what has changed by then?","predict":{"q":"After one round of cuts, the gold weighs the same. What happens to its total surface area?","options":[{"label":"It stays the same","right":false,"why":"Every slice opens two new faces that were buried inside the block, so the area has to grow."},{"label":"It doubles","right":true,"why":"Each round adds as much area as was there before. The mass never moves."},{"label":"It grows eightfold","right":false,"why":"There are eight times as many cubes, but each has only a quarter of the old cube’s area. Eight quarters make two."}]},"controls":{"n":"Rounds of cuts, \u003ci>n\u003c/i>","a0":"Side of the first cube, \u003ci>a\u003c/i>₀"},"presets":{"a":"Two rounds (book)","b":"First nanoscale round","c":"Last whole pieces"},"key":["Gold on the table: one block, magnified more after each round. It turns ruby when the pieces reach 100 nm, and shows single atoms below 4 nm.","Long scale: side of one piece, 1 m to 1 nm. The ruby strip is the nanoscale.","Column: total surface area, one tick per doubling.","Small dial beside the table: the weight. It never moves."],"out":{"edge":"Side of one piece","pieces":"Number of pieces","area":"Total surface area","surface":"Atoms on the surface","mass":"Total mass"},"law":"\u003cp>Halving a cube’s side cuts its volume by eight and its area by only four. Small things are therefore mostly surface, and surface is where chemistry happens. That is why the book says catalysts work best as nanoparticles.\u003c/p>\u003cdiv class='eq'>\u003cspan>\u003ci>a\u003c/i> = \u003ci>a\u003c/i>₀ / 2\u003csup>\u003ci>n\u003c/i>\u003c/sup>\u003c/span>\u003cspan>\u003ci>S\u003c/i> = 6\u003ci>a\u003c/i>₀² · 2\u003csup>\u003ci>n\u003c/i>\u003c/sup>\u003c/span>\u003c/div>\u003cp>\u003ci>a\u003c/i> is the side of one piece, \u003ci>a\u003c/i>₀ the side of the first cube, \u003ci>n\u003c/i> the rounds of cuts and \u003ci>S\u003c/i> the total surface area.\u003c/p>\u003cp>For most of the cuts nothing else changes. Then, below about 100 nm, the color shifts, and in the last few rounds a large share of the atoms are at a surface with neighbors missing.\u003c/p>","limits":"Atom counts assume a perfect cube with each gold atom filling a box 0.257 nm on a side (added, from gold’s density). The sliders stop at 1 nm, where the book says a solid gives way to loose atoms and small molecules. The book lists orange, purple, red and greenish gold, depending on particle size; the ruby here stands for all of them. Below about 2 nm gold loses that color (added), so those pieces are drawn brown.","note":"The book rounds 18 inches to 50 cm and 9 inches to 25 cm. The exact values are 45.7 cm and 22.9 cm. It also says gold changes color because its energy steps grow as it shrinks. For gold particles the accepted cause is different: light makes the free electrons slosh together, an effect called a surface plasmon. The growing energy steps explain the dots in problem 4.","plot":"Share of atoms on the surface","check":{"q":"A catalyst is ground from 1 mm grains to 10 nm grains, with the same total mass. How much more surface does it have?","options":[{"label":"100,000 times","right":true,"why":"Area for a fixed mass goes as 1 divided by grain size. 1 mm is 100,000 times 10 nm."},{"label":"100 times","right":false,"why":"Count the zeros: 1 mm is 1,000,000 nm, so the grains are 100,000 times smaller."},{"label":"10¹⁵ times","right":false,"why":"That is how many more grains there are. Each one has far less area than before."}]},"recap":"Shrinking a thing changes the balance between its surface and its inside. Next: an industry that has been shrinking one thing on schedule for decades."},{"id":"moore","nav":"Moore’s laws","title":"Fit a thousand transistors where one used to be","ref":"Chapter 2, “Some Nano Challenges”, and Figure 2.4, PDF pages 19–20","problem":"The space one transistor needs halves every 18 months. The cost of the factory doubles every 36 months. Start in 1995 with 350 nm features, the first point on the book’s chart. What fits in the space of one 1995 transistor 15 years later, and what does the factory cost?","predict":{"q":"After 15 years, about how many transistors fit where one did?","options":[{"label":"10","right":false,"why":"Ten is the number of halvings. Each one doubles the count."},{"label":"100","right":false,"why":"Fifteen years holds ten halvings, and ten doublings go well past 100."},{"label":"1,000","right":true,"why":"Ten halvings give 2¹⁰ = 1,024, which the book rounds to 1,000."}]},"controls":{"t":"Years after 1995, \u003ci>t\u003c/i>","p":"Months for the area to halve, \u003ci>T\u003c/i>"},"presets":{"a":"15 years at 18 months (book)","b":"Rate the chart shows"},"key":["Gold square: the space one 1995 transistor filled, now divided among its successors. Each ruby bar is one gate; past 16 a side only the grid is drawn.","Coins: the cost of the factory, one coin for each $2 billion.","Long scale: the year.","Column: feature size, falling from 350 nm. The ruby strip starts at 100 nm."],"out":{"count":"Transistors in the old space","feature":"Feature size","cost":"Factory cost","year":"Year"},"law":"\u003cp>Anything that doubles at a steady interval grows as a power of two. Both of Moore’s laws have that form. The second runs at half the speed.\u003c/p>\u003cdiv class='eq'>\u003cspan>\u003ci>N\u003c/i> = 2\u003csup>12\u003ci>t\u003c/i>/\u003ci>T\u003c/i>\u003c/sup>\u003c/span>\u003cspan>\u003ci>L\u003c/i> = 350 nm / √\u003ci>N\u003c/i>\u003c/span>\u003cspan>\u003ci>C\u003c/i> = \u003ci>C\u003c/i>₀ · √\u003ci>N\u003c/i>\u003c/span>\u003c/div>\u003cp>\u003ci>N\u003c/i> is the number of transistors in the old space, \u003ci>t\u003c/i> the years, \u003ci>T\u003c/i> the months per halving, \u003ci>L\u003c/i> the feature size, \u003ci>C\u003c/i> the factory cost and \u003ci>C\u003c/i>₀ its cost in 1995, about $2 billion read off the chart.\u003c/p>\u003cp>Halving an area shrinks its side by only √2, so features halve every two generations. That is also when the factory cost doubles.\u003c/p>","limits":"These are trends in past data, not laws of nature. The book expects trouble near 50 nm around 2010, when features reach sizes where material properties shift and electrons start to leak. The model knows nothing about that and keeps halving.","note":"The text and the chart disagree. Figure 2.4 goes from 350 nm in 1995 to about 100 nm in 2003 and 50 nm in 2010. That is one area halving every 27 to 32 months, not every 18. Press “Rate the chart shows” to follow the drawn curve. The ruby dots on the plot are read off the book’s chart by eye.","plot":"Feature size by year","check":{"q":"Another process halves its area every 24 months. How long until 64 fit where one did?","options":[{"label":"6 years","right":false,"why":"64 = 2⁶, so six halvings are needed, but each takes two years."},{"label":"12 years","right":true,"why":"64 = 2⁶, and six halvings of two years each make 12."},{"label":"128 years","right":false,"why":"That multiplies 64 by 2. Count the doublings instead: there are only six."}]},"recap":"Steady halving drives chips into the nanoscale. Next: what happens to a wire when it gets there."},{"id":"wire","nav":"A one-atom wire","title":"Thin a wire until Ohm’s law needs help","ref":"Chapter 1, PDF page 11, and Chapter 3, “Electrical Conduction and Ohm’s Law”, PDF pages 32–33","problem":"The book says a nanoscale wire need not obey Ohm’s law, because electrons cannot flow like a river through a wire one atom wide. Take a square gold wire 130 nm wide, the chip feature size it gives for 2002. Thin it to one atom. When does the everyday formula stop working?","predict":{"q":"A gold wire is one atom wide and 10 nm long. You make it ten times shorter. What happens to its resistance?","options":[{"label":"It falls to a tenth","right":false,"why":"That holds for a thick wire. Here most of the resistance sits where the electrons enter and leave, and that part ignores length."},{"label":"It drops by less than a fifth","right":true,"why":"About 12.9 kΩ comes from squeezing electrons into a single lane, whatever the length."},{"label":"It rises","right":false,"why":"A shorter wire is never harder to cross. It just helps much less than you would expect."}]},"controls":{"d":"Wire width, \u003ci>d\u003c/i>","l":"Wire length, \u003ci>L\u003c/i>","v":"Voltage, \u003ci>V\u003c/i>"},"presets":{"a":"2002 chip line (book width)","b":"One atom wide"},"key":["Wire between the clamps: thickness and length are drawn on a compressed scale. Below 1.2 nm it becomes a row of atoms.","Meter: current. Each long mark is ten times the one before.","Knob behind the wire: voltage.","Column: share of the resistance that comes from the ends."],"out":{"r":"Resistance","i":"Current","perSecond":"Electrons per second","lanes":"Lanes open to electrons","share":"Resistance from the ends","ohm":"Everyday formula alone"},"law":"\u003cp>Current is still voltage divided by resistance. What changes is where the resistance comes from.\u003c/p>\u003cdiv class='eq'>\u003cspan>\u003ci>V\u003c/i> = \u003ci>IR\u003c/i>\u003c/span>\u003cspan>\u003ci>R\u003c/i> ≈ ρ\u003ci>L\u003c/i>/\u003ci>d\u003c/i>² + (\u003ci>h\u003c/i>/2\u003ci>e\u003c/i>²)/\u003ci>M\u003c/i>\u003c/span>\u003c/div>\u003cp>The first term is the everyday one: electrons bump along a wire of length \u003ci>L\u003c/i>, width \u003ci>d\u003c/i> and resistivity ρ. The second is the price of entry. Electrons are waves, so only a whole number of lanes \u003ci>M\u003c/i> fits across the wire. Each lane has a fixed resistance that no shortening removes, \u003ci>h\u003c/i>/2\u003ci>e\u003c/i>² = 12.9 kΩ, where \u003ci>h\u003c/i> is Planck’s constant and \u003ci>e\u003c/i> the electron’s charge.\u003c/p>\u003cp>In a thick wire \u003ci>M\u003c/i> is huge and the second term vanishes. At one atom, \u003ci>M\u003c/i> = 1.\u003c/p>","limits":"The book gives this idea without numbers. The gold values (ρ = 24.4 Ω·nm, lanes from \u003ci>M\u003c/i> ≈ \u003ci>k\u003c/i>²\u003ci>d\u003c/i>²/4π with \u003ci>k\u003c/i> = 12 per nm), the starting length and the starting voltage are added. Adding the two terms is an estimate. Real thin wires resist more, because electrons also scatter off the sides, and gold chains one atom wide have been pulled only a few atoms long.","note":"“Ohm’s law fails” needs care. At small voltages a one-atom contact still has current proportional to voltage. What fails is the rule engineers pair with it, that resistance scales as length over area.","plot":"Resistance against length, at your width","check":{"q":"A very short gold contact widens from one lane to three. Roughly what is its resistance now?","options":[{"label":"12.9 kΩ, unchanged","right":false,"why":"Each new lane carries its own current alongside the first."},{"label":"4.3 kΩ","right":true,"why":"Three equal lanes in parallel: 12.9 kΩ ÷ 3."},{"label":"1.4 kΩ","right":false,"why":"That divides by nine. The lanes themselves are what you count, so divide by three."}]},"recap":"In a narrow wire, electron waves only fit in whole numbers. Next: trap them in all three directions and the energy itself comes in steps."},{"id":"dot","nav":"Glowing dots","title":"Choose a color by choosing a size","ref":"Chapter 3, “Optics”, PDF pages 34–35, and Chapter 8, “Nanoluminescent Tags”, PDF pages 102–103","problem":"The book compares small particles to small bells: the smaller the bell, the higher the note. Biologists use this to tag cells with quantum dots whose color is set by size, all lit by one lamp. Which size glows which color, and which lamp can light them all?","predict":{"q":"Two dots are made of the same material. The smaller one glows…","options":[{"label":"redder","right":false,"why":"Red light has the smallest energy steps. A smaller dot has larger ones."},{"label":"bluer","right":true,"why":"Squeezing the electron raises its energy step, and higher energy means bluer light."},{"label":"the same color","right":false,"why":"That is true for lumps you can see. At a few nanometers, size sets the energy step."}]},"controls":{"d":"Dot diameter, \u003ci>D\u003c/i>","lamp":"Lamp wavelength, λ\u003csub>lamp\u003c/sub>"},"presets":{"a":"4 nm dot, violet lamp","b":"Green lamp"},"key":["Ball in the caliper: the dot you chose, enlarged about ten million times. Gray means it cannot absorb the lamp’s light.","Vials: dots of 2 to 7 nm under the same lamp. The one nearest your size is outlined.","Column: photon energy from 1.7 to 3.5 eV, one sleeve for the lamp and one for the dot."],"out":{"wave":"Wavelength of the dot’s light","energy":"Energy step of the dot","extra":"Extra energy from being small","lampE":"Energy of a lamp photon","glows":"Does it glow?"},"yes":"Yes","no":"No, the lamp is too weak","law":"\u003cp>An electron confined to a small space can only hold certain energies. The tighter the space, the wider the steps. When it drops a step it gives off one photon with exactly that energy.\u003c/p>\u003cdiv class='eq'>\u003cspan>\u003ci>E\u003c/i> = \u003ci>hc\u003c/i>/λ ≈ 1240 eV·nm / λ\u003c/span>\u003c/div>\u003cp>\u003ci>E\u003c/i> is the energy step, λ the wavelength of the light, \u003ci>h\u003c/i> Planck’s constant and \u003ci>c\u003c/i> the speed of light. In a large lump of this material the step is 1.74 eV. Everything above that comes from size.\u003c/p>\u003cp>To light a dot, one lamp photon must carry at least the dot’s energy step. A violet lamp therefore lights every size at once, and each still answers in its own color.\u003c/p>","limits":"The book gives no numbers here. The dots are cadmium selenide, using the size curve measured by Yu and co-workers (\u003ci>Chemistry of Materials\u003c/i>, 2003), all added. The curve is for absorbed light; the glow is really slightly redder. Colors on a screen are approximate.","note":"The book lights two groups with one lamp by choosing sizes whose frequencies are even multiples of each other. That is not needed: any lamp photon with more energy than the dot’s step will do. It also says the dots can be made of nontoxic material. The ones here contain cadmium, which is toxic, and are sealed in a shell for use in cells.","plot":"Wavelength against diameter","check":{"q":"You have blue dots (step 2.7 eV) and red dots (1.9 eV) but only a 500 nm lamp (2.5 eV). What glows?","options":[{"label":"Both","right":false,"why":"The blue dot needs 2.7 eV and each lamp photon brings only 2.5."},{"label":"Only the red dots","right":true,"why":"2.5 eV clears the red dot’s 1.9 eV step but not the blue dot’s 2.7."},{"label":"Only the blue dots","right":false,"why":"The blue dots have the bigger step, so they are the harder ones to light."}]},"recap":"Size is now a design choice, if you can make particles to order. Next: why nobody makes them one atom at a time."},{"id":"build","nav":"Atom by atom","title":"Build a handful of matter one atom at a time","ref":"Chapter 4, “Nanobricks and Building Blocks”, PDF page 51","problem":"A few ounces of material holds about 6 × 10²³ atoms. A machine places a million atoms every second. How long does the job take, and how many machines would finish it in a day?","predict":{"q":"One machine places a million atoms a second. How long for 6 × 10²³ atoms?","options":[{"label":"About 19 thousand years","right":false,"why":"Divide again: 6 × 10²³ ÷ 10⁶ leaves 6 × 10¹⁷ seconds, and a year has only 3 × 10⁷."},{"label":"About 19 million years","right":false,"why":"This is the figure in the book, but it doesn’t follow from a million a second. See “Checking the book” below."},{"label":"About 19 billion years","right":true,"why":"6 × 10¹⁷ seconds ÷ 3.2 × 10⁷ seconds a year. That is longer than the universe has existed."}]},"controls":{"rate":"Atoms per second, each machine, \u003ci>r\u003c/i>","machines":"Machines, \u003ci>m\u003c/i>","moles":"Atoms to place, \u003ci>N\u003c/i>"},"presets":{"a":"A million a second (book)","b":"A billion a second","c":"Done in a day"},"key":["Tip: sets one atom, shown in ruby, at a slow speed for show.","Pile: grows with the number of atoms to place, on a compressed scale.","Rack of pegs: one peg for 1 machine, then one more for every tenfold.","Column: time to finish. The marks are 1 second, 1 day, 1 year, 80 years and the age of the universe."],"out":{"atoms":"Atoms to place","seconds":"Time to finish","age":"Multiple of the universe’s age","forADay":"Machines to finish in a day"},"law":"\u003cp>This is a rate problem: work divided by speed. What makes it hopeless is the size of the numerator.\u003c/p>\u003cdiv class='eq'>\u003cspan>\u003ci>t\u003c/i> = \u003ci>N\u003c/i> / (\u003ci>r\u003c/i> · \u003ci>m\u003c/i>)\u003c/span>\u003c/div>\u003cp>\u003ci>t\u003c/i> is the time, \u003ci>N\u003c/i> the number of atoms, \u003ci>r\u003c/i> the atoms each machine places per second and \u003ci>m\u003c/i> the number of machines.\u003c/p>\u003cp>Faster tips help tenfold at a time, but you need ten trillion-fold. Only working in parallel gets there. In self-assembly, which the book calls probably the most important way to make nanostructures, every molecule finds its own place at the same moment, so in effect \u003ci>m\u003c/i> is as large as \u003ci>N\u003c/i>.\u003c/p>","limits":"The count is 6.022 × 10²³, the number of atoms in 12 grams of carbon. The model ignores time to fetch atoms, mistakes and repairs, all of which make it slower. The age of the universe, 13.8 billion years, is added.","note":"The book quotes 19 million years, then says a million atoms a second would still take 6 × 10¹⁷ seconds. That second number is right, and it equals 19 billion years. The 19 million figure needs a billion atoms a second. The two sentences describe rates a thousand times apart. Press “A billion a second” to see it.","plot":"Time against number of machines","check":{"q":"A million machines each place a billion atoms a second. How long for 6 × 10²³ atoms?","options":[{"label":"About 19 days","right":false,"why":"10⁶ × 10⁹ = 10¹⁵ atoms a second, which leaves 6 × 10⁸ seconds. That is years."},{"label":"About 19 years","right":true,"why":"Together they place 10¹⁵ a second. 6 × 10⁸ seconds is 19 years."},{"label":"About 19,000 years","right":false,"why":"One step too many. Combine the machines first: 10¹⁵ atoms a second."}]},"recap":"Matter has to build itself. It can, because some molecules recognize each other. Next: the best-known pair of all."},{"id":"probe","nav":"A DNA probe","title":"Find one strand of DNA among billions","ref":"Chapter 7, “Biosensors”, PDF pages 90–92","problem":"DNA has four letters. A pairs only with T, and C only with G. To detect a germ, make a short strand that pairs with a piece of its DNA. How long must it be so that random DNA doesn’t set it off by chance? The book works out 6 letters and 15.","predict":{"q":"You lengthen the probe from 6 letters to 7. How many different strands are possible now?","options":[{"label":"Four more","right":false,"why":"The new letter multiplies the choices. It doesn’t add to them."},{"label":"Twice as many","right":false,"why":"Doubling would fit a two-letter code. DNA has four."},{"label":"Four times as many","right":true,"why":"Every old strand can end in A, C, G or T, so 4,096 becomes 16,384."}]},"controls":{"n":"Probe length, \u003ci>n\u003c/i>","tested":"Random strands in the sample, \u003ci>N\u003c/i>","wrong":"Wrong letters in the sample strand"},"presets":{"a":"6 letters (book)","b":"15 letters (book)","c":"The book’s CGCGTTC"},"key":["Lower comb: the probe. Upper comb: a strand from the sample. Partner letters have teeth that fill the gap exactly.","A wrong letter, in ruby, props the combs apart.","Vial of gold dots: ruby when the dots are apart, blue when a match draws them together.","Column: false matches expected, on a tenfold scale."],"out":{"combos":"Possible strands","chance":"Chance one random strand matches","expected":"False matches expected","mass":"Mass of the paired letters","binds":"Does this strand bind?"},"yes":"Yes, the vial turns blue","no":"No, the vial stays ruby","law":"\u003cp>Each letter multiplies the possibilities by four, so a slightly longer probe is enormously choosier.\u003c/p>\u003cdiv class='eq'>\u003cspan>\u003ci>W\u003c/i> = 4\u003csup>\u003ci>n\u003c/i>\u003c/sup>\u003c/span>\u003cspan>\u003ci>F\u003c/i> = \u003ci>N\u003c/i> / 4\u003csup>\u003ci>n\u003c/i>\u003c/sup>\u003c/span>\u003c/div>\u003cp>\u003ci>W\u003c/i> is the number of possible strands, \u003ci>n\u003c/i> the probe length, \u003ci>N\u003c/i> the random strands it meets and \u003ci>F\u003c/i> the false matches to expect. The probe is safe when \u003ci>F\u003c/i> is far below 1.\u003c/p>\u003cp>One pair weighs about 10⁻²¹ grams, too little to weigh. So the book’s sensor ties the strands to gold dots. When a match pulls the dots together, the whole liquid changes color.\u003c/p>","limits":"The model treats the sample as random letters and every match as all or nothing. Real genomes repeat themselves, and long strands with one wrong letter can still stick if the liquid is too cool. Test designers control temperature and salt for that reason. This lesson is for learning, not for designing a medical test.","note":"The book says a probe of 10 to 15 letters can sense its target “without any errors”, and gives one chance in a billion for 15. The exact odds are 1 in 1,073,741,824 for each strand tested. With billions of strands in a sample, a few false matches are expected even at 15. Letters after the first seven are added.","plot":"False matches against probe length","check":{"q":"A 12-letter probe (16.8 million possible strands) meets a billion random strands. How many false matches should you expect?","options":[{"label":"None","right":false,"why":"Each strand has a small chance, but there are a billion of them."},{"label":"About 60","right":true,"why":"1,000,000,000 ÷ 16,777,216 ≈ 60. The probe needs more letters."},{"label":"About a billion","right":false,"why":"That would mean every strand matches. Only 1 in 16.8 million does."}]},"recap":"That closes the loop: size changes what matter does, and recognition lets it assemble and sense by itself. The book goes on to solar cells, memories and molecular electronics in Chapter 9, none of which are covered here."}]};
+const F = makeFigs(kit, M, T.figs), $ = (id) => document.getElementById(id), U = T.ui;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const nf = (d) => new Intl.NumberFormat(T.lang, { maximumFractionDigits: d });
+const sci = (x, d = 1) => { let e = Math.floor(Math.log10(x)), m = +(x / 10 ** e).toFixed(d); if (m >= 10) { m = 1; e++; } return (m === 1 ? "" : m + " × ") + "10<sup>" + String(e).replace("-", "−") + "</sup>"; };
+const num = (x) => x === 0 ? "0" : x >= 1e7 || x < 1e-3 ? sci(x) : x >= 100 ? nf(0).format(x) : nf(x >= 10 ? 1 : x >= 1 ? 2 : 4).format(+x.toPrecision(3));
+const exact = (x) => x < 1e10 ? nf(0).format(Math.round(x)) : sci(x);
+const len = (m) => { const nm = m * 1e9; return nm < 1000 ? num(+nm.toPrecision(3)) + " nm" : nm < 1e6 ? num(nm / 1e3) + " µm" : nm < 1e7 ? num(nm / 1e6) + " mm" : nm < 1e9 ? num(nm / 1e7) + " cm" : num(nm / 1e9) + " m"; };
+const pct = (x) => x < 1e-4 ? sci(x * 100) + "%" : nf(x < 0.01 ? 2 : x < 0.1 ? 1 : 0).format(x * 100) + "%";
+const ohm = (r) => r >= 1e6 ? num(r / 1e6) + " MΩ" : r >= 1e3 ? num(r / 1e3) + " kΩ" : num(r) + " Ω";
+const amp = (i) => i >= 1 ? num(i) + " A" : i >= 1e-3 ? num(i * 1e3) + " mA" : i >= 1e-6 ? num(i * 1e6) + " µA" : num(i * 1e9) + " nA";
+const time = (s) => { const y = s / M.YEAR; return s < 1e-3 ? num(s) + " s" : s < 120 ? num(s) + " s" : s < 7200 ? num(s / 60) + " min" : s < 172800 ? num(s / 3600) + " hours" : y < 2 ? num(s / 86400) + " days" : y < 1e6 ? num(y) + " years" : y < 1e9 ? num(y / 1e6) + " million years" : y < 1e13 ? nf(1).format(y / 1e9) + " billion years" : sci(y) + " years"; };
+const money = (b) => "$" + nf(b < 10 ? 1 : 0).format(b) + " billion";
+const L10 = Math.log10, p10 = (x) => 10 ** x, tens = (a, b, f = (e) => "10" + sup(e), step = 1) => { const r = []; for (let e = a; e <= b; e += step) r.push([e, f(e)]); return r; };
+const sup = (e) => String(e).replace(/./g, (c) => ({ "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" })[c]);
+const D0 = L10(0.29), D1 = L10(130), A9 = L10(0.9144);
+const frac = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+
+// c: slider -> [min, max, step, start, format]. m: slider values -> model inputs. d: -> drawing inputs.
+const LABS = {
+  cube: {
+    c: { n: [0, 29, 1, 2, (x) => x], a0: [-1, A9, "any", A9, (x) => len(p10(x))] },
+    m: (r) => M.cube({ n: r.n, a0: p10(r.a0) }), d: (r) => r,
+    fix: (r) => ({ n: M.maxCuts(p10(r.a0)) }),
+    presets: { a: { n: 2, a0: A9 }, b: (r) => ({ n: Math.ceil(Math.log2(p10(r.a0) * 1e7)) }), c: (r) => ({ n: M.maxCuts(p10(r.a0)) }) },
+    out: { edge: [(o) => o.edge, len], pieces: [(o) => o.pieces, exact], area: [(o) => o.area, (x) => num(x) + " m²"], surface: [(o) => o.surface, pct], mass: [(o, r) => 19300 * p10(r.a0) ** 3, (x) => num(x) + " kg"] },
+    work: (o, r) => [`<i>a</i> = ${frac(len(p10(r.a0)), "2<sup>" + r.n + "</sup>")} = <b>${len(o.edge)}</b>`, `pieces = 8<sup>${r.n}</sup> = <b>${exact(o.pieces)}</b>`, `<i>S</i> = 6 × (${num(p10(r.a0))} m)² × 2<sup>${r.n}</sup> = <b>${num(o.area)} m²</b>`, `atoms along one side = ${len(o.edge)} ÷ 0.257 nm = <b>${num(o.across)}</b>`, `share on the surface = 1 − ${frac("(" + num(o.across) + " − 2)³", "(" + num(o.across) + ")³")} = <b>${pct(o.surface)}</b>`],
+    plot: (r, o) => ({ x: [0, 4], xt: [[0, "1 nm"], [1, "10 nm"], [2, "100 nm"], [3, "1 µm"], [4, "10 µm"]], y: [0, 1], yt: [[0, "0%"], [0.5, "50%"], [1, "100%"]], lines: [{ f: (x) => M.cube({ n: 0, a0: p10(x - 9) }).surface }], at: [L10(o.nm), o.surface], off: o.nm > 1e4 }),
+  },
+  moore: {
+    c: { t: [0, 18, 0.5, 15, (x) => nf(1).format(x) + " years"], p: [18, 36, 1, 18, (x) => x + " months"] },
+    m: (r) => M.moore(r), d: (r) => r, presets: { a: { t: 15, p: 18 }, b: { t: 15, p: 32 } },
+    out: { count: [(o) => o.count, exact], feature: [(o) => o.feature, (x) => num(x) + " nm"], cost: [(o) => o.cost, money], year: [(o) => o.year, (x) => Math.floor(x)] },
+    work: (o, r) => [`halvings = 12 × ${r.t} ÷ ${r.p} = <b>${num(o.gens)}</b>`, `<i>N</i> = 2<sup>${num(o.gens)}</sup> = <b>${exact(o.count)}</b>`, `<i>L</i> = ${frac("350 nm", "√" + exact(o.count))} = <b>${num(o.feature)} nm</b>`, `<i>C</i> = $2 billion × √${exact(o.count)} = <b>${money(o.cost)}</b>`],
+    plot: (r) => ({ x: [1995, 2013], xt: [[1995, "1995"], [2001, "2001"], [2007, "2007"], [2013, "2013"]], y: [L10(4), L10(400)], yt: [[1, "10 nm"], [2, "100 nm"]], lines: [{ f: (x) => L10(M.moore({ t: x - 1995, p: r.p }).feature) }], dots: [[1995, 350], [2003, 100], [2010, 50]].map(([a, b]) => [a, L10(b)]), at: [1995 + r.t, L10(M.moore(r).feature)] }),
+  },
+  wire: {
+    c: { d: [D0, D1, "any", D1, (x) => num(p10(x)) + " nm"], l: [0, 3, "any", 3, (x) => len(p10(x) * 1e-9)], v: [1, 100, 1, 10, (x) => x + " mV"] },
+    m: (r) => M.wire({ v: r.v / 1000, d: p10(r.d), l: p10(r.l) }), d: (r) => ({ v: r.v / 1000, d: p10(r.d), l: p10(r.l) }),
+    presets: { a: { d: D1, l: 3, v: 10 }, b: { d: D0, l: 0, v: 10 } },
+    out: { r: [(o) => o.r, ohm], ohm: [(o) => o.bulk, ohm], share: [(o) => o.share, pct], lanes: [(o) => o.lanes, exact], i: [(o) => o.i, amp], perSecond: [(o) => o.perSecond, num] },
+    work: (o, r) => [`everyday part = ${frac("24.4 Ω·nm × " + num(p10(r.l)) + " nm", "(" + num(p10(r.d)) + " nm)²")} = <b>${ohm(o.bulk)}</b>`, `lanes <i>M</i> ≈ 144 × ${num(o.area)} ÷ 4π = <b>${exact(o.lanes)}</b>`, `ends = 12.9 kΩ ÷ ${exact(o.lanes)} = <b>${ohm(o.contact)}</b>`, `<i>R</i> = ${ohm(o.bulk)} + ${ohm(o.contact)} = <b>${ohm(o.r)}</b>`, `<i>I</i> = ${r.v} mV ÷ ${ohm(o.r)} = <b>${amp(o.i)}</b>`],
+    plot: (r, o) => { const g = (l) => M.wire({ v: 0.01, d: p10(r.d), l: p10(l) }), lo = Math.floor(L10(g(0).bulk)), hi = Math.ceil(L10(g(3).r)); return { x: [0, 3], xt: [[0, "1 nm"], [1, "10 nm"], [2, "100 nm"], [3, "1 µm"]], y: [lo, hi], yt: tens(lo, hi, (e) => ohm(p10(e))), lines: [{ f: (l) => L10(g(l).bulk), dim: true, label: "everyday formula" }, { f: (l) => L10(g(l).r), label: "with the ends", up: true }], at: [r.l, L10(o.r)] }; },
+  },
+  dot: {
+    c: { d: [2, 7, 0.1, 4, (x) => nf(1).format(x) + " nm"], lamp: [365, 650, 5, 400, (x) => x + " nm"] },
+    m: (r) => M.dot(r), d: (r) => r, presets: { a: { d: 4, lamp: 400 }, b: { lamp: 530 } },
+    out: { wave: [(o) => o.wave, (x) => nf(0).format(x) + " nm"], energy: [(o) => o.energy, (x) => x.toFixed(2) + " eV"], extra: [(o) => o.extra, (x) => x.toFixed(2) + " eV"], lampE: [(o) => o.lampE, (x) => x.toFixed(2) + " eV"], glows: [(o) => +o.glows, (x, t) => x ? t.yes : t.no, true] },
+    work: (o, r) => [`measured curve at ${nf(1).format(r.d)} nm: λ = <b>${nf(0).format(o.wave)} nm</b>`, `<i>E</i> = 1240 ÷ ${nf(0).format(o.wave)} = <b>${o.energy.toFixed(2)} eV</b>`, `from size = ${o.energy.toFixed(2)} − 1.74 = <b>${o.extra.toFixed(2)} eV</b>`, `lamp photon = 1240 ÷ ${r.lamp} = <b>${o.lampE.toFixed(2)} eV</b>`, `${o.lampE.toFixed(2)} ${o.glows ? "&gt;" : "≤"} ${o.energy.toFixed(2)}, so the dot ${o.glows ? "<b>glows</b>" : "<b>stays dark</b>"}`],
+    plot: (r, o) => ({ x: [2, 7], xt: [2, 3, 4, 5, 6, 7].map((d) => [d, d + " nm"]), y: [350, 700], yt: [[400, "400 nm"], [500, "500"], [600, "600"], [700, "700"]], lines: [{ f: (d) => M.dot({ d, lamp: 400 }).wave }], h: [r.lamp, "lamp"], at: [r.d, o.wave] }),
+  },
+  build: {
+    c: { rate: [0, 15, 1, 6, (x) => exact(p10(x))], machines: [0, 15, 0.1, 0, (x) => exact(p10(x))], moles: [-15, 2, 1, 0, (x) => sci(M.NA * p10(x))] },
+    m: (r) => M.build({ moles: p10(r.moles), rate: p10(r.rate), machines: p10(r.machines) }), d: (r) => r,
+    presets: { a: { rate: 6, machines: 0, moles: 0 }, b: { rate: 9, machines: 0, moles: 0 }, c: { rate: 6, machines: 12.9, moles: 0 } },
+    out: { seconds: [(o) => o.seconds, time], age: [(o) => o.years / 13.8e9, (x) => (x >= 1e-3 ? num(x) : sci(x)) + " times"], atoms: [(o) => o.atoms, (x) => sci(x)], forADay: [(o) => Math.max(1, o.forADay), exact] },
+    work: (o, r) => [`together = ${sci(p10(r.rate))} × ${exact(p10(r.machines))} = <b>${sci(p10(r.rate + r.machines))} atoms a second</b>`, `<i>t</i> = ${sci(o.atoms)} ÷ ${sci(p10(r.rate + r.machines))} = <b>${o.seconds >= 1e4 || o.seconds < 1e-3 ? sci(o.seconds) : num(o.seconds)} s</b>`, `÷ 3.16 × 10<sup>7</sup> s a year = <b>${o.years < 1 ? sci(o.years) + " years" : time(o.seconds)}</b>`, `for one day = ${frac(sci(o.atoms), sci(p10(r.rate)) + " × 86,400")} = <b>${exact(Math.max(1, Math.ceil(o.forADay)))} machine${o.forADay <= 1 ? "" : "s"}</b>`],
+    plot: (r, o) => { const g = (m) => L10(M.build({ moles: p10(r.moles), rate: p10(r.rate), machines: p10(m) }).seconds), hi = Math.max(6, Math.ceil(g(0))), lo = Math.min(4, Math.floor(g(15))), st = Math.ceil((hi - lo) / 5); return { x: [0, 15], xt: tens(0, 15, (e) => e ? "10" + sup(e) : "1", 5), y: [lo, hi], yt: tens(Math.ceil(lo / st) * st, hi, (e) => "10" + sup(e) + " s", st), lines: [{ f: g }], h: [L10(86400), "one day"], at: [r.machines, g(r.machines)] }; },
+  },
+  probe: {
+    c: { n: [1, 15, 1, 6, (x) => x + (x === 1 ? " letter" : " letters")], tested: [0, 10, 1, 0, (x) => exact(p10(x))], wrong: [0, 3, 1, 0, (x) => x] },
+    m: (r) => M.probe({ n: Math.round(r.n), wrong: Math.round(r.wrong), tested: p10(r.tested) }), d: (r) => r, snap: ["n", "wrong"],
+    presets: { a: { n: 6, tested: 0, wrong: 0 }, b: { n: 15, tested: 0, wrong: 0 }, c: { n: 7, tested: 0, wrong: 0 } },
+    out: { combos: [(o) => o.combos, exact], chance: [(o) => 1 / o.combos, (x) => "1 in " + exact(1 / x)], expected: [(o) => o.expected, num], mass: [(o) => o.mass, (x) => sci(x) + " g"], binds: [(o) => +o.binds, (x, t) => x ? t.yes : t.no, true] },
+    work: (o, r) => [`strand ${o.strand}, probe ${o.probe}`, `<i>W</i> = 4<sup>${r.n}</sup> = <b>${exact(o.combos)}</b>`, `<i>F</i> = ${frac(exact(p10(r.tested)), exact(o.combos))} = <b>${num(o.expected)}</b>`, `chance of at least one = 1 − e<sup>−<i>F</i></sup> = <b>${pct(o.any)}</b>`, `mass = ${r.n} × 1.08 × 10<sup>−21</sup> g = <b>${sci(o.mass)} g</b>`],
+    plot: (r) => { const g = (n) => r.tested - n * L10(4), hi = Math.ceil(g(1) + 0.5), lo = Math.floor(g(15)), st = 3; return { x: [1, 15], xt: [1, 3, 6, 9, 12, 15].map((n) => [n, String(n)]), y: [lo, hi], yt: tens(Math.ceil(lo / st) * st, hi, (e) => e ? "10" + sup(e) : "1", st), lines: [{ f: g }], h: hi > 0.4 ? [0, "one false match"] : null, at: [r.n, g(r.n)] }; },
+  },
+};
+
+const saved = {}, answers = {};
+function plot(box, s, begin) {
+  const W = Math.max(260, box.clientWidth), H = 230, l = 58, r = 14, t = 14, b = 30;
+  const X = (x) => l + (x - s.x[0]) / (s.x[1] - s.x[0]) * (W - l - r), Y = (y) => t + (1 - (y - s.y[0]) / (s.y[1] - s.y[0])) * (H - t - b);
+  let o = "";
+  for (const [y, n] of s.yt) o += `<path class="grid" d="M${l} ${Y(y).toFixed(1)}H${W - r}"/><text x="${l - 8}" y="${(Y(y) + 4).toFixed(1)}" text-anchor="end">${n}</text>`;
+  s.xt.forEach(([x, n], i) => { o += `<text x="${X(x).toFixed(1)}" y="${H - 8}" text-anchor="${i === s.xt.length - 1 ? "end" : i ? "middle" : "start"}">${n}</text>`; });
+  if (s.h && s.h[0] >= s.y[0] && s.h[0] <= s.y[1]) o += `<path class="ref" d="M${l} ${Y(s.h[0]).toFixed(1)}H${W - r}"/><text class="tag" x="${W - r}" y="${(Y(s.h[0]) - 6).toFixed(1)}" text-anchor="end">${s.h[1]}</text>`;
+  for (const q of s.lines) {
+    const pts = Array.from({ length: 81 }, (_, i) => s.x[0] + (s.x[1] - s.x[0]) * i / 80).map((x) => `${X(x).toFixed(1)} ${Y(q.f(x)).toFixed(1)}`);
+    o += `<path class="line${q.dim ? " dim" : ""}" d="M${pts.join("L")}"/>`;
+    if (q.label) { const x = s.x[0] + (s.x[1] - s.x[0]) * (q.up ? 0.04 : 0.42), y = Y(q.f(x)); o += `<text class="tag" x="${X(x).toFixed(1)}" y="${(q.up ? y - 9 : y + 20).toFixed(1)}">${q.label}</text>`; }
+  }
+  for (const [x, y] of s.dots || []) o += `<circle class="seen" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4"/>`;
+  if (begin && !begin.off) o += `<circle class="begin" cx="${X(begin.at[0]).toFixed(1)}" cy="${Math.min(H - b, Math.max(t, Y(begin.at[1]))).toFixed(1)}" r="5"/>` + (Math.hypot(X(begin.at[0]) - X(s.at[0]), Y(begin.at[1]) - Y(s.at[1])) > 40 || s.off ? `<text class="tag" x="${(X(begin.at[0]) - 9).toFixed(1)}" y="${(Math.min(H - b, Math.max(t, Y(begin.at[1]))) + 18).toFixed(1)}" text-anchor="${X(begin.at[0]) > l + 60 ? "end" : "start"}">${U.begin}</text>` : "");
+  if (s.off) o += `<text class="tag" x="${W - r}" y="${t + 16}" text-anchor="end">${U.off}</text>`; else o += `<circle class="here" cx="${X(s.at[0]).toFixed(1)}" cy="${Y(s.at[1]).toFixed(1)}" r="6"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${box.dataset.label}">${o}</svg>`;
+}
+
+for (const t of T.problems) {
+  const id = t.id, lab = LABS[id], keys = Object.keys(lab.c), input = Object.fromEntries(keys.map((k) => [k, $(`${id}-${k}`)]));
+  const start = Object.fromEntries(keys.map((k) => [k, lab.c[k][3]])), raw = { ...start }, eased = { ...start };
+  const live = document.querySelector(`#${id} .live`), say = $(`${id}-say`), work = $(`${id}-work`), chart = $(`${id}-plot`), stage = document.querySelector(`#${id} .fig`);
+  const first = lab.m(start);
+  let ref = { ...raw }, refKey = null, frame = 0, last = 0, clock = 0, open = 0, seen = false;
+  live.closest("svg").querySelector(".base").innerHTML = F[id].base;
+  for (const k in lab.out) $(`${id}-b-${k}`).innerHTML = lab.out[k][1](lab.out[k][0](first, start), t);
+
+  function paint() { const o = lab.m(eased); live.innerHTML = F[id].draw({ ...lab.d(eased), open }, o, clock); }
+  function tick(now) {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+    let moving = false;
+    for (const k of keys) {
+      const gap = raw[k] - eased[k], span = lab.c[k][1] - lab.c[k][0];
+      if (calm.matches || lab.snap?.includes(k) || Math.abs(gap) < span * 1e-3) eased[k] = raw[k]; else { eased[k] += gap * (1 - Math.exp(-dt / 0.14)); moving = true; }
+    }
+    if (open > 0.05 && !calm.matches) { open *= Math.exp(-dt / 0.16); moving = true; } else open = 0;
+    const idle = F[id].alive && !calm.matches && seen;
+    if (idle) { clock += dt; moving = true; }
+    paint();
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  }
+  const run = () => { if (!frame) { last = 0; frame = requestAnimationFrame(tick); } };
+
+  function words(o) {
+    const before = lab.m(ref), up = [], down = [], same = [];
+    for (const k in lab.out) {
+      const [get, , flag] = lab.out[k], a = get(before, ref), b = get(o, raw), name = t.out[k], moved = Math.abs(b - a) > Math.abs(a) * 1e-9, cell = $(`${id}-n-${k}`);
+      cell.parentElement.dataset.dir = moved ? b > a ? "up" : "down" : "";
+      if (flag) continue;
+      (moved ? b > a ? up : down : same).push(name.toLowerCase());
+    }
+    const list = (a) => new Intl.ListFormat(T.lang).format(a), bits = [];
+    if (up.length) bits.push(`${list(up)} ${U.up}`); if (down.length) bits.push(`${list(down)} ${U.down}`); if (same.length) bits.push(`${list(same)} ${U.same}`);
+    return bits.join("; ");
+  }
+  function show(changed) {
+    if (lab.fix) for (const [k, max] of Object.entries(lab.fix(raw))) { input[k].max = max; raw[k] = Math.min(raw[k], max); input[k].value = raw[k]; }
+    const o = lab.m(raw);
+    for (const k of keys) { const v = lab.c[k][4](raw[k]); $(`${id}-${k}-v`).innerHTML = v; input[k].setAttribute("aria-valuetext", String(v).replace(/<sup>(.*?)<\/sup>/g, " to the power $1")); }
+    for (const k in lab.out) $(`${id}-n-${k}`).innerHTML = lab.out[k][1](lab.out[k][0](o, raw), t);
+    if (changed) { const dir = raw[changed] - ref[changed], text = words(o); if (dir) say.textContent = `${t.controls[changed].replace(/<[^>]+>|,.*$/g, "")} ${dir > 0 ? U.up : U.down}: ${text}.`; }
+    work.innerHTML = lab.work(o, raw).map((x) => `<li>${x}</li>`).join("");
+    plot(chart, lab.plot(raw, o), lab.plot(start, first));
+    saved[id] = { ...raw };
+    run();
+  }
+  for (const k of keys) {
+    input[k].addEventListener("input", () => { if (refKey !== k) { ref = { ...raw }; refKey = k; } if (lab.snap?.includes(k)) open = 22; raw[k] = +input[k].value; show(k); });
+    input[k].addEventListener("change", () => { refKey = null; });
+  }
+  const jump = (to) => { ref = { ...raw }; refKey = null; Object.assign(raw, to); if (lab.snap?.some((k) => ref[k] !== raw[k])) open = 22; for (const k of keys) input[k].value = raw[k]; show(); const text = words(lab.m(raw)); say.textContent = text ? text[0].toUpperCase() + text.slice(1) + "." : U.start; };
+  $(`${id}-reset`).addEventListener("click", () => { jump(start); });
+  for (const b of document.querySelectorAll(`#${id} [data-preset]`)) b.addEventListener("click", () => { const p = lab.presets[b.dataset.preset]; jump(typeof p === "function" ? p(raw) : p); });
+
+  for (const kind of ["predict", "check"]) for (const box of document.querySelectorAll(`input[name="${id}-${kind}"]`)) {
+    const answer = () => { const a = t[kind].options[+box.value], out = $(`${id}-${kind}-a`); out.innerHTML = `<b>${a.right ? U.right : U.wrong}</b> ${a.why}`; out.dataset.right = a.right; answers[box.name] = box.value; };
+    box.addEventListener("change", answer); box.answer = answer;
+  }
+  const watch = new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) run(); }); watch.observe(stage);
+  const wide = new ResizeObserver(() => plot(chart, lab.plot(raw, lab.m(raw)), lab.plot(start, first))); wide.observe(chart);
+  t.restore = (v) => { for (const k of keys) if (Number.isFinite(v?.[k])) raw[k] = eased[k] = v[k]; for (const k of keys) input[k].value = raw[k]; ref = { ...raw }; show(); };
+  t.restore();
+}
+window.claude?.hot?.snapshot(() => ({ saved, answers }));
+window.claude?.hot?.ready?.((d) => { for (const t of T.problems) if (d.saved?.[t.id]) t.restore(d.saved[t.id]); for (const [n, v] of Object.entries(d.answers || {})) { const b = document.querySelector(`input[name="${n}"][value="${v}"]`); if (b) { b.checked = true; b.answer(); } } });
+
+</script></body></html>

@@ -1,0 +1,5 @@
+# Textbooks are copyrighted. Keep them out of the repo.
+*.pdf
+*.epub
+node_modules/
+.DS_Store

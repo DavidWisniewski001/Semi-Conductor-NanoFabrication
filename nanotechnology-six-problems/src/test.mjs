@@ -1,0 +1,26 @@
+// Checks the models against the book. Run: node test.mjs
+import * as M from "./model.mjs";
+let bad=0; const near=(name,got,want,tol)=>{const ok=Math.abs(got/want-1)<=tol; if(!ok)bad++; console.log(ok?"ok  ":"FAIL",name,got,"book/want",want)};
+const inch=.0254;
+near("1 cut, 18 in",M.cube({n:1,a0:.9144}).edge/inch,18,1e-9);
+near("1 cut pieces",M.cube({n:1,a0:.9144}).pieces,8,0);
+near("2 cuts, 9 in",M.cube({n:2,a0:.9144}).edge/inch,9,1e-9);
+console.log("first nano cut",[...Array(31).keys()].find(n=>M.cube({n,a0:.9144}).nano),M.cube({n:24,a0:.9144}),M.maxCuts(.9144),M.cube({n:29,a0:.9144}));
+near("Moore 15 y",M.moore({t:15,p:18}).count,1000,.03);
+near("fab 36 months",M.moore({t:3,p:18}).costTimes,2,1e-9);
+console.log("fig 2.4 periods, months:",8*12/(2*Math.log2(3.5)),15*12/(2*Math.log2(7)),M.moore({t:15,p:18}));
+near("one atom lanes",M.wire({v:.01,d:.29,l:1}).lanes,1,0);
+near("ohm v=ir",M.wire({v:.01,d:130,l:1000}).i*M.wire({v:.01,d:130,l:1000}).r,.01,1e-9);
+console.log(M.wire({v:.01,d:130,l:1000}),M.wire({v:.01,d:.29,l:1}));
+for(const d of [2,3,4,5,6,7])console.log("dot",d,M.dot({d,lamp:400}));
+const b=M.build({moles:1,rate:1e6,machines:1}); near("atoms",b.atoms,6e23,.01); near("seconds",b.seconds,6e17,.01); console.log("years",b.years,"book 19e6; rate for 19e6:",M.NA/(19e6*M.YEAR)); 
+near("6 bases",M.probe({n:6,wrong:0,tested:1}).combos,4096,0); near("15 bases",M.probe({n:15,wrong:0,tested:1}).combos,1e9,.08);
+console.log(M.complement("CGCGTTC")==="GCGCAAG"?"ok   complement":(bad++,"FAIL")); near("pair mass",M.BASE_PAIR_G,1e-21,.1);
+const fin=(o,p)=>Object.entries(o).forEach(([k,v])=>{if(typeof v==="number"&&!Number.isFinite(v)){bad++;console.log("FAIL nonfinite",k,p)}});
+for(const a0 of [.01,.1,.9144])for(let n=0;n<=M.maxCuts(a0);n++)fin(M.cube({n,a0}),{n,a0});
+for(const t of [0,18])for(const p of [18,36])fin(M.moore({t,p}),{t,p});
+for(const v of [.001,.1])for(const d of [.29,130])for(const l of [1,10000])fin(M.wire({v,d,l}),{});
+for(const d of [2,7])for(const lamp of [365,650])fin(M.dot({d,lamp}),{});
+for(const n of [1,15])for(const wrong of [0,3])for(const tested of [1,1e10])fin(M.probe({n,wrong,tested}),{});
+for(const n of [1,2,3,4,5])console.log(n,M.probe({n,wrong:3,tested:1}).bad);
+console.log(bad?bad+" FAILED":"all passed"); process.exit(bad?1:0);
