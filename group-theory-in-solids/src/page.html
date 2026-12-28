@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Symmetry and groups in solids</title>
+<meta name="claude:search" content="Interactive group theory lesson for solid-state physics: sixteen hands-on problems, from painted tiles, group tables, cosets, nanotubes and irreps to crystal fields, spin, graphene bands, photonic band gaps, molecular vibrations and phase transitions. Each has a drawn machine with controls, a prediction, theory, worked steps and a check question. Covers all 14 chapters of Hergert and Geilhufe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Cinnabar red (a trigonal crystal), white and ink. Jost for its circle-and-square letters. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171313);--ink:light-dark(#1c1614,#f1e9e6);--soft:light-dark(#5c504c,#b7a8a3);--red:light-dark(#c8321a,#ff7a5e);--field:light-dark(#c8321a,#8e2413);--tint:light-dark(#f7e9e4,#271c1a);--line:light-dark(#d9cbc6,#4a3b37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,"Century Gothic",sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 .75em;max-width:68ch}.in{max-width:1200px;margin:auto;padding:0 20px}
+.scroll{overflow-x:auto}sub,sup{line-height:0}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+#hero{background:var(--field);color:#fff}
+#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-block:36px}
+#hero h1{font-size:clamp(34px,5.2vw,58px);margin-bottom:18px}#hero p{font-size:19px;max-width:46ch}#hero svg{display:block;width:100%;height:auto}
+#nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;overflow-x:auto;padding:0 max(12px,calc(50vw - 588px));scrollbar-width:none}
+#nav a{flex:none;color:inherit;text-decoration:none;padding:12px 9px;font-size:16px;min-height:44px}#nav a:hover,#nav a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:760px){#hero .in{grid-template-columns:minmax(0,1fr);padding-block:28px 12px;gap:8px}#hero svg{max-height:270px}}
+</style>
+<div id="hero"><div class="in"><div><h1>Symmetry and groups in solids</h1><p>Sixteen problems covering all 14 chapters of Hergert and Geilhufe’s <i>Group Theory in Solid State Physics and Photonics</i>, each built as a machine you can change.</p><p>You need basic algebra. Work through the first eight in order; after that you can pick any subject.</p></div><svg viewBox="0 0 480 372" role="img" aria-label="A sheet of carbon atoms rolling up into a nanotube"></svg></div></div>
+<nav id="nav" aria-label="Problems"></nav>
+<style>
+section{padding:56px 0 48px}section:nth-child(even){background:var(--tint)}
+section header{margin-bottom:22px}h2{font-size:clamp(28px,3.6vw,42px)}.ref{color:var(--soft);margin:8px 0 0}
+h3{font-size:22px;margin-bottom:10px}.small{font-size:16px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-block:24px}
+.rig{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start;scroll-margin-top:64px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:6px}
+.quiz legend{margin-bottom:10px}.quiz>button{display:block;width:100%;text-align:start;min-height:44px;padding:8px 14px;margin-bottom:8px;background:none;border:1.5px solid var(--line);border-radius:4px}
+.quiz>button:hover{border-color:var(--ink)}.quiz>button[data-r=y]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.quiz>button[data-r=n]{border-style:dashed;border-color:var(--ink)}
+.say p{margin-top:6px}.b{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:none;border-radius:4px}.b:hover{background:var(--ink);color:var(--bg)}
+figure{margin:0}.live{min-height:4.7em;margin:4px 0 8px}.live b{color:var(--red)}figcaption{font-size:16px;color:var(--soft);max-width:68ch}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:18px}
+.f{display:grid;grid-template-columns:1fr auto;align-items:center}.f[hidden]{display:none}.f output{font-weight:600;font-variant-numeric:tabular-nums}.f.wide,.f>.b{grid-column:1/-1}.f .l,.f .seg{grid-column:1/-1}.f .l{margin-bottom:6px}
+.seg,.wed{display:flex;flex-wrap:wrap;gap:6px}.seg button,.wed button{min-height:44px;min-width:44px;padding:4px 12px;border:1.5px solid var(--line);background:var(--bg);border-radius:4px}.wed button{padding:0;flex:1 1 44px;max-width:64px}
+.seg button:hover,.wed button:hover{border-color:var(--ink)}[aria-pressed=true]:not(.quiz *){background:var(--ink)!important;color:var(--bg);border-color:var(--ink)!important}
+input[type=range]{grid-column:1/-1;appearance:none;width:100%;height:44px;margin:-6px 0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--red) var(--p),var(--line) var(--p))}
+input[type=range]::-moz-range-track{height:4px;background:var(--line)}input[type=range]::-moz-range-progress{height:4px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--red);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--red)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--red)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}.res{width:100%;margin-bottom:18px;font-size:16px}.res th{text-align:start;font-weight:400}.res thead th{font-weight:600}.res td,.res th{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}.res td:last-child{font-weight:600}.res .df td:last-child{color:var(--red)}.res th:first-child{width:42%}
+.theory ul{padding-inline-start:1.1em;margin:0 0 .75em}.theory li{margin-bottom:4px}.eq{font-size:20px}.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15}.fr span:first-child{border-bottom:1.5px solid}
+.mx{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 12px;vertical-align:middle;padding:2px 10px;border:solid var(--ink);border-width:0 1.5px;border-radius:9px;text-align:end;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}.mx.two{grid-template-columns:repeat(2,auto)}
+.q{margin-bottom:.8em}.q th,.q td{padding:5px 12px 5px 0;text-align:end;border-bottom:1px solid var(--line);font-weight:400;white-space:nowrap}.q th:first-child{text-align:start}.q .hot *{font-weight:600;color:var(--red)}
+.warn{background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:4px;max-width:none}.chk{max-width:720px;margin-top:28px}
+#end{background:var(--field);color:#fff;padding:52px 0}#end h2{margin-bottom:16px}#end li{margin-bottom:6px;max-width:70ch}#end a{color:inherit}#end .two{margin-bottom:0}
+@media(max-width:860px){.two,.rig{grid-template-columns:minmax(0,1fr)}section{padding:40px 0 36px}.live{min-height:0}.rig figure{margin-inline:-8px}.live,figcaption{margin-inline:8px}}
+@media(min-width:861px){.rig figure{position:sticky;top:64px}}
+@media(max-width:860px){.rig,.rig figure{display:block}.rig figure{display:contents}.rig .stage{position:sticky;top:44px;z-index:3;background:var(--bg);margin-inline:-20px;padding-inline:12px;border-bottom:1px solid var(--line)}section:nth-child(even) .stage{background:var(--tint)}.stage svg{max-height:38vh}.live{margin:12px 0 8px}figcaption{margin:0 0 20px}.wed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.wed button{max-width:none}}
+@media(max-width:560px){.iso .lb{font-size:17px}.iso .lb .sc{font-size:12.5px}}
+/* figure tokens for the anatomy kit */
+.iso{--anatomy-paper:light-dark(#fbfaf9,#1f1a19);--anatomy-face:light-dark(#fff,#2a2321);--anatomy-top:light-dark(#fff,#2c2523);
+--anatomy-shade-0:light-dark(#d9d5d2,#131010);--anatomy-shade-1:light-dark(#e3dfdc,#191514);--anatomy-shade-2:light-dark(#ece9e6,#1f1a19);--anatomy-shade-3:light-dark(#f4f1ef,#262020);
+--anatomy-lit-top:light-dark(#ee5a3f,#ff8b70);--anatomy-lit-shade:light-dark(#c8321a,#c9482e);--anatomy-hi:light-dark(#2a2220,#e6dbd7);--anatomy-mid:light-dark(#8b7f7b,#8b7b76);--anatomy-lo:light-dark(#b3a8a4,#5e504c);--anatomy-faint:light-dark(#d5ccc8,#3f3532);--anatomy-lit:light-dark(#8e1d0a,#ffd0c4);--anatomy-halo:light-dark(#8a7c76,#000);--anatomy-halo-opacity:.3;--anatomy-dot:var(--ink);--anatomy-weight:.8px}
+.ink{--anatomy-paper:light-dark(#4a403d,#cfc3be);--anatomy-face:var(--anatomy-paper);--anatomy-top:light-dark(#574b47,#ddd2cd);--anatomy-shade-0:light-dark(#2a2220,#8f827d);--anatomy-shade-1:light-dark(#332a28,#9d908b);--anatomy-shade-2:light-dark(#3b312f,#ab9e99);--anatomy-shade-3:light-dark(#453a37,#bbaea9);--anatomy-hi:light-dark(#1c1614,#f6efec);--anatomy-lo:light-dark(#6d605c,#8b7b76)}
+.band{--anatomy-top:light-dark(#f3d3ca,#5a342b);--anatomy-shade-1:light-dark(#dfb5a9,#3d231d);--anatomy-shade-2:light-dark(#e8c2b7,#46281f);--anatomy-shade-3:light-dark(#efcdc3,#502e25)}
+.lb{font-family:Jost,sans-serif;font-weight:500;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:light-dark(#ffffffd0,#1f1a19d0);stroke-width:3px;stroke-linejoin:round;pointer-events:none}.lb.on{fill:light-dark(#8e1d0a,#ffc2b3)}.lb.lt{fill:#fff;stroke:light-dark(#a92a14,#a8371f)}.lb.lt.u{text-decoration:underline}.lb.inv{fill:light-dark(#fff,#171313);stroke:light-dark(#3b312f,#cfc3be)}.iso .iso-shade{stroke-width:.5px}.iso [data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}.iso .ink .iso-shade{stroke:none}
+/* figures keep the light palette in both themes, so "dark" in the text stays dark */
+@media(min-width:861px){.stage{background:light-dark(transparent,#efe8e5);border-radius:6px}}@media(max-width:860px){.rig .stage.stage.stage{background:light-dark(var(--pin),#efe8e5)}section{--pin:var(--bg)}section:nth-child(even){--pin:var(--tint)}}.stage svg{color-scheme:light}.tap{cursor:pointer}.iso .bold{stroke-width:2.4px}.bond{fill:none;stroke:var(--anatomy-hi);stroke-width:1.7px;stroke-linecap:round;vector-effect:non-scaling-stroke}.bond.bk{stroke:var(--anatomy-faint);stroke-width:1.2px}.bond.sd{stroke:var(--anatomy-mid)}.bond.chir{stroke:var(--red);stroke-width:4px}.bond.chir.bk{stroke-width:2px;opacity:.5}.atom{fill:var(--anatomy-hi)}
+#hero{--anatomy-hi:#fff;--anatomy-mid:#ffc9bd;--anatomy-faint:#ffffff59}#hero .bond{stroke-width:2.2px}#hero .bond.bk{stroke-width:1.3px}#hero .bond.chir{stroke:light-dark(#1c1614,#ffd0c4);stroke-width:5px}#hero .bold{stroke:none!important}#hero .iso-dots{display:none}
+.gapband{fill:var(--red);opacity:.22}.iso .beam{stroke-width:5px;stroke:var(--red)}.iso .coil{stroke-width:1.3px}
+/*ISO*/
+</style>
+<main id="lessons"></main>
+<div id="end"><div class="in"><h2>What you can now do</h2><div class="two"><div><ul><li>Count the symmetries of an object and sort them into classes and cosets.</li><li>Split a set of states into irreps, and read off how many levels symmetry allows.</li><li>Predict how a level breaks up in a crystal field, and again when spin is included.</li><li>Say why bands touch or split, for electrons and for light.</li><li>Tell which vibrations infrared light and Raman scattering can see.</li><li>Decide whether a phase transition can be smooth.</li></ul></div><div><p>One idea runs through all sixteen problems: count what stays in place, reduce it to irreps, and give each irrep one energy.</p><p>Topics in the book that this lesson leaves out: quaternions, magnetic groups, projection operators, direct products, nonsymmorphic space groups, optical selection rules, time reversal, Fermi surfaces, defect modes, vector spherical waves, lattice vibrations and the Lifshitz criterion.</p><p>Figures drawn with the anatomy kit, MIT License, © 2026 Ryan.</p></div></div></div></div>
+<script>
+/*CODE*/
+</script></body></html>
