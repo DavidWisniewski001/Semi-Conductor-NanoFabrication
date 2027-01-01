@@ -15,6 +15,7 @@ Interactive lessons. Each lesson has its own folder with an `index.html` that op
 | Smart sensors and MEMS | Etched pits, membranes, porous silicon, bending strips, heat leaks, ringing beams, quartz balances, Hall plates, frequency counting | [smart-sensors-mems/index.html](smart-sensors-mems/index.html) |
 | Light smaller than its wavelength | Evanescent waves, resolution limit, near-field probes, emitters near surfaces, surface plasmons, gold nanoparticles, optical trapping | [nano-optics/index.html](nano-optics/index.html) |
 | Photonic crystals, from band gap to fab | Band gaps, light cone, slab thickness, line-defect waveguides, cavity Q, leak cancellation, disorder losses, a layered 3D crystal | [photonic-crystals/index.html](photonic-crystals/index.html) |
+| Micro and nano fabrication | Six numerical exercises: vacuum and contamination, silicon CVD, KOH etch pits, thermal oxide, contact printing, projection lithography | [micro-nano-fabrication/index.html](micro-nano-fabrication/index.html) |
 
 To use a lesson, download or clone the repo and open its `index.html`. GitHub shows the file as code rather than running it.
 
