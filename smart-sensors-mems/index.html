@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart sensors and MEMS</title>
+<style>
+.iso{--anatomy-page:light-dark(#f2f2ef,#0b0b0b);--anatomy-card:light-dark(#fbfbfa,#131313);--anatomy-text:light-dark(#57575a,#a3a3a3);--anatomy-strong:light-dark(#18181a,#e6e6e6);--anatomy-muted:light-dark(#8c8c90,#6e6e6e);--anatomy-paper:light-dark(#fbfbfa,#131313);--anatomy-face:light-dark(#ffffff,#1b1b1b);--anatomy-top:light-dark(#ffffff,#1c1c1c);--anatomy-shade-0:light-dark(#dcdcd9,#0f0f0f);--anatomy-shade-1:light-dark(#e5e5e2,#121212);--anatomy-shade-2:light-dark(#ededea,#151515);--anatomy-shade-3:light-dark(#f4f4f1,#181818);--anatomy-lit-top:light-dark(#ffffff,#262626);--anatomy-lit-shade:light-dark(#eeeeeb,#1d1d1d);--anatomy-hi:light-dark(#26262a,#d4d4d4);--anatomy-mid:light-dark(#8a8a8f,#6a6a6a);--anatomy-lo:light-dark(#b4b4b8,#3e3e3e);--anatomy-faint:light-dark(#d4d4d6,#2a2a2a);--anatomy-lit:light-dark(#000000,#ffffff);--anatomy-halo:light-dark(#8a8a80,#050505);--anatomy-dot:light-dark(#3a3a3e,#e6e6e6);--anatomy-red:light-dark(#e5484d,#ff6b6b);--anatomy-green:light-dark(#30a46c,#6be0a0);--anatomy-blue:light-dark(#3e63dd,#6b9bff);--anatomy-weight:.8px;--anatomy-mono:ui-monospace,Consolas,monospace;--anatomy-halo-opacity:.4}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#595959,#a8a8a8);--rule:light-dark(#d5d8dc,#3c3f43);--tint:light-dark(#eef2f5,#23272b);--act:light-dark(#1b64be,#84b9f3);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--warn:light-dark(#8a3a00,#ffb37a)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.top,main,nav ol{max-width:1160px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;font-weight:650}h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:clamp(23px,2.8vw,30px)}h4{font-size:17px;margin:0 0 8px}h5{font-size:15px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}.top{padding-block:clamp(32px,6vw,72px) 24px}.top h1{margin-bottom:16px}.big{font-size:20px}.warn{color:var(--warn)}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-block:1px solid var(--rule)}nav ol{display:flex;gap:4px;overflow-x:auto;list-style:none;margin-block:0;counter-reset:n}nav li{flex:none}nav a{display:block;padding:13px 10px;white-space:nowrap;color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{text-decoration:underline}
+.part{padding:clamp(40px,6vw,72px) 0 8px}.part p{color:var(--soft);margin-top:8px}
+.pr{padding:32px 0 clamp(36px,5vw,64px);border-bottom:1px solid var(--rule);display:grid;gap:28px}.pr>*{min-width:0}.n{color:var(--soft);font-weight:400;margin-right:.5em}.ref{color:var(--soft);font-size:15px;margin:6px 0 0}
+.lead,.think{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,64px)}
+.lab{display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:28px clamp(28px,4vw,56px);background:var(--tint);padding:clamp(16px,2.6vw,28px);border-radius:8px;align-items:start}
+.set{display:grid;gap:18px}.set h4{margin:0}.ct{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:16px}.ct output{font-weight:650;font-variant-numeric:tabular-nums}.ct input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--act)}
+.sw{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.sw legend{padding:0;margin-bottom:4px;font-size:16px}.sw label{position:relative;cursor:pointer}.sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.sw span{display:block;padding:9px 13px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);font-size:15.5px}.sw :checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 15px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:inherit;cursor:pointer;text-align:left}button:hover{border-color:var(--ink)}:focus-visible,.sw :focus-visible+span{outline:3px solid var(--act);outline-offset:2px}
+.reset{justify-self:start}.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{margin-bottom:10px}.ans{display:grid;gap:8px;justify-items:start}.fb{margin-top:10px;min-height:1.55em}.ans .yes,.ans .no{border:2px solid var(--ink);font-weight:650}.ans .yes::after{content:" ✓"}.ans .no::after{content:" ✗"}
+figure{margin:0}.effect{font-weight:650;min-height:3.1em}.note{border-top:1px solid var(--rule);padding-top:10px;color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;padding-bottom:4px}th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);text-align:right;vertical-align:baseline}tr>:first-child{text-align:left;font-weight:400}thead th{font-weight:400;color:var(--soft);font-size:15px}.now{font-weight:650}.base,.chg{color:var(--soft)}.chg{white-space:nowrap;min-width:5.2em}.chg.up,.chg.down{color:var(--ink)}
+.plot{position:relative;margin-top:24px}.plot figcaption{font-weight:650;margin-bottom:4px}.plot figcaption span{font-weight:400;color:var(--soft)}.svg{position:relative}.svg>svg{display:block;max-width:100%;touch-action:pan-y}.plot text{font-size:13.5px;fill:var(--soft)}.plot .lab{fill:var(--ink);background:none}.key{list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;padding:0;margin:0 0 4px;font-size:15px}.key svg{margin-right:6px;vertical-align:middle}
+.grid{stroke:var(--rule);fill:none}.axis,.cross{stroke:var(--soft);fill:none}.ln{fill:none;stroke-width:2.2;stroke-linejoin:round}.ln.s1{stroke:var(--s1)}.ln.s2{stroke:var(--s2)}.ln.s3{stroke:var(--s3)}.dash{stroke-dasharray:6 5}.dot{stroke:var(--tint);stroke-width:2}.dot.s1{fill:var(--s1)}.dot.s2{fill:var(--s2)}.dot.s3{fill:var(--s3)}.band{fill:var(--rule);opacity:.6}
+.tip{position:absolute;top:40px;background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:6px 10px;font-size:14.5px;pointer-events:none;z-index:2;max-width:260px}
+.eq{font-size:21px;line-height:1.5}dl{margin:0;display:grid;gap:8px}.think dl>div{display:grid;grid-template-columns:5.5em 1fr;gap:12px}dt{font-weight:650}dd{margin:0}.steps{margin:0;padding-left:1.4em}.steps li{margin-bottom:6px;overflow-wrap:anywhere}
+details{font-size:16px}summary{cursor:pointer;padding:8px 0}.src{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;padding-top:6px}ul{margin:0 0 20px;padding-left:1.2em;max-width:75ch}.next{color:var(--soft);margin:0}
+.end{padding:clamp(40px,6vw,72px) 0}.recap{margin:20px 0 32px;gap:12px}.recap>div{display:grid;grid-template-columns:7em 1fr;gap:12px}
+@media(max-width:820px){.lead,.think,.lab,.src{grid-template-columns:1fr}.lab{margin-inline:-16px;border-radius:0}.base{display:none}thead th:nth-child(3){display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(forced-colors:active){.sw :checked+span{forced-color-adjust:none}}
+.main{margin:0 0 18px}.main svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:6px;padding:6px}.main figcaption{font-size:15px;color:var(--soft);margin-top:8px;max-width:75ch}
+.iso{--accent:var(--s1);--filmc:light-dark(#f6c9ae,#7a4526);--hotc:#f0642a}
+.iso .f-accent{fill:var(--s1)}.iso .f-film,.iso .f-film>.iso-shade,.iso .f-film>.iso-top{fill:var(--filmc)}.iso .f-film>.iso-shade{filter:brightness(.94)}
+.iso .f-gold,.iso .f-gold>.iso-shade,.iso .f-gold>.iso-top{fill:light-dark(#ecd693,#6b5a24)}.iso .f-mask>.iso-shade,.iso .f-mask>.iso-top{fill:light-dark(#9db7d6,#34506f)}
+.iso .f-cut{fill:light-dark(#d2d8de,#2a3036)}.iso .f-floor{fill:light-dark(#eef4fb,#3a434c)}.iso .f-hole{fill:var(--ink)}.iso .f-none{fill:none}.iso .f-pore{fill:light-dark(#6d3a1c,#1c0f07);stroke:none}
+.iso .f-hot{fill:var(--hotc);stroke:none}.iso .f-flow{stroke:var(--hotc);stroke-width:2;stroke-dasharray:3 5;animation:iso-flow 1600ms linear infinite}.iso .f-ray{stroke-width:1.3}.iso .f-in>.iso-shade,.iso .f-in>.iso-top{fill:var(--s1)}
+.iso .f-beam{stroke:light-dark(#d02a2a,#ff6b6b);stroke-width:1.5}.iso .f-hg circle{fill:light-dark(#7d8790,#c4ccd3);stroke:var(--ink);stroke-width:.5}.iso .f-e circle{fill:var(--s1)}.iso .f-win{fill:var(--bg);stroke:var(--soft);stroke-width:.6}
+.iso .cable{stroke:var(--ink);stroke-width:1.3}.iso .needle{stroke:light-dark(#d02a2a,#ff6b6b);stroke-width:2}
+.labels text{fill:var(--ink)}.labels .val{font-weight:650}.labels .wire{stroke:var(--ink);stroke-width:1;fill:none;opacity:.55}.labels .end{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+@media(prefers-reduced-motion:reduce){.iso .iso-line[data-flow],.iso .f-flow{animation:none}}
+</style></head>
+<body><header class="top"><h1>Smart sensors and MEMS</h1><p class="big">A sensor on a silicon chip is a small machine: a membrane that bends, a beam that rings, a plate that pushes electrons sideways. Follow it from the etch bath to the number on the screen, in nine problems.</p><p>The book is a set of review chapters with no exercises, so every question here was written for this lesson. The numbers come from the book’s text, tables and equations, with the printed page beside them. Values chosen for the lesson are listed as added.</p><p class="warn">For learning only. The etchants here are hazardous: hot KOH and TMAH burn skin and eyes, the book notes that EDP may cause cancer, and pores are grown in hydrofluoric acid. Do not use this lesson as a process recipe.</p></header>
+<nav aria-label="Problems"><ol><li><a href="#pit">Etched pit</a></li><li><a href="#membrane">Membrane</a></li><li><a href="#porous">Porous silicon</a></li><li><a href="#bend">Bending strip</a></li><li><a href="#heat">Heat leak</a></li><li><a href="#beam">Ringing beam</a></li><li><a href="#quartz">Quartz balance</a></li><li><a href="#hall">Hall plate</a></li><li><a href="#count">Counting pulses</a></li></ol></nav>
+<main><div class="part"><h2>Make it</h2><p>Chapters 8 and 9. Carve moving parts out of a silicon wafer.</p></div><section class="pr" id="pit" aria-labelledby="pit-title"><header><h3 id="pit-title"><span class="n">1</span>The pit that stops itself</h3><p class="ref">Source: Ch. 8, section 4, Table 1, pp. 261–262</p></header>
+<div class="lead"><p>A silicon wafer with a (100) face is covered by a mask with one long slot, 200 µm wide. It goes into potassium hydroxide (KOH) at 80 °C, which eats straight down at 60 µm per hour. The sloping {111} crystal faces resist it 50 times better.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">One hour gives 60 µm. What does four hours give?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">240 µm</button><button type="button" data-i="1" aria-pressed="false">About 150 µm</button><button type="button" data-i="2" aria-pressed="false">Still 60 µm</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="pit-w"><i>w</i> Slot width</label><output id="pit-w-v" for="pit-w">200 µm</output><input type="range" id="pit-w" data-k="w" min="20" max="500" step="10" value="200" aria-valuetext="200 µm"></div><div class="ct"><label for="pit-t"><i>t</i> Etch time</label><output id="pit-t-v" for="pit-t">1 h</output><input type="range" id="pit-t" data-k="t" min="0.25" max="8" step="0.25" value="1" aria-valuetext="1 h"></div><fieldset class="sw"><legend>Etchant</legend><label><input type="radio" name="pit-etchant" value="KOH" data-k="etchant" checked><span>KOH</span></label><label><input type="radio" name="pit-etchant" value="EDP" data-k="etchant"><span>EDP</span></label><label><input type="radio" name="pit-etchant" value="TMAH" data-k="etchant"><span>TMAH</span></label></fieldset><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A wafer cut open to show a sloping-walled pit under a slotted mask, held in a heated cradle. A gauge rod rests on the pit floor." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>The wafer is cut open so you can see the pit. Wafer, slot and pit share one scale, with a mark every 20 µm down the cut edge. The blue mask overhangs the pit because the etch creeps under it. The dial reads pit depth.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="depth"><th scope="row">Pit depth</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="floor"><th scope="row">Flat floor width</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="under"><th scope="row">Undercut on each side</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="top"><th scope="row">Width at the surface</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Depth against time <span>(µm)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>Silicon is a crystal, and its {111} faces have the most tightly held atoms. The etchant strips other faces quickly and these ones slowly, so the pit grows flat sloping walls at 54.74° to the surface.</p><p>As the floor sinks, the walls close in on it. When they meet, only slow faces are left. <b>The slot width, not the clock, sets the final depth.</b></p></div><div><p class="eq">z<sub>V</sub> = (w<sub>top</sub> / 2) · tan 54.74°</p><dl><div><dt>w<sub>top</sub></dt><dd>slot width plus the undercut on both sides</dd></div><div><dt>z<sub>V</sub></dt><dd>depth where the walls meet</dd></div><div><dt>54.74°</dt><dd>angle between the wall and the wafer surface</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">You want a square membrane 500 µm wide at the bottom of a pit through a 380 µm wafer. How wide must the mask opening be? Ignore undercut.</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">500 µm</button><button type="button" data-i="1" aria-pressed="false">About 770 µm</button><button type="button" data-i="2" aria-pressed="false">About 1040 µm</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>Etch rates, resistance of {111} faces, 54.74° wall angle</li></ul></div><div><h5>Added for this lesson</h5><ul><li>Slot width, etch time</li></ul></div></div></details>
+<p class="next">The bottom of a pit like this can be the working part of a pressure sensor, if its thickness is right.</p></section><section class="pr" id="membrane" aria-labelledby="membrane-title"><header><h3 id="membrane-title"><span class="n">2</span>Stopping 20 µm from the far side</h3><p class="ref">Source: Ch. 8, section 4, p. 263; etch rate from Table 1, p. 261</p></header>
+<div class="lead"><p>A pressure sensor needs a thin silicon membrane. The simplest way is to etch from the back and pull the wafer out at the right moment. The wafer is 380 µm thick, give or take 5 µm across its area, and the aim is 20 µm of silicon left.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">You etch by the clock and go for a membrane half as thick, 10 µm. What happens to the mismatch between sensors on the wafer?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">It stays the same</button><button type="button" data-i="1" aria-pressed="false">It halves</button><button type="button" data-i="2" aria-pressed="false">It gets much worse</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="membrane-d"><i>d</i> Target thickness</label><output id="membrane-d-v" for="membrane-d">20 µm</output><input type="range" id="membrane-d" data-k="d" min="5" max="60" step="1" value="20" aria-valuetext="20 µm"></div><div class="ct"><label for="membrane-dH"><i>ΔH</i> Wafer unevenness (±)</label><output id="membrane-dH-v" for="membrane-dH">5 µm</output><input type="range" id="membrane-dH" data-k="dH" min="0" max="10" step="0.5" value="5" aria-valuetext="5 µm"></div><div class="ct"><label for="membrane-H"><i>H</i> Wafer thickness</label><output id="membrane-H-v" for="membrane-H">380 µm</output><input type="range" id="membrane-H" data-k="H" min="300" max="500" step="5" value="380" aria-valuetext="380 µm"></div><fieldset class="sw"><legend>Stop the etch by</legend><label><input type="radio" name="membrane-method" value="time" data-k="method" checked><span>Clock</span></label><label><input type="radio" name="membrane-method" value="stop" data-k="method"><span>Etch-stop layer</span></label></fieldset><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A wafer cut open through two pits. Under each pit is a thin membrane, and in front of each stands a dial for that sensor’s signal." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>The membranes and the wafer’s unevenness are drawn several times too thick. Blue marks the silicon that remains, or the stop layer. Each dial shows the signal of the membrane behind it.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="thin"><th scope="row">Thinnest membrane</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="thick"><th scope="row">Thickest membrane</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="spread"><th scope="row">Best to worst sensitivity</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="sens"><th scope="row">Sensitivity at target</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="time"><th scope="row">Time in the etch</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Sensitivity against thickness <span>(1 = a 20 µm membrane)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>For a given pressure, a thinner membrane is stretched more at its surface. The book gives the sensitivity as proportional to 1/d².</p><p>Etching by the clock removes the same depth everywhere, so <b>every bump in the wafer ends up in the membrane</b>. An etch-stop layer turns this round: the etch halts at a layer whose depth was set when it was made, and the wafer’s unevenness no longer matters.</p></div><div><p class="eq">S ∝ 1 / d²</p><dl><div><dt>S</dt><dd>pressure sensitivity, shown relative to a 20 µm membrane</dd></div><div><dt>d</dt><dd>membrane thickness</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">A 20 µm membrane is not sensitive enough. You need twice the signal. How thick should it be?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">About 14 µm</button><button type="button" data-i="1" aria-pressed="false">10 µm</button><button type="button" data-i="2" aria-pressed="false">40 µm</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>Sensitivity goes as 1/d²</li><li>KOH rate, 60 µm/h</li><li>Etch-stop layers: heavily boron-doped silicon or a biased pn junction</li></ul></div><div><h5>Added for this lesson</h5><ul><li>Wafer thickness and unevenness, target thickness</li><li>An etch stop that works perfectly</li></ul></div></div></details>
+<p class="next">KOH can damage finished transistors. Next, a silicon layer that can be made and removed without it.</p></section><section class="pr" id="porous" aria-labelledby="porous-title"><header><h3 id="porous-title"><span class="n">3</span>How empty is a silicon sponge?</h3><p class="ref">Source: Ch. 9, section 2, eq. (1), pp. 276 and 283</p></header>
+<div class="lead"><p>Pass a current through silicon in hydrofluoric acid and it fills with nanometre pores. The sponge can later be dissolved to free the part above it. You weigh a wafer three times: before, after the pores form (76 mg lighter), and after the sponge is dissolved (another 41 mg lighter).</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">On another wafer both mass losses are twice as big, over the same area. What does that tell you?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">The layer is twice as porous</button><button type="button" data-i="1" aria-pressed="false">The layer is twice as thick</button><button type="button" data-i="2" aria-pressed="false">Both</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="porous-a"><i>a</i> Mass lost as pores form</label><output id="porous-a-v" for="porous-a">76 mg</output><input type="range" id="porous-a" data-k="a" min="1" max="200" step="1" value="76" aria-valuetext="76 mg"></div><div class="ct"><label for="porous-b"><i>b</i> Mass lost when dissolved</label><output id="porous-b-v" for="porous-b">41 mg</output><input type="range" id="porous-b" data-k="b" min="1" max="200" step="1" value="41" aria-valuetext="41 mg"></div><div class="ct"><label for="porous-A"><i>A</i> Treated area</label><output id="porous-A-v" for="porous-A">50 cm²</output><input type="range" id="porous-A" data-k="A" min="5" max="80" step="1" value="50" aria-valuetext="50 cm²"></div><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="Three scales side by side. The first holds a solid wafer piece, the second one with a porous top layer, the third one with that layer dissolved." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>The same wafer at three stages, left to right: before, with pores, and dissolved. The dials show mass lost. Pores are drawn hugely enlarged, and layer height is not to scale.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="P"><th scope="row">Porosity</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="layer"><th scope="row">Layer thickness</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="voids"><th scope="row">Volume of the pores</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="innerLo"><th scope="row">Inner surface (low estimate)</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="innerHi"><th scope="row">Inner surface (high estimate)</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Porosity against mass lost as pores form (shaded: usual range) <span>(%)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>The first loss is the silicon that used to fill the pores. The second is the skeleton. Together they are all the silicon the layer once held.</p><p><b>Porosity is the first loss divided by the total.</b> Density and area cancel, so a balance is enough. Thickness does need them.</p></div><div><p class="eq">P = (m<sub>1</sub> − m<sub>2</sub>) / (m<sub>1</sub> − m<sub>3</sub>) = a / (a + b)</p><dl><div><dt>m<sub>1</sub>, m<sub>2</sub>, m<sub>3</sub></dt><dd>mass before, after pores form, after the sponge is dissolved</dd></div><div><dt>a</dt><dd>m<sub>1</sub> − m<sub>2</sub>, silicon removed from the pores</dd></div><div><dt>b</dt><dd>m<sub>2</sub> − m<sub>3</sub>, silicon left in the skeleton</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">A wafer weighs 10.000 g, then 9.940 g after pores form, then 9.920 g after the sponge is dissolved. What is the porosity?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">25%</button><button type="button" data-i="1" aria-pressed="false">33%</button><button type="button" data-i="2" aria-pressed="false">75%</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>Porosity from three weighings</li><li>Usual porosity 50–80%</li><li>250–400 m² of inner surface per cm³</li></ul></div><div><h5>Added for this lesson</h5><ul><li>The masses and the area</li><li>Density of silicon, 2.33 g/cm³</li></ul></div></div></details>
+<p class="next">Next, a freed part that senses temperature.</p></section><div class="part"><h2>Sense with it</h2><p>Chapters 3, 7, 11, 12 and 13. Turn heat, mass or a magnetic field into a movement, a frequency or a voltage.</p></div><section class="pr" id="bend" aria-labelledby="bend-title"><header><h3 id="bend-title"><span class="n">4</span>A strip that bends when it warms</h3><p class="ref">Source: Ch. 12, sections 2.2 and 6, eq. (1), p. 386; Table 1, p. 404; result, p. 403</p></header>
+<div class="lead"><p>An infrared detector has legs made of two layers: 550 nm of silicon nitride with 100 nm of aluminium on top. The two-layer part is 101 µm long. Aluminium grows about twelve times more than nitride for each degree. The book finds that the tip moves 42.5 nm per kelvin.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">Keep the total at 650 nm, but use 217 nm of aluminium and 433 nm of nitride. What happens to the movement per kelvin?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">Hardly any change</button><button type="button" data-i="1" aria-pressed="false">It roughly triples</button><button type="button" data-i="2" aria-pressed="false">It falls, because soft aluminium replaces stiff nitride</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="bend-t1"><i>t₁</i> Aluminium thickness</label><output id="bend-t1-v" for="bend-t1">100 nm</output><input type="range" id="bend-t1" data-k="t1" min="20" max="600" step="1" value="100" aria-valuetext="100 nm"></div><div class="ct"><label for="bend-t2"><i>t₂</i> Nitride thickness</label><output id="bend-t2-v" for="bend-t2">550 nm</output><input type="range" id="bend-t2" data-k="t2" min="100" max="1000" step="1" value="550" aria-valuetext="550 nm"></div><div class="ct"><label for="bend-l"><i>l</i> Two-layer length</label><output id="bend-l-v" for="bend-l">101 µm</output><input type="range" id="bend-l" data-k="l" min="20" max="200" step="1" value="101" aria-valuetext="101 µm"></div><div class="ct"><label for="bend-dT"><i>ΔT</i> Warming</label><output id="bend-dT-v" for="bend-dT">1 K</output><input type="range" id="bend-dT" data-k="dT" min="0.1" max="10" step="0.1" value="1" aria-valuetext="1 K"></div><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A two-layer strip held in a clamp at one end, above a warm plate. Its free end points to a height scale." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>Aluminium is the coloured layer. Thickness and movement are drawn greatly enlarged, and large movements are squeezed to fit.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="per"><th scope="row">Movement per kelvin</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="z"><th scope="row">Tip movement</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="R"><th scope="row">Radius of the curve</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="total"><th scope="row">Total thickness</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Movement per kelvin against aluminium thickness <span>(nm/K)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>Warm the strip and the aluminium tries to grow more than the nitride. Neither can slide, so the only way out is to curl, with the aluminium on the outside.</p><p>A very thin aluminium layer is too weak to bend the nitride. A very thick one bends mostly itself. In between is a best mix. Length counts twice: a longer strip turns through a larger angle, and the tip is further away. <b>So movement goes as length squared.</b></p></div><div><p class="eq">Δz = (3l² / (t<sub>1</sub>+t<sub>2</sub>)) · K · (α<sub>1</sub> − α<sub>2</sub>) · ΔT</p><dl><div><dt>l</dt><dd>length of the two-layer part</dd></div><div><dt>K</dt><dd>mixing factor from the thickness and stiffness ratios, with m = t<sub>1</sub>/t<sub>2</sub> and n = E<sub>1</sub>/E<sub>2</sub>: (1+m)² / [3(1+m)² + (1+mn)(m² + 1/(mn))]</dd></div><div><dt>α</dt><dd>expansion per kelvin: 25 millionths for aluminium, 2.1 for nitride</dd></div><div><dt>E</dt><dd>stiffness: 70 GPa for aluminium, 385 GPa for nitride</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">The strip is made twice as long, with the same layers. How much further does the tip move for the same warming?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">2 times</button><button type="button" data-i="1" aria-pressed="false">4 times</button><button type="button" data-i="2" aria-pressed="false">8 times</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>All four starting dimensions and the material values</li><li>42.5 nm/K, and nearly three times that with 217 and 433 nm</li></ul></div><div><h5>Added for this lesson</h5><ul><li>The amount of warming, 1 K</li></ul></div></div></details>
+<p class="next">Next, getting faint infrared to warm a strip like this.</p></section><section class="pr" id="heat" aria-labelledby="heat-title"><header><h3 id="heat-title"><span class="n">5</span>Keeping the heat in</h3><p class="ref">Source: Ch. 12, eqs. (3) and (16), pp. 387 and 395; device, pp. 403–406</p></header>
+<div class="lead"><p>The detector’s head absorbs 60% of the infrared that lands on it. The heat drains away down two thin nitride legs, each 30 µm long, 1.5 µm wide and 250 nm thick. The package is pumped to a vacuum. Here 10 billionths of a watt lands on the head.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">You make the legs twice as long. What happens?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">Bigger signal, same speed</button><button type="button" data-i="1" aria-pressed="false">Bigger signal, but slower</button><button type="button" data-i="2" aria-pressed="false">Smaller signal</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="heat-li"><i>lᵢ</i> Leg length</label><output id="heat-li-v" for="heat-li">30 µm</output><input type="range" id="heat-li" data-k="li" min="5" max="100" step="1" value="30" aria-valuetext="30 µm"></div><div class="ct"><label for="heat-tl"><i>t₃</i> Leg thickness</label><output id="heat-tl-v" for="heat-tl">250 nm</output><input type="range" id="heat-tl" data-k="tl" min="50" max="550" step="10" value="250" aria-valuetext="250 nm"></div><div class="ct"><label for="heat-P"><i>P₀</i> Infrared power</label><output id="heat-P-v" for="heat-P">10 nW</output><input type="range" id="heat-P" data-k="P" min="1" max="100" step="1" value="10" aria-valuetext="10 nW"></div><fieldset class="sw"><legend>Leg material</legend><label><input type="radio" name="heat-leg" value="nitride" data-k="leg" checked><span>Nitride</span></label><label><input type="radio" name="heat-leg" value="oxide" data-k="leg"><span>Oxide</span></label></fieldset><fieldset class="sw"><legend>Package</legend><label><input type="radio" name="heat-pack" value="vacuum" data-k="pack" checked><span>Vacuum</span></label><label><input type="radio" name="heat-pack" value="air" data-k="pack"><span>Air</span></label></fieldset><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A flat detector head held up by two thin legs inside an open chip package, with an infrared source above." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>The lid is removed. The orange tint shows how warm the head is. Yellow marks the aluminium that makes the legs bend. Thickness and movement are enlarged.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="G"><th scope="row">Heat leak</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="dT"><th scope="row">Warming of the head</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="tau"><th scope="row">Response time</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="z"><th scope="row">Tip movement in steady light</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="z30"><th scope="row">Tip movement at 30 flashes a second</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Tip movement against flicker rate <span>(nm)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>The head warms until heat leaves as fast as it arrives. Halve the leak and it must get twice as warm.</p><p>The same leak also empties the head when the light goes off. <b>The leak sets both signal and speed, and improving one worsens the other.</b> For a slow scene you gain. For a fast flicker you gain almost nothing, which is what the plot shows on the right.</p></div><div><p class="eq">ΔT = ηP<sub>0</sub> / G,  τ = C / G</p><dl><div><dt>η</dt><dd>share of the infrared absorbed, 0.6</dd></div><div><dt>P<sub>0</sub></dt><dd>infrared power on the head</dd></div><div><dt>G</dt><dd>heat leak in watts per kelvin: legs, plus radiation, plus air if present</dd></div><div><dt>C</dt><dd>heat needed to warm the head and strips by 1 K, 4.8 nJ/K</dd></div><div><dt>τ</dt><dd>response time</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">A second detector holds the same heat, C, but leaks a tenth as much. Its response time is…</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">ten times longer</button><button type="button" data-i="1" aria-pressed="false">ten times shorter</button><button type="button" data-i="2" aria-pressed="false">unchanged</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>Leg size, material values, 60% absorbed, head area</li><li>42.5 nm of movement per kelvin</li><li>Response time 10.2 ms</li></ul></div><div><h5>Added for this lesson</h5><ul><li>Infrared power</li><li>2.5 µm gap under the head, for the air case</li></ul></div></div></details>
+<p class="next">A free beam can also be read by its ringing note.</p></section><section class="pr" id="beam" aria-labelledby="beam-title"><header><h3 id="beam-title"><span class="n">6</span>The beam that rang higher with more mass</h3><p class="ref">Source: Ch. 11, eqs. (5), (6) and (12), pp. 343 and 352; experiment, p. 358</p></header>
+<div class="lead"><p>A silicon nitride beam 180 µm long and 0.6 µm thick, with stiffness 0.06 N/m, is partly coated with gold. Mercury vapour sticks to gold. With gold only at the tip, the mercury lowered the beam’s frequency. With gold all along one side, the frequency went up.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">The beam carries 5 pg of mercury. Now suppose the mercury also makes the gold-coated beam 1% stiffer. What does the frequency do?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">Drops further</button><button type="button" data-i="1" aria-pressed="false">Rises above the clean value</button><button type="button" data-i="2" aria-pressed="false">Returns to exactly the clean value</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="beam-dm"><i>Δm</i> Mercury at the tip</label><output id="beam-dm-v" for="beam-dm">5 pg</output><input type="range" id="beam-dm" data-k="dm" min="0" max="50" step="1" value="5" aria-valuetext="5 pg"></div><div class="ct"><label for="beam-dk"><i>Δk</i> Extra stiffness</label><output id="beam-dk-v" for="beam-dk">0%</output><input type="range" id="beam-dk" data-k="dk" min="0" max="2" step="0.05" value="0" aria-valuetext="0%"></div><div class="ct"><label for="beam-l"><i>l</i> Beam length</label><output id="beam-l-v" for="beam-l">180 µm</output><input type="range" id="beam-l" data-k="l" min="50" max="300" step="5" value="180" aria-valuetext="180 µm"></div><div class="ct"><label for="beam-t"><i>t</i> Beam thickness</label><output id="beam-t-v" for="beam-t">0.6 µm</output><input type="range" id="beam-t" data-k="t" min="0.3" max="2" step="0.05" value="0.6" aria-valuetext="0.6 µm"></div><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A thin beam held in a clamp at one end, with gold and beads of mercury on it. A laser spot reflects from the beam to a two-part light cell." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>The swing is slowed and enlarged so you can see it. Gold is the coloured layer, mercury the beads. The dial is centred on no change.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="shift"><th scope="row">Frequency change</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="f1"><th scope="row">Frequency with mercury</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="f0"><th scope="row">Frequency when clean</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="k"><th scope="row">Stiffness</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="m"><th scope="row">Effective mass</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Frequency change against added mass <span>(Hz)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>A beam is a spring with a weight on it. More mass makes it slower, more stiffness makes it faster.</p><p>A coating can change both. Mercury at the free end adds mass where the beam moves most. Mercury near the fixed end hardly moves, but it stiffens the part that bends. <b>So a frequency change alone does not tell you the mass</b> unless you know the stiffness stayed put.</p></div><div><p class="eq">f = (1/2π) · √(k / m),  k = Ewt³ / 4l³</p><dl><div><dt>k</dt><dd>stiffness: force per metre of tip movement</dd></div><div><dt>m</dt><dd>effective mass, 0.24 of the beam plus the mercury</dd></div><div><dt>E</dt><dd>stiffness of the material, 385 GPa</dd></div><div><dt>w, t, l</dt><dd>width, thickness and length of the beam</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">You keep width and thickness but make the beam half as long. How much bigger is the frequency change from the same small mass at the tip?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">2 times</button><button type="button" data-i="1" aria-pressed="false">4 times</button><button type="button" data-i="2" aria-pressed="false">8 times</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>Length, thickness and stiffness</li><li>Effective mass is 0.24 of the beam’s mass</li><li>Nitride stiffness and density (Ch. 12, Table 1, p. 404)</li></ul></div><div><h5>Added for this lesson</h5><ul><li>Amount of mercury and extra stiffness</li><li>A plain rectangular beam, 16.8 µm wide, chosen to match 0.06 N/m. The real ones were triangular.</li><li>The gold’s own mass is left out</li></ul></div></div></details>
+<p class="next">Next, a quartz crystal that weighs by shearing instead of bending.</p></section><section class="pr" id="quartz" aria-labelledby="quartz-title"><header><h3 id="quartz-title"><span class="n">7</span>When a quartz balance reads too heavy</h3><p class="ref">Source: Ch. 13, eqs. (1)–(3), p. 423; Ch. 3, eq. (19) and Figs. 3–5, pp. 102–105</p></header>
+<div class="lead"><p>A 9 MHz quartz disc shakes sideways, face against face. Spread a film on it and the frequency falls, so the crystal weighs the film. Here the film is SU-8, a hard epoxy resist: 5 µm thick, 1.2 g/cm³, shear stiffness 1.6 GPa.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">The film goes from 5 to 20 µm, four times the mass. What does the frequency drop do?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">Grows four times</button><button type="button" data-i="1" aria-pressed="false">Grows more than four times</button><button type="button" data-i="2" aria-pressed="false">Grows less than four times</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="quartz-h"><i>h</i> Film thickness</label><output id="quartz-h-v" for="quartz-h">5 µm</output><input type="range" id="quartz-h" data-k="h" min="0.1" max="25" step="0.1" value="5" aria-valuetext="5 µm"></div><div class="ct"><label for="quartz-F"><i>F</i> Crystal frequency</label><output id="quartz-F-v" for="quartz-F">9 MHz</output><input type="range" id="quartz-F" data-k="F" min="5" max="10" step="0.1" value="9" aria-valuetext="9 MHz"></div><div class="ct"><label for="quartz-rho"><i>ρ</i> Film density</label><output id="quartz-rho-v" for="quartz-rho">1.2 g/cm³</output><input type="range" id="quartz-rho" data-k="rho" min="0.9" max="3" step="0.05" value="1.2" aria-valuetext="1.2 g/cm³"></div><div class="ct"><label for="quartz-G"><i>G</i> Film shear stiffness</label><output id="quartz-G-v" for="quartz-G">1.6 GPa</output><input type="range" id="quartz-G" data-k="G" min="0" max="1000" step="1" value="602.0599913279623" aria-valuetext="1.6 GPa"></div><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A slab of quartz with a film on top, shearing sideways on a holder, wired to an oscillator and a dial." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>The sideways shake is slowed and enlarged, and the film is drawn several times too thick. The dial shows the drop in frequency, and loses its needle when no value can be given.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="simple"><th scope="row">Drop by the mass rule</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="full"><th scope="row">Drop if the film can flex</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="phase"><th scope="row">Phase shift as part of 90°</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="ratio"><th scope="row">Film mass against quartz</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="tq"><th scope="row">Quartz thickness</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Frequency drop against film thickness <span>(kHz)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>A thin, hard film rides along with the quartz. It acts like a little more quartz, so the frequency falls in step with its mass. This is the mass rule (Sauerbrey’s equation).</p><p>In a thicker or softer film the shear wave needs time to cross. The film stops moving as one piece: its top swings further than its base and pulls back harder. <b>That makes the film seem heavier than it is.</b> The book measures this as a phase shift, or lag, across the film. At 90° the film itself resonates and the balance picture fails. The book measured this effect starting at about 5 µm and expected film resonance near 30 µm.</p></div><div><p class="eq">ΔF = −F · (film mass per area) / (quartz mass per area)</p><dl><div><dt>ΔF</dt><dd>change of frequency; the lesson shows the size of the drop</dd></div><div><dt>F</dt><dd>frequency of the bare crystal</dd></div><div><dt>φ</dt><dd>phase shift across the film: 2πFh ÷ wave speed</dd></div><div><dt>wave speed</dt><dd>√(G/ρ) in the film</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">Two films have the same mass per area. One is hard, one is rubbery. Which gives the larger drop, short of film resonance?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">The hard one</button><button type="button" data-i="1" aria-pressed="false">The rubbery one</button><button type="button" data-i="2" aria-pressed="false">They are equal</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>Film density, stiffness and thickness, 9 MHz crystal</li><li>Mass rule and its limit: film below 2% of the quartz mass</li><li>Two-layer formula</li></ul></div><div><h5>Added for this lesson</h5><ul><li>Quartz: 2.65 g/cm³, sound speed 3334 m/s</li><li>The film loses no energy</li></ul></div></div></details>
+<p class="next">Next, a sensor with no moving parts.</p></section><section class="pr" id="hall" aria-labelledby="hall-title"><header><h3 id="hall-title"><span class="n">8</span>Shrinking a Hall plate</h3><p class="ref">Source: Ch. 7, eqs. (5), (14), (15), pp. 232–237; Fig. 3, p. 242</p></header>
+<div class="lead"><p>A current runs along a thin square of silicon. A magnetic field pushes the electrons to one side, and a voltage appears across the plate. To map the field of tiny magnets you need a tiny plate. This one is 10 µm across on a 5 V supply, in a field of 10 mT.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">Shrink the silicon plate from 10 to 5 µm and keep the 5 V. What happens to the sensitivity?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">It halves</button><button type="button" data-i="1" aria-pressed="false">It stays the same</button><button type="button" data-i="2" aria-pressed="false">It doubles</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="hall-L"><i>L</i> Plate size</label><output id="hall-L-v" for="hall-L">10 µm</output><input type="range" id="hall-L" data-k="L" min="0" max="1000" step="1" value="565.4120103239064" aria-valuetext="10 µm"></div><div class="ct"><label for="hall-V"><i>V</i> Supply voltage</label><output id="hall-V-v" for="hall-V">5 V</output><input type="range" id="hall-V" data-k="V" min="1" max="10" step="0.5" value="5" aria-valuetext="5 V"></div><div class="ct"><label for="hall-B"><i>B</i> Magnetic field</label><output id="hall-B-v" for="hall-B">10 mT</output><input type="range" id="hall-B" data-k="B" min="1" max="100" step="1" value="10" aria-valuetext="10 mT"></div><fieldset class="sw"><legend>Material</legend><label><input type="radio" name="hall-mat" value="Si" data-k="mat" checked><span>Silicon</span></label><label><input type="radio" name="hall-mat" value="GaAs" data-k="mat"><span>Gallium arsenide</span></label></fieldset><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A small square plate between two magnet poles. Batteries drive electrons along it, and a meter is wired to its sides." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>Dots are electrons, slowed down. Plate size is drawn on a squeezed scale. The magnetic field runs between the poles.</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="S"><th scope="row">Sensitivity</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="VH"><th scope="row">Hall voltage</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="E"><th scope="row">Driving field</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="v"><th scope="row">Electron drift speed</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="need"><th scope="row">Voltage that is useful</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="noise"><th scope="row">Low-frequency noise (as field)</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Sensitivity against plate size <span>(V/T)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>The magnetic push on an electron is proportional to its speed. The voltage builds up across the width. So sensitivity is speed times width.</p><p>Shrink the plate at a fixed voltage and the driving field rises, so electrons speed up and make good the lost width. Then they hit a speed limit: they collide so often that a stronger field no longer helps. <b>Below that size, every halving halves the signal.</b> For silicon at 5 V the edge is near 1.5 µm.</p></div><div><p class="eq">S = v · W,  V<sub>H</sub> = S · B</p><dl><div><dt>v</dt><dd>drift speed of the electrons</dd></div><div><dt>W</dt><dd>plate width, here equal to its length</dd></div><div><dt>B</dt><dd>magnetic field</dd></div><div><dt>S</dt><dd>sensitivity in volts per tesla</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">A silicon plate is already at the speed limit. You shrink it from 1 to 0.5 µm. The sensitivity…</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">stays the same</button><button type="button" data-i="1" aria-pressed="false">halves</button><button type="button" data-i="2" aria-pressed="false">falls to a quarter</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>5 V supply</li><li>Speed limit reached at 30 kV/cm in silicon and 3 kV/cm in gallium arsenide</li><li>Straight-line picture of Fig. 3</li></ul></div><div><h5>Added for this lesson</h5><ul><li>Plate size and magnetic field</li><li>Top drift speed: 100 km/s in silicon, 200 km/s in gallium arsenide</li><li>Noise is shown relative to a 10 µm plate</li></ul></div></div></details>
+<p class="next">Many sensors turn what they feel into a frequency. The last step is to count it.</p></section><div class="part"><h2>Read it out</h2><p>Chapter 2. Turn a frequency into digits.</p></div><section class="pr" id="count" aria-labelledby="count-title"><header><h3 id="count-title"><span class="n">9</span>Ten pulses in one second</h3><p class="ref">Source: Ch. 2, eqs. (6), (16), (19) and (26), pp. 53–63</p></header>
+<div class="lead"><p>A sensor sends 10 pulses a second. A counter opens for 1 second and counts them. The gate and the pulses are not in step, so the count can be out by one: an error of 10%. The chip also has a 1 MHz clock.</p><div><h4>Predict first</h4><div class="quiz" data-kind="predict"><p class="q">At 10 Hz, timing one pulse against the clock is far better than counting pulses. The sensor now speeds up to 10 kHz. Which is better?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">Still timing one pulse</button><button type="button" data-i="1" aria-pressed="false">Counting pulses</button><button type="button" data-i="2" aria-pressed="false">They are equal</button></div><p class="fb" role="status"></p><button type="button" class="go" hidden>Show me</button></div></div></div>
+<div class="lab"><div class="set"><h4>Settings</h4><div class="ct"><label for="count-fx"><i>fₓ</i> Sensor frequency</label><output id="count-fx-v" for="count-fx">10 Hz</output><input type="range" id="count-fx" data-k="fx" min="0" max="1000" step="1" value="200" aria-valuetext="10 Hz"></div><div class="ct"><label for="count-T0"><i>T₀</i> Gate time</label><output id="count-T0-v" for="count-T0">1 s</output><input type="range" id="count-T0" data-k="T0" min="0" max="1000" step="1" value="666.6666666666667" aria-valuetext="1 s"></div><div class="ct"><label for="count-f0"><i>f₀</i> Clock frequency</label><output id="count-f0-v" for="count-f0">1 MHz</output><input type="range" id="count-f0" data-k="f0" min="0" max="1000" step="1" value="499.99999999999994" aria-valuetext="1 MHz"></div><button type="button" class="reset">Reset to starting values</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="A frame standing over a strip of raised pulses, a second strip with fine clock ticks between two pulses, and two number counters." preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>Blue pulses are inside the open gate. The strip in front shows one pulse, stretched, over ticks of the clock. At most 44 pulses and 60 ticks are drawn; the two counters show the real numbers of ticks (left) and pulses (right).</figcaption></figure><p class="effect" role="status">These are the starting values.</p><p class="note" role="status" hidden></p>
+<table><caption>Results</caption><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Start</th><th scope="col">Change</th></tr></thead><tbody><tr data-k="direct"><th scope="row">Error counting pulses</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="period"><th scope="row">Error timing one pulse</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="ratio"><th scope="row">Error counting both</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="cross"><th scope="row">Frequency where the first two tie</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="pulses"><th scope="row">Pulses in the gate</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr><tr data-k="tPeriod"><th scope="row">Length of one pulse</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr></tbody></table>
+<figure class="plot"><figcaption>Error against sensor frequency <span>(%)</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>What is going on</h4><p>A counter can always miss one or add one. The error is one divided by the count, so <b>count whatever gives the largest number</b>.</p><p>Fast signal: count its pulses during a fixed gate. Slow signal: count clock ticks during one pulse. The third method opens and closes the gate on the sensor’s own pulses and counts clock ticks meanwhile. The sensor count is then exact and the error no longer depends on the sensor’s frequency.</p></div><div><p class="eq">1 / (T<sub>0</sub>f<sub>x</sub>),  f<sub>x</sub> / f<sub>0</sub>,  1 / (T<sub>0</sub>f<sub>0</sub>)</p><dl><div><dt>T<sub>0</sub></dt><dd>gate time</dd></div><div><dt>f<sub>x</sub></dt><dd>sensor frequency</dd></div><div><dt>f<sub>0</sub></dt><dd>clock frequency</dd></div></dl></div>
+<div><h4>Work it through</h4><ol class="steps"></ol></div><div><h4>Check yourself</h4><div class="quiz" data-kind="check"><p class="q">The clock runs at 4 MHz and the gate is 0.25 s. At what frequency should the chip switch from timing one pulse to counting pulses?</p><div class="ans"><button type="button" data-i="0" aria-pressed="false">1 kHz</button><button type="button" data-i="1" aria-pressed="false">4 kHz</button><button type="button" data-i="2" aria-pressed="false">16 kHz</button></div><p class="fb" role="status"></p></div></div></div>
+<details><summary>Which numbers are the book’s, and which were added</summary><div class="src"><div><h5>From the book</h5><ul><li>10 Hz, 1 s gate, 1 MHz clock</li><li>10% error at 10 Hz; 1% for timing one pulse at 10 kHz; 0.0001% for counting both</li></ul></div><div><h5>Added for this lesson</h5><ul><li>Clock taken as perfect, pulses as free of noise</li></ul></div></div></details>
+</section>
+<section class="end"><h2>What to take away</h2><dl class="recap"><div><dt>Shape</dt><dd>Crystal faces and stop layers set the size of a part better than a clock does.</dd></div><div><dt>Response</dt><dd>Length, thickness and isolation decide how much a small part moves, and each gain costs speed, stiffness or noise.</dd></div><div><dt>Meaning</dt><dd>A frequency or voltage reports more than one cause. Check which one changed.</dd></div><div><dt>Digits</dt><dd>Count whatever there is most of.</dd></div></dl>
+<h4>Where the book’s numbers need care</h4><ul><li>Bending strip (p. 386): eq. (1) as printed gives 35.7 nm/K. The standard form, with (1+m)² on top and 3(1+m)² below, gives 42.4 nm/K and matches the book’s own 42.5.</li><li>Heat leak (p. 397): radiation loss is printed with T⁴. A leak per kelvin needs T³, which is used here.</li><li>Heat leak (p. 406): the model gives 9.8 ms against the book’s 10.2 ms, because radiation is included.</li><li>Hall plate (p. 237): the text says low-frequency noise, as a field, grows with the square of the shrink once speed is limited. The book’s own eq. (9), with voltage lowered in step, gives plain proportion, which is used here.</li><li>Hall plate (p. 236): 5 V over the stated limits gives 1.7 and 17 µm. The book rounds to about 1.5 and 15.</li><li>Quartz balance (p. 103): the two-layer formula comes within 7% of shifts read off the book’s graphs.</li></ul><h4>Not covered</h4><ul><li>Ch. 1: survey of sensor types</li><li>Ch. 4 and 5: thick-film piezoelectric sensors, and wireless surface-wave tags</li><li>Ch. 6: vector magnetic sensors</li><li>Ch. 10: thermal design of microsystems</li><li>In the covered chapters: dry etching, surface micromachining, SOI, LIGA, wafer bonding, optical uses of porous silicon, readout methods and most of the noise theory</li><li>Ch. 14 and the biosensor parts of other chapters are left out on purpose</li></ul><h4>Source</h4><p>Smart Sensors and MEMS, edited by Sergey Y. Yurish and Maria Teresa S. R. Gomes, NATO Science Series II, vol. 181, Kluwer, 2004. Page numbers are the printed ones.</p></section></main>
+<script type="module">
+// --- drawing kit (Anatomy, MIT, see src/kit/LICENSE)
+const k = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml, ISO_CSS };
+})();
+// --- model
+// Physics only: inputs in, all outputs out. No drawing, no text. Units are in the comments.
+const RAD = Math.PI / 180;
+const ETCH = { KOH: { rate: 60, aniso: 50 }, EDP: { rate: 35, aniso: 100 }, TMAH: { rate: 40, aniso: 50 } }; // um/h, Table 1 p.261
+const WALL = 54.74; // degrees, p.262
+
+// w opening (um), t time (h), etchant
+function pit({ w, t, etchant }) {
+  const { rate, aniso } = ETCH[etchant], tan = Math.tan(WALL * RAD);
+  const under = (rate / aniso) * t / Math.sin(WALL * RAD); // sideways growth of each edge, um
+  const top = w + 2 * under, free = rate * t, vDepth = (top / 2) * tan;
+  const depth = Math.min(free, vDepth);
+  return { depth, free, under, top, floor: Math.max(0, top - (2 * depth) / tan), closed: free >= vDepth };
+}
+
+// H wafer (um), dH spread (+/- um), d target (um), method
+function membrane({ H, dH, d, method }) {
+  const stop = method === "stop", rate = ETCH.KOH.rate;
+  const time = (H - d + (stop ? dH : 0)) / rate;
+  const thin = stop ? d : Math.max(0, d - dH), thick = stop ? d : d + dH, broken = thin <= 0;
+  return { time, thin, thick, broken, spread: broken ? null : (thick / thin) ** 2, sens: (20 / d) ** 2 };
+}
+
+const RHO_SI = 2.33; // g/cm3 (added)
+// a mg lost while pores form, b mg lost when the porous layer is dissolved, A area cm2
+function porous({ a, b, A }) {
+  const vol = (a + b) / 1000 / RHO_SI; // cm3
+  return { P: (100 * a) / (a + b), layer: (vol / A) * 1e4, voids: (a / RHO_SI), innerLo: vol * 250, innerHi: vol * 400 };
+}
+
+const AL = { E: 70, al: 25, c: 2.43, rho: 2.7 }, SIN = { E: 385, al: 2.1, g: 19, c: 2.2, rho: 2.4 }, SIO2 = { g: 1.1 }; // Table 1 p.404
+// t1 aluminium nm, t2 nitride nm, l um, dT K. Timoshenko's strip.
+function bend({ t1, t2, l, dT }) {
+  const m = t1 / t2, n = AL.E / SIN.E, h = (t1 + t2) * 1e-9;
+  const g = (1 + m) ** 2 / (3 * (1 + m) ** 2 + (1 + m * n) * (m * m + 1 / (m * n)));
+  const per = ((3 * (l * 1e-6) ** 2) / h) * g * (AL.al - SIN.al) * 1e-6 * 1e9; // nm/K
+  const z = per * dT;
+  return { per, z, total: t1 + t2, R: ((l * 1e-6) ** 2 / (2 * z * 1e-9)) * 1000 }; // R in mm
+}
+
+const DET = { Ad: 2.706e-9, wLeg: 1.5e-6, bi: 2 * 101e-6 * 3e-6, eta: 0.6, T: 300, kAir: 0.024, gap: 2.5e-6 }; // gap added
+const heatC = (DET.Ad + DET.bi) * (550e-9 * SIN.c + 100e-9 * AL.c) * 1e6; // J/K
+// li leg length um, tl leg thickness nm, leg material, pack vacuum|air, P incident nW
+function heat({ li, tl, leg, pack, P }) {
+  const k = leg === "oxide" ? SIO2.g : SIN.g;
+  const gLeg = (2 * k * DET.wLeg * tl * 1e-9) / (li * 1e-6), gRad = 4 * 5.67e-8 * DET.Ad * DET.T ** 3;
+  const gAir = pack === "air" ? (DET.kAir * DET.Ad) / DET.gap : 0, G = gLeg + gRad + gAir;
+  const tau = heatC / G, dT = (DET.eta * P * 1e-9) / G, z = 42.5 * dT;
+  const at = (f) => z / Math.sqrt(1 + (2 * Math.PI * f * tau) ** 2);
+  return { G: G * 1e6, gLeg, gRad, gAir, tau: tau * 1000, dT: dT * 1000, z, z30: at(30), at };
+}
+
+const BEAM_W = (4 * 0.06 * (180e-6) ** 3) / (385e9 * (0.6e-6) ** 3); // m, the width that gives the book's 0.06 N/m
+// l um, t um, dm pg at the tip, dk percent stiffer
+function beam({ l, t, dm, dk }) {
+  const L = l * 1e-6, th = t * 1e-6;
+  const k0 = (385e9 * BEAM_W * th ** 3) / (4 * L ** 3), m0 = 0.24 * 2400 * L * BEAM_W * th;
+  const k = k0 * (1 + dk / 100), m = m0 + dm * 1e-15, f = (a, b) => Math.sqrt(a / b) / (2 * Math.PI);
+  const f0 = f(k0, m0), f1 = f(k, m);
+  return { k, m: m * 1e12, f0: f0 / 1000, f1: f1 / 1000, shift: f1 - f0 };
+}
+
+const QZ = { rho: 2650, v: 3334 }; // quartz, AT cut (added)
+// h film um, F crystal MHz, rho g/cm3, G shear modulus GPa
+function quartz({ h, F, rho, G }) {
+  const Fq = F * 1e6, tq = QZ.v / (2 * Fq), v = Math.sqrt((G * 1e9) / (rho * 1000)), hm = h * 1e-6;
+  const ratio = (rho * 1000 * hm) / (QZ.rho * tq), simple = Fq * ratio, phase = (2 * Math.PI * Fq * hm) / v; // rad
+  const z = (rho * 1000 * v) / (QZ.rho * QZ.v), past = phase >= Math.PI / 2;
+  let full = null;
+  if (!past) { // Lu and Lewis: tan(pi x/Fq) = z tan(2 pi (Fq-x) h/v), one root between 0 and Fq/2
+    let lo = 0, hi = Fq / 2;
+    for (let i = 0; i < 60; i++) { const x = (lo + hi) / 2; if (Math.tan((Math.PI * x) / Fq) < z * Math.tan((2 * Math.PI * (Fq - x) * hm) / v)) lo = x; else hi = x; }
+    full = (lo + hi) / 2;
+  }
+  return { tq: tq * 1e6, v, ratio: ratio * 100, simple: simple / 1000, full: full === null ? null : full / 1000, phase: (phase * 100) / (Math.PI / 2), past };
+}
+
+const HALL = { Si: { Es: 30, vs: 1e5 }, GaAs: { Es: 3, vs: 2e5 } }; // kV/cm p.236; m/s (added)
+// L = plate length = width, um; V volts; B mT
+function hall({ L, V, B, mat }) {
+  const { Es, vs } = HALL[mat], E = V / (L * 1e-4) / 1000; // kV/cm
+  const sat = E >= Es, v = vs * Math.min(1, E / Es), S = v * L * 1e-6; // V/T
+  return { E, v: v / 1000, S, VH: S * B, need: Math.min(V, (Es * 1000 * L) * 1e-4), noise: 10 / L, sat, edge: V / (Es * 1000) * 1e4 };
+}
+
+// fx Hz, T0 s, f0 Hz. Errors in percent for one lost or extra count.
+function count({ fx, T0, f0 }) {
+  return { direct: 100 / (T0 * fx), period: (100 * fx) / f0, ratio: 100 / (f0 * T0), cross: Math.sqrt(f0 / T0), pulses: fx * T0, tPeriod: 1 / fx, none: fx * T0 < 1 };
+}
+const MODEL = { pit, membrane, porous, bend, heat, beam, quartz, hall, count };
+
+// --- spec
+// What each problem has on screen: controls with ranges, results, plot. Words live in text.mjs.
+const c = (k, sym, unit, min, max, step, src, x = {}) => ({ k, sym, unit, min, max, step, src, ...x });
+const sw = (k, options, src) => ({ k, options, src });
+const r = (k, sym, unit, x = {}) => ({ k, sym, unit, ...x });
+const line = (key, dep) => (x, s, f) => f({ ...s, [key]: x })[dep];
+const SPEC = {
+  pit: { book: { w: 200, t: 1, etchant: "KOH" }, tryIt: { t: 4 },
+    controls: [c("w", "w", "µm", 20, 500, 10, "added"), c("t", "t", "h", .25, 8, .25, "added"), sw("etchant", ["KOH", "EDP", "TMAH"], "book")],
+    outs: [r("depth", "z", "µm"), r("floor", "b", "µm"), r("under", "u", "µm"), r("top", "", "µm")],
+    plot: { x: { k: "t", min: 0, max: 8, unit: "h" }, y: { min: 0, unit: "µm" }, series: [{ k: "depth", y: line("t", "depth") }, { k: "free", y: line("t", "free"), dash: 1 }] } },
+  membrane: { book: { H: 380, dH: 5, d: 20, method: "time" }, tryIt: { d: 10 },
+    controls: [c("d", "d", "µm", 5, 60, 1, "added"), c("dH", "ΔH", "µm", 0, 10, .5, "added"), c("H", "H", "µm", 300, 500, 5, "added"), sw("method", ["time", "stop"], "book")],
+    outs: [r("thin", "d_min", "µm"), r("thick", "d_max", "µm"), r("spread", "", "×"), r("sens", "S", "×"), r("time", "t", "h")],
+    plot: { x: { k: "d", min: 5, max: 70, unit: "µm" }, y: { min: 0, unit: "×" }, series: [{ k: "sens", y: line("d", "sens") }], marks: (s, o) => [["thin", o.thin], ["thick", o.thick]].filter((q) => q[1] >= 5).map(([k, x]) => ({ k, x, y: (20 / x) ** 2 })) } },
+  porous: { book: { a: 76, b: 41, A: 50 }, tryIt: { a: 152, b: 82 },
+    controls: [c("a", "a", "mg", 1, 200, 1, "added"), c("b", "b", "mg", 1, 200, 1, "added"), c("A", "A", "cm²", 5, 80, 1, "added")],
+    outs: [r("P", "P", "%"), r("layer", "h", "µm"), r("voids", "", "mm³"), r("innerLo", "", "m²"), r("innerHi", "", "m²")],
+    plot: { x: { k: "a", min: 0, max: 200, unit: "mg" }, y: { min: 0, max: 100, unit: "%" }, band: [50, 80], series: [{ k: "P", y: line("a", "P") }] } },
+  bend: { book: { t1: 100, t2: 550, l: 101, dT: 1 }, tryIt: { t1: 217, t2: 433 },
+    controls: [c("t1", "t₁", "nm", 20, 600, 1, "book"), c("t2", "t₂", "nm", 100, 1000, 1, "book"), c("l", "l", "µm", 20, 200, 1, "book"), c("dT", "ΔT", "K", .1, 10, .1, "book")],
+    outs: [r("per", "Δz/ΔT", "nm/K"), r("z", "Δz", "nm"), r("R", "R", "mm"), r("total", "t₁+t₂", "nm")],
+    plot: { x: { k: "t1", min: 20, max: 600, unit: "nm" }, y: { min: 0, unit: "nm/K" }, series: [{ k: "per", y: line("t1", "per") }] } },
+  heat: { book: { li: 30, tl: 250, leg: "nitride", pack: "vacuum", P: 10 }, tryIt: { li: 60 },
+    controls: [c("li", "lᵢ", "µm", 5, 100, 1, "book"), c("tl", "t₃", "nm", 50, 550, 10, "book"), c("P", "P₀", "nW", 1, 100, 1, "added"), sw("leg", ["nitride", "oxide"], "book"), sw("pack", ["vacuum", "air"], "book")],
+    outs: [r("G", "G", "µW/K"), r("dT", "ΔT", "mK"), r("tau", "τ", "ms"), r("z", "Δz", "nm"), r("z30", "Δz(30 Hz)", "nm")],
+    plot: { x: { k: "f", min: 1, max: 1000, log: 1, unit: "Hz" }, y: { log: 1, unit: "nm" }, at: 30, series: [{ k: "at", y: (x, s, f) => f(s).at(x) }] } },
+  beam: { book: { l: 180, t: .6, dm: 5, dk: 0 }, tryIt: { dk: 1 },
+    controls: [c("dm", "Δm", "pg", 0, 50, 1, "added"), c("dk", "Δk", "%", 0, 2, .05, "added"), c("l", "l", "µm", 50, 300, 5, "book"), c("t", "t", "µm", .3, 2, .05, "book")],
+    outs: [r("shift", "Δf", "Hz", { signed: 1 }), r("f1", "f₁", "kHz"), r("f0", "f₀", "kHz"), r("k", "k", "N/m"), r("m", "m", "ng")],
+    plot: { x: { k: "dm", min: 0, max: 50, unit: "pg" }, y: { zero: 1, unit: "Hz" }, series: [{ k: "shift", y: line("dm", "shift") }] } },
+  quartz: { book: { h: 5, F: 9, rho: 1.2, G: 1.6 }, tryIt: { h: 20 },
+    controls: [c("h", "h", "µm", .1, 25, .1, "book"), c("F", "F", "MHz", 5, 10, .1, "book"), c("rho", "ρ", "g/cm³", .9, 3, .05, "book"), c("G", "G", "GPa", .1, 10, .1, "book", { log: 1 })],
+    outs: [r("simple", "ΔF", "kHz"), r("full", "ΔF", "kHz"), r("phase", "φ", "%"), r("ratio", "", "%"), r("tq", "t", "µm")],
+    plot: { x: { k: "h", min: 0, max: 25, unit: "µm" }, y: { min: 0, unit: "kHz", cap: 1200 }, series: [{ k: "full", y: line("h", "full") }, { k: "simple", y: line("h", "simple"), dash: 1 }] } },
+  hall: { book: { L: 10, V: 5, B: 10, mat: "Si" }, tryIt: { L: 5 },
+    controls: [c("L", "L", "µm", .5, 100, .1, "added", { log: 1 }), c("V", "V", "V", 1, 10, .5, "book"), c("B", "B", "mT", 1, 100, 1, "added"), sw("mat", ["Si", "GaAs"], "book")],
+    outs: [r("S", "S", "V/T"), r("VH", "V_H", "mV"), r("E", "E", "kV/cm"), r("v", "v", "km/s"), r("need", "", "V"), r("noise", "", "×")],
+    plot: { x: { k: "L", min: .5, max: 100, log: 1, unit: "µm" }, y: { log: 1, unit: "V/T" }, series: [{ k: "S", y: line("L", "S") }] } },
+  count: { book: { fx: 10, T0: 1, f0: 1e6 }, tryIt: { fx: 1e4 },
+    controls: [c("fx", "fₓ", "Hz", 1, 1e5, 1, "book", { log: 1 }), c("T0", "T₀", "s", .01, 10, .01, "book", { log: 1 }), c("f0", "f₀", "Hz", 1e5, 1e7, 1e5, "book", { log: 1 })],
+    outs: [r("direct", "", "%"), r("period", "", "%"), r("ratio", "", "%"), r("cross", "", "Hz"), r("pulses", "Nₓ", ""), r("tPeriod", "", "s")],
+    plot: { x: { k: "fx", min: 1, max: 1e5, log: 1, unit: "Hz" }, y: { log: 1, unit: "%" }, series: [{ k: "direct", y: line("fx", "direct") }, { k: "period", y: line("fx", "period") }, { k: "ratio", y: line("fx", "ratio") }] } },
+};
+const PARTS = [["make", ["pit", "membrane", "porous"]], ["sense", ["bend", "heat", "beam", "quartz", "hall"]], ["read", ["count"]]];
+
+// --- text
+// All interface text. For another language, add a key beside "en" with the same shape.
+// f(x) formats a number to three figures. s = control settings, o = model results.
+const T = { en: {
+  lang: "en", title: "Smart sensors and MEMS",
+  lead: "A sensor on a silicon chip is a small machine: a membrane that bends, a beam that rings, a plate that pushes electrons sideways. Follow it from the etch bath to the number on the screen, in nine problems.",
+  how: "The book is a set of review chapters with no exercises, so every question here was written for this lesson. The numbers come from the book’s text, tables and equations, with the printed page beside them. Values chosen for the lesson are listed as added.",
+  safe: "For learning only. The etchants here are hazardous: hot KOH and TMAH burn skin and eyes, the book notes that EDP may cause cancer, and pores are grown in hydrofluoric acid. Do not use this lesson as a process recipe.",
+  nav: "Problems", ref: "Source", predict: "Predict first", tryIt: "Show me", set: "Settings", results: "Results", now: "Now", base: "Start", change: "Change",
+  reset: "Reset to starting values", origin: "Which numbers are the book’s, and which were added", fromBook: "From the book", added: "Added for this lesson", theory: "What is going on", steps: "Work it through", check: "Check yourself", right: "Yes.", wrong: "Not quite.",
+  same: "same", up: "up", down: "down", none: "none", atStart: "These are the starting values.", backStart: "Back at the starting values.",
+  effect: (cause, up, down, same) => `${cause}${up.length ? `, so up: ${up.join(", ")}` : ""}${down.length ? `${up.length ? "; down" : ", so down"}: ${down.join(", ")}` : ""}${same.length ? `. No change: ${same.join(", ")}` : ""}.`,
+  causeUp: (n) => `${n} up`, causeDown: (n) => `${n} down`, causeSet: (n, v) => `${n} set to ${v}`, causeMany: "Several settings changed",
+  fl: "Flicker rate", plotAlt: (y, x) => `Plot of ${y} against ${x}. The dot marks the current setting; the table above gives its values.`,
+  recapH: "What to take away", covH: "Not covered", diffH: "Where the book’s numbers need care", next: "Next", srcH: "Source",
+  parts: { make: ["Make it", "Chapters 8 and 9. Carve moving parts out of a silicon wafer."], sense: ["Sense with it", "Chapters 3, 7, 11, 12 and 13. Turn heat, mass or a magnetic field into a movement, a frequency or a voltage."], read: ["Read it out", "Chapter 2. Turn a frequency into digits."] },
+  p: {
+    pit: { alt: "A wafer cut open to show a sloping-walled pit under a slotted mask, held in a heated cradle. A gauge rod rests on the pit floor.", cap: "The wafer is cut open so you can see the pit. Wafer, slot and pit share one scale, with a mark every 20 µm down the cut edge. The blue mask overhangs the pit because the etch creeps under it. The dial reads pit depth.",
+      nav: "Etched pit", title: "The pit that stops itself", ref: "Ch. 8, section 4, Table 1, pp. 261–262",
+      story: "A silicon wafer with a (100) face is covered by a mask with one long slot, 200 µm wide. It goes into potassium hydroxide (KOH) at 80 °C, which eats straight down at 60 µm per hour. The sloping {111} crystal faces resist it 50 times better.",
+      names: { w: "Slot width", t: "Etch time", etchant: "Etchant", depth: "Pit depth", floor: "Flat floor width", under: "Undercut on each side", top: "Width at the surface", free: "Depth with no walls" },
+      opts: { KOH: "KOH", EDP: "EDP", TMAH: "TMAH" }, src: ["Etch rates, resistance of {111} faces, 54.74° wall angle"], add: ["Slot width, etch time"],
+      q: "One hour gives 60 µm. What does four hours give?", a: ["240 µm", "About 150 µm", "Still 60 µm"], ok: 1, fb: ["That is the bottom speed times four, but the sloping walls run into each other first.", "The sloping walls meet in a V at about 150 µm and the fast downward etch has no floor left to work on.", "The floor is still flat after one hour, so the etch keeps going for a while."],
+      theory: ["Silicon is a crystal, and its {111} faces have the most tightly held atoms. The etchant strips other faces quickly and these ones slowly, so the pit grows flat sloping walls at 54.74° to the surface.", "As the floor sinks, the walls close in on it. When they meet, only slow faces are left. <b>The slot width, not the clock, sets the final depth.</b>"],
+      eq: "z<sub>V</sub> = (w<sub>top</sub> / 2) · tan 54.74°", sym: [["w<sub>top</sub>", "slot width plus the undercut on both sides"], ["z<sub>V</sub>", "depth where the walls meet"], ["54.74°", "angle between the wall and the wafer surface"]],
+      steps: (s, o, f, m) => [`Straight down: ${m.rate} µm/h × ${f(s.t)} h = ${f(o.free)} µm.`, `The walls move ${m.rate} ÷ ${m.aniso} = ${f(m.rate / m.aniso)} µm/h, which widens the pit by ${f(o.under)} µm on each side, to ${f(o.top)} µm.`, `The walls meet at ${f(o.top)} ÷ 2 × 1.414 = ${f(o.top / 2 * 1.4142)} µm.`, o.closed ? `The V is reached first, so the depth is ${f(o.depth)} µm.` : `The floor gets there first: the depth is ${f(o.depth)} µm, with ${f(o.floor)} µm of flat floor left.`],
+      note: (s, o) => o.closed ? "The walls have met. From here the pit deepens only as fast as the slow faces etch." : "",
+      cq: "You want a square membrane 500 µm wide at the bottom of a pit through a 380 µm wafer. How wide must the mask opening be? Ignore undercut.", ca: ["500 µm", "About 770 µm", "About 1040 µm"], cok: 2, cfb: ["The walls lean inwards, so the floor is always narrower than the opening.", "That allows for one sloping wall. There is one on each side.", "Each wall takes 380 ÷ 1.414 = 269 µm sideways, and there are two of them. This is why wet-etched parts cannot be packed closely."],
+      plotT: "Depth against time", next: "The bottom of a pit like this can be the working part of a pressure sensor, if its thickness is right." },
+    membrane: { alt: "A wafer cut open through two pits. Under each pit is a thin membrane, and in front of each stands a dial for that sensor’s signal.", cap: "The membranes and the wafer’s unevenness are drawn several times too thick. Blue marks the silicon that remains, or the stop layer. Each dial shows the signal of the membrane behind it.",
+      nav: "Membrane", title: "Stopping 20 µm from the far side", ref: "Ch. 8, section 4, p. 263; etch rate from Table 1, p. 261",
+      story: "A pressure sensor needs a thin silicon membrane. The simplest way is to etch from the back and pull the wafer out at the right moment. The wafer is 380 µm thick, give or take 5 µm across its area, and the aim is 20 µm of silicon left.",
+      names: { d: "Target thickness", dH: "Wafer unevenness (±)", H: "Wafer thickness", method: "Stop the etch by", thin: "Thinnest membrane", thick: "Thickest membrane", spread: "Best to worst sensitivity", sens: "Sensitivity at target", time: "Time in the etch" },
+      opts: { time: "Clock", stop: "Etch-stop layer" }, src: ["Sensitivity goes as 1/d²", "KOH rate, 60 µm/h", "Etch-stop layers: heavily boron-doped silicon or a biased pn junction"], add: ["Wafer thickness and unevenness, target thickness", "An etch stop that works perfectly"],
+      q: "You etch by the clock and go for a membrane half as thick, 10 µm. What happens to the mismatch between sensors on the wafer?", a: ["It stays the same", "It halves", "It gets much worse"], ok: 2, fb: ["The ±5 µm stays the same, but it is now half of the membrane.", "The error does not shrink with the membrane. It comes from the wafer.", "The ±5 µm does not shrink, so membranes run from 5 to 15 µm and sensitivity varies ninefold."],
+      theory: ["For a given pressure, a thinner membrane is stretched more at its surface. The book gives the sensitivity as proportional to 1/d².", "Etching by the clock removes the same depth everywhere, so <b>every bump in the wafer ends up in the membrane</b>. An etch-stop layer turns this round: the etch halts at a layer whose depth was set when it was made, and the wafer’s unevenness no longer matters."],
+      eq: "S ∝ 1 / d²", sym: [["S", "pressure sensitivity, shown relative to a 20 µm membrane"], ["d", "membrane thickness"]],
+      steps: (s, o, f) => [s.method === "stop" ? `Depth to clear at the thickest spot: ${f(s.H + s.dH)} − ${f(s.d)} = ${f(s.H + s.dH - s.d)} µm.` : `Depth to remove: ${f(s.H)} − ${f(s.d)} = ${f(s.H - s.d)} µm.`, `Time at 60 µm/h: ${f(o.time)} h.`, s.method === "stop" ? `The etch halts at the layer, so every membrane is ${f(s.d)} µm.` : `Membranes come out between ${f(o.thin)} and ${f(o.thick)} µm.`, o.broken ? "The thin spots are etched right through." : `Sensitivity ratio: (${f(o.thick)} ÷ ${f(o.thin)})² = ${f(o.spread)}.`],
+      note: (s, o) => o.broken ? "Broken through. Thin parts of the wafer have holes instead of membranes, so no ratio is shown." : s.method === "stop" ? "Real stop layers etch slowly rather than not at all. Here the stop is treated as perfect." : "",
+      cq: "A 20 µm membrane is not sensitive enough. You need twice the signal. How thick should it be?", ca: ["About 14 µm", "10 µm", "40 µm"], cok: 0, cfb: ["20 ÷ √2 = 14 µm. Squaring the thickness makes small changes count.", "Halving the thickness gives four times the signal, because of the square.", "Thicker membranes are less sensitive."],
+      plotT: "Sensitivity against thickness", yU: "1 = a 20 µm membrane", next: "KOH can damage finished transistors. Next, a silicon layer that can be made and removed without it." },
+    porous: { alt: "Three scales side by side. The first holds a solid wafer piece, the second one with a porous top layer, the third one with that layer dissolved.", cap: "The same wafer at three stages, left to right: before, with pores, and dissolved. The dials show mass lost. Pores are drawn hugely enlarged, and layer height is not to scale.",
+      nav: "Porous silicon", title: "How empty is a silicon sponge?", ref: "Ch. 9, section 2, eq. (1), pp. 276 and 283",
+      story: "Pass a current through silicon in hydrofluoric acid and it fills with nanometre pores. The sponge can later be dissolved to free the part above it. You weigh a wafer three times: before, after the pores form (76 mg lighter), and after the sponge is dissolved (another 41 mg lighter).",
+      names: { a: "Mass lost as pores form", b: "Mass lost when dissolved", A: "Treated area", P: "Porosity", layer: "Layer thickness", voids: "Volume of the pores", innerLo: "Inner surface (low estimate)", innerHi: "Inner surface (high estimate)" },
+      opts: {}, src: ["Porosity from three weighings", "Usual porosity 50–80%", "250–400 m² of inner surface per cm³"], add: ["The masses and the area", "Density of silicon, 2.33 g/cm³"],
+      q: "On another wafer both mass losses are twice as big, over the same area. What does that tell you?", a: ["The layer is twice as porous", "The layer is twice as thick", "Both"], ok: 1, fb: ["Porosity is a share. Doubling both masses leaves the share alone.", "The share of empty space is the same, but there is twice as much layer.", "Only the thickness doubles. Porosity is a ratio, so it does not move."],
+      theory: ["The first loss is the silicon that used to fill the pores. The second is the skeleton. Together they are all the silicon the layer once held.", "<b>Porosity is the first loss divided by the total.</b> Density and area cancel, so a balance is enough. Thickness does need them."],
+      eq: "P = (m<sub>1</sub> − m<sub>2</sub>) / (m<sub>1</sub> − m<sub>3</sub>) = a / (a + b)", sym: [["m<sub>1</sub>, m<sub>2</sub>, m<sub>3</sub>", "mass before, after pores form, after the sponge is dissolved"], ["a", "m<sub>1</sub> − m<sub>2</sub>, silicon removed from the pores"], ["b", "m<sub>2</sub> − m<sub>3</sub>, silicon left in the skeleton"]],
+      steps: (s, o, f) => [`All the silicon in the layer: ${f(s.a)} + ${f(s.b)} = ${f(s.a + s.b)} mg.`, `Porosity: ${f(s.a)} ÷ ${f(s.a + s.b)} = ${f(o.P)}%.`, `Layer volume: ${f(s.a + s.b)} mg ÷ 2.33 mg/mm³ = ${f((s.a + s.b) / 2.33)} mm³.`, `Spread over ${f(s.A)} cm², that is ${f(o.layer)} µm thick, with ${f(o.innerLo)}–${f(o.innerHi)} m² of surface inside.`],
+      note: (s, o) => o.P < 50 || o.P > 80 ? "Outside the 50–80% the book gives as typical. The arithmetic holds, but such a layer may be hard to make or too fragile to survive drying." : "",
+      cq: "A wafer weighs 10.000 g, then 9.940 g after pores form, then 9.920 g after the sponge is dissolved. What is the porosity?", ca: ["25%", "33%", "75%"], cok: 2, cfb: ["That is the skeleton’s share: 20 of 80 mg.", "20 ÷ 60 compares skeleton with pores. Porosity compares pores with the whole.", "60 mg of the 80 mg total came out of the pores."],
+      plotT: "Porosity against mass lost as pores form (shaded: usual range)", next: "Next, a freed part that senses temperature." },
+    bend: { alt: "A two-layer strip held in a clamp at one end, above a warm plate. Its free end points to a height scale.", cap: "Aluminium is the coloured layer. Thickness and movement are drawn greatly enlarged, and large movements are squeezed to fit.",
+      nav: "Bending strip", title: "A strip that bends when it warms", ref: "Ch. 12, sections 2.2 and 6, eq. (1), p. 386; Table 1, p. 404; result, p. 403",
+      story: "An infrared detector has legs made of two layers: 550 nm of silicon nitride with 100 nm of aluminium on top. The two-layer part is 101 µm long. Aluminium grows about twelve times more than nitride for each degree. The book finds that the tip moves 42.5 nm per kelvin.",
+      names: { t1: "Aluminium thickness", t2: "Nitride thickness", l: "Two-layer length", dT: "Warming", per: "Movement per kelvin", z: "Tip movement", R: "Radius of the curve", total: "Total thickness" },
+      opts: {}, src: ["All four starting dimensions and the material values", "42.5 nm/K, and nearly three times that with 217 and 433 nm"], add: ["The amount of warming, 1 K"],
+      q: "Keep the total at 650 nm, but use 217 nm of aluminium and 433 nm of nitride. What happens to the movement per kelvin?", a: ["Hardly any change", "It roughly triples", "It falls, because soft aluminium replaces stiff nitride"], ok: 1, fb: ["The balance between the layers matters a great deal.", "It goes from 42 to 128 nm/K. The book says almost threefold.", "Aluminium is softer, so it has to be thicker to bend the nitride."],
+      theory: ["Warm the strip and the aluminium tries to grow more than the nitride. Neither can slide, so the only way out is to curl, with the aluminium on the outside.", "A very thin aluminium layer is too weak to bend the nitride. A very thick one bends mostly itself. In between is a best mix. Length counts twice: a longer strip turns through a larger angle, and the tip is further away. <b>So movement goes as length squared.</b>"],
+      eq: "Δz = (3l² / (t<sub>1</sub>+t<sub>2</sub>)) · K · (α<sub>1</sub> − α<sub>2</sub>) · ΔT", sym: [["l", "length of the two-layer part"], ["K", "mixing factor from the thickness and stiffness ratios, with m = t<sub>1</sub>/t<sub>2</sub> and n = E<sub>1</sub>/E<sub>2</sub>: (1+m)² / [3(1+m)² + (1+mn)(m² + 1/(mn))]"], ["α", "expansion per kelvin: 25 millionths for aluminium, 2.1 for nitride"], ["E", "stiffness: 70 GPa for aluminium, 385 GPa for nitride"]],
+      steps: (s, o, f) => { const m = s.t1 / s.t2, n = 70 / 385, K = (1 + m) ** 2 / (3 * (1 + m) ** 2 + (1 + m * n) * (m * m + 1 / (m * n))); return [`Thickness ratio m = ${f(s.t1)} ÷ ${f(s.t2)} = ${f(m)}; stiffness ratio n = 70 ÷ 385 = 0.182.`, `Mixing factor K = ${f(K)}.`, `Mismatch: 25 − 2.1 = 22.9 millionths per kelvin.`, `Per kelvin: 3 × (${f(s.l)} µm)² ÷ ${f(o.total)} nm × ${f(K)} × 22.9×10⁻⁶ = ${f(o.per)} nm.`, `For ${f(s.dT)} K: ${f(o.z)} nm.`]; },
+      note: (s, o) => o.z > s.l * 100 ? "The tip has moved more than a tenth of the strip’s length. The formula assumes small movement and is now only rough." : "",
+      cq: "The strip is made twice as long, with the same layers. How much further does the tip move for the same warming?", ca: ["2 times", "4 times", "8 times"], cok: 1, cfb: ["Twice the angle, but the tip is also twice as far away.", "Length is squared. The price is a floppier strip that shakes more from its own heat.", "That would be the cube, which belongs to stiffness."],
+      plotT: "Movement per kelvin against aluminium thickness", next: "Next, getting faint infrared to warm a strip like this." },
+    heat: { alt: "A flat detector head held up by two thin legs inside an open chip package, with an infrared source above.", cap: "The lid is removed. The orange tint shows how warm the head is. Yellow marks the aluminium that makes the legs bend. Thickness and movement are enlarged.",
+      nav: "Heat leak", title: "Keeping the heat in", ref: "Ch. 12, eqs. (3) and (16), pp. 387 and 395; device, pp. 403–406",
+      story: "The detector’s head absorbs 60% of the infrared that lands on it. The heat drains away down two thin nitride legs, each 30 µm long, 1.5 µm wide and 250 nm thick. The package is pumped to a vacuum. Here 10 billionths of a watt lands on the head.",
+      names: { li: "Leg length", tl: "Leg thickness", P: "Infrared power", leg: "Leg material", pack: "Package", G: "Heat leak", dT: "Warming of the head", tau: "Response time", z: "Tip movement in steady light", z30: "Tip movement at 30 flashes a second", at: "Tip movement" },
+      opts: { nitride: "Nitride", oxide: "Oxide", vacuum: "Vacuum", air: "Air" }, src: ["Leg size, material values, 60% absorbed, head area", "42.5 nm of movement per kelvin", "Response time 10.2 ms"], add: ["Infrared power", "2.5 µm gap under the head, for the air case"],
+      q: "You make the legs twice as long. What happens?", a: ["Bigger signal, same speed", "Bigger signal, but slower", "Smaller signal"], ok: 1, fb: ["The heat that stays longer also takes longer to leave.", "The leak nearly halves, so warming and response time both nearly double.", "Longer legs leak less heat, so the head gets warmer."],
+      theory: ["The head warms until heat leaves as fast as it arrives. Halve the leak and it must get twice as warm.", "The same leak also empties the head when the light goes off. <b>The leak sets both signal and speed, and improving one worsens the other.</b> For a slow scene you gain. For a fast flicker you gain almost nothing, which is what the plot shows on the right."],
+      eq: "ΔT = ηP<sub>0</sub> / G,  τ = C / G", sym: [["η", "share of the infrared absorbed, 0.6"], ["P<sub>0</sub>", "infrared power on the head"], ["G", "heat leak in watts per kelvin: legs, plus radiation, plus air if present"], ["C", "heat needed to warm the head and strips by 1 K, 4.8 nJ/K"], ["τ", "response time"]],
+      steps: (s, o, f) => [`Two legs leak 2 × ${s.leg === "oxide" ? "1.1" : "19"} W/(m·K) × 1.5 µm × ${f(s.tl)} nm ÷ ${f(s.li)} µm = ${f(o.gLeg * 1e6)} µW/K.`, `Radiation adds ${f(o.gRad * 1e6)} µW/K${s.pack === "air" ? `, and air adds ${f(o.gAir * 1e6)} µW/K` : ""}. Total ${f(o.G)} µW/K.`, `Warming: 0.6 × ${f(s.P)} nW ÷ ${f(o.G)} µW/K = ${f(o.dT)} mK.`, `Response time: 4.8 nJ/K ÷ ${f(o.G)} µW/K = ${f(o.tau)} ms.`, `The tip moves 42.5 nm/K × ${f(o.dT)} mK = ${f(o.z)} nm.`],
+      note: (s, o) => s.pack === "air" ? "Air under the head carries away most of the heat, whatever the legs are made of. This is why these detectors are sealed in a vacuum." : o.tau > 33 ? "The head now takes longer to respond than one frame of 30-per-second video, so moving scenes will smear." : "",
+      cq: "A second detector holds the same heat, C, but leaks a tenth as much. Its response time is…", ca: ["ten times longer", "ten times shorter", "unchanged"], cok: 0, cfb: ["τ = C ÷ G. The book’s other example, 4 nJ/K with 0.1 µW/K, gives 40 ms.", "A smaller leak empties more slowly.", "τ depends on the leak as well as on C."],
+      plotT: "Tip movement against flicker rate", next: "A free beam can also be read by its ringing note." },
+    beam: { alt: "A thin beam held in a clamp at one end, with gold and beads of mercury on it. A laser spot reflects from the beam to a two-part light cell.", cap: "The swing is slowed and enlarged so you can see it. Gold is the coloured layer, mercury the beads. The dial is centred on no change.",
+      nav: "Ringing beam", title: "The beam that rang higher with more mass", ref: "Ch. 11, eqs. (5), (6) and (12), pp. 343 and 352; experiment, p. 358",
+      story: "A silicon nitride beam 180 µm long and 0.6 µm thick, with stiffness 0.06 N/m, is partly coated with gold. Mercury vapour sticks to gold. With gold only at the tip, the mercury lowered the beam’s frequency. With gold all along one side, the frequency went up.",
+      names: { dm: "Mercury at the tip", dk: "Extra stiffness", l: "Beam length", t: "Beam thickness", shift: "Frequency change", f1: "Frequency with mercury", f0: "Frequency when clean", k: "Stiffness", m: "Effective mass" },
+      opts: {}, src: ["Length, thickness and stiffness", "Effective mass is 0.24 of the beam’s mass", "Nitride stiffness and density (Ch. 12, Table 1, p. 404)"], add: ["Amount of mercury and extra stiffness", "A plain rectangular beam, 16.8 µm wide, chosen to match 0.06 N/m. The real ones were triangular.", "The gold’s own mass is left out"],
+      q: "The beam carries 5 pg of mercury. Now suppose the mercury also makes the gold-coated beam 1% stiffer. What does the frequency do?", a: ["Drops further", "Rises above the clean value", "Returns to exactly the clean value"], ok: 1, fb: ["Extra stiffness raises the note. It works against the mass.", "Here 1% more stiffness outweighs about 0.5% more mass.", "That needs an exact balance, near 0.5% for this beam."],
+      theory: ["A beam is a spring with a weight on it. More mass makes it slower, more stiffness makes it faster.", "A coating can change both. Mercury at the free end adds mass where the beam moves most. Mercury near the fixed end hardly moves, but it stiffens the part that bends. <b>So a frequency change alone does not tell you the mass</b> unless you know the stiffness stayed put."],
+      eq: "f = (1/2π) · √(k / m),  k = Ewt³ / 4l³", sym: [["k", "stiffness: force per metre of tip movement"], ["m", "effective mass, 0.24 of the beam plus the mercury"], ["E", "stiffness of the material, 385 GPa"], ["w, t, l", "width, thickness and length of the beam"]],
+      steps: (s, o, f) => [`Stiffness with mercury: ${f(o.k)} N/m.`, `Effective mass: ${f(o.m)} ng, of which mercury is ${f(s.dm / 1000)} ng.`, `Clean frequency: ${f(o.f0)} kHz.`, `With mercury: √(${f(o.k)} ÷ ${f(o.m)} ng) ÷ 2π = ${o.f1.toFixed(3)} kHz.`, `Change: ${f(o.shift)} Hz.`],
+      note: (s, o) => o.shift > 0 && s.dm > 0 ? "Mass was added and the frequency went up. Read as a balance, this sensor would report negative mass." : "",
+      cq: "You keep width and thickness but make the beam half as long. How much bigger is the frequency change from the same small mass at the tip?", ca: ["2 times", "4 times", "8 times"], cok: 2, cfb: ["The beam is half as heavy, so the relative change doubles. The frequency itself also rises.", "The clean frequency goes up four times, but the relative change doubles as well.", "The frequency rises 4 times and the relative change 2 times, which makes 8."],
+      plotT: "Frequency change against added mass", next: "Next, a quartz crystal that weighs by shearing instead of bending." },
+    quartz: { alt: "A slab of quartz with a film on top, shearing sideways on a holder, wired to an oscillator and a dial.", cap: "The sideways shake is slowed and enlarged, and the film is drawn several times too thick. The dial shows the drop in frequency, and loses its needle when no value can be given.",
+      nav: "Quartz balance", title: "When a quartz balance reads too heavy", ref: "Ch. 13, eqs. (1)–(3), p. 423; Ch. 3, eq. (19) and Figs. 3–5, pp. 102–105",
+      story: "A 9 MHz quartz disc shakes sideways, face against face. Spread a film on it and the frequency falls, so the crystal weighs the film. Here the film is SU-8, a hard epoxy resist: 5 µm thick, 1.2 g/cm³, shear stiffness 1.6 GPa.",
+      names: { h: "Film thickness", F: "Crystal frequency", rho: "Film density", G: "Film shear stiffness", simple: "Drop by the mass rule", full: "Drop if the film can flex", phase: "Phase shift as part of 90°", ratio: "Film mass against quartz", tq: "Quartz thickness" },
+      opts: {}, src: ["Film density, stiffness and thickness, 9 MHz crystal", "Mass rule and its limit: film below 2% of the quartz mass", "Two-layer formula"], add: ["Quartz: 2.65 g/cm³, sound speed 3334 m/s", "The film loses no energy"],
+      q: "The film goes from 5 to 20 µm, four times the mass. What does the frequency drop do?", a: ["Grows four times", "Grows more than four times", "Grows less than four times"], ok: 1, fb: ["That is the mass rule. It works only while the film moves as one piece with the quartz.", "The top of a thick film swings further than the quartz and pulls back harder. The drop grows about five times.", "A film that flexes feels heavier, not lighter."],
+      theory: ["A thin, hard film rides along with the quartz. It acts like a little more quartz, so the frequency falls in step with its mass. This is the mass rule (Sauerbrey’s equation).", "In a thicker or softer film the shear wave needs time to cross. The film stops moving as one piece: its top swings further than its base and pulls back harder. <b>That makes the film seem heavier than it is.</b> The book measures this as a phase shift, or lag, across the film. At 90° the film itself resonates and the balance picture fails. The book measured this effect starting at about 5 µm and expected film resonance near 30 µm."],
+      eq: "ΔF = −F · (film mass per area) / (quartz mass per area)", sym: [["ΔF", "change of frequency; the lesson shows the size of the drop"], ["F", "frequency of the bare crystal"], ["φ", "phase shift across the film: 2πFh ÷ wave speed"], ["wave speed", "√(G/ρ) in the film"]],
+      steps: (s, o, f) => [`Quartz thickness: 3334 ÷ (2 × ${f(s.F)} MHz) = ${f(o.tq)} µm.`, `Film to quartz mass: ${f(s.rho)} × ${f(s.h)} ÷ (2.65 × ${f(o.tq)}) = ${f(o.ratio)}%.`, `Mass rule: ${f(s.F)} MHz × ${f(o.ratio)}% = ${f(o.simple)} kHz.`, `Wave speed in the film: √(${f(s.G)} GPa ÷ ${f(s.rho)} g/cm³) = ${f(o.v)} m/s, so the phase shift is ${f(o.phase)}% of 90°.`, o.past ? "The phase shift has reached 90°, so the two-layer formula without losses has no useful answer." : `Two-layer formula: ${f(o.full)} kHz, ${f((o.full / o.simple - 1) * 100)}% more than the mass rule.`],
+      note: (s, o) => o.past ? "Film resonance. The film swings against the quartz and soaks up its energy. Without a model of the losses, no frequency is shown." : o.ratio > 2 ? "The film is more than 2% of the quartz mass, past the limit the book gives for the mass rule." : "",
+      cq: "Two films have the same mass per area. One is hard, one is rubbery. Which gives the larger drop, short of film resonance?", ca: ["The hard one", "The rubbery one", "They are equal"], cok: 1, cfb: ["The hard film follows the quartz closely, so it shows only its true mass.", "Waves are slower in soft material, so it flexes more and seems heavier.", "Only the mass rule says so, and it takes both films to be rigid."],
+      plotT: "Frequency drop against film thickness", next: "Next, a sensor with no moving parts." },
+    hall: { alt: "A small square plate between two magnet poles. Batteries drive electrons along it, and a meter is wired to its sides.", cap: "Dots are electrons, slowed down. Plate size is drawn on a squeezed scale. The magnetic field runs between the poles.",
+      nav: "Hall plate", title: "Shrinking a Hall plate", ref: "Ch. 7, eqs. (5), (14), (15), pp. 232–237; Fig. 3, p. 242",
+      story: "A current runs along a thin square of silicon. A magnetic field pushes the electrons to one side, and a voltage appears across the plate. To map the field of tiny magnets you need a tiny plate. This one is 10 µm across on a 5 V supply, in a field of 10 mT.",
+      names: { L: "Plate size", V: "Supply voltage", B: "Magnetic field", mat: "Material", S: "Sensitivity", VH: "Hall voltage", E: "Driving field", v: "Electron drift speed", need: "Voltage that is useful", noise: "Low-frequency noise (as field)" },
+      opts: { Si: "Silicon", GaAs: "Gallium arsenide" }, src: ["5 V supply", "Speed limit reached at 30 kV/cm in silicon and 3 kV/cm in gallium arsenide", "Straight-line picture of Fig. 3"], add: ["Plate size and magnetic field", "Top drift speed: 100 km/s in silicon, 200 km/s in gallium arsenide", "Noise is shown relative to a 10 µm plate"],
+      q: "Shrink the silicon plate from 10 to 5 µm and keep the 5 V. What happens to the sensitivity?", a: ["It halves", "It stays the same", "It doubles"], ok: 1, fb: ["The plate is half as wide, but the electrons now go twice as fast.", "Half the width and twice the speed cancel. The noise still doubles, though.", "The speed does double, but the plate is half as wide."],
+      theory: ["The magnetic push on an electron is proportional to its speed. The voltage builds up across the width. So sensitivity is speed times width.", "Shrink the plate at a fixed voltage and the driving field rises, so electrons speed up and make good the lost width. Then they hit a speed limit: they collide so often that a stronger field no longer helps. <b>Below that size, every halving halves the signal.</b> For silicon at 5 V the edge is near 1.5 µm."],
+      eq: "S = v · W,  V<sub>H</sub> = S · B", sym: [["v", "drift speed of the electrons"], ["W", "plate width, here equal to its length"], ["B", "magnetic field"], ["S", "sensitivity in volts per tesla"]],
+      steps: (s, o, f, m) => [`Driving field: ${f(s.V)} V ÷ ${f(s.L)} µm = ${f(o.E)} kV/cm.`, `The limit is ${m.Es} kV/cm, so the drift speed is ${o.sat ? `at its top value, ${f(o.v)} km/s` : `${f(m.vs / 1000)} × ${f(o.E)} ÷ ${m.Es} = ${f(o.v)} km/s`}.`, `Sensitivity: ${f(o.v)} km/s × ${f(s.L)} µm = ${f(o.S)} V/T.`, `Hall voltage: ${f(o.S)} V/T × ${f(s.B)} mT = ${f(o.VH)} mV.`],
+      note: (s, o) => o.sat ? "The electrons are at their speed limit. Only the voltage shown as useful does any good; the rest just heats the plate. In a real plate, overheating may set in even earlier." : "",
+      cq: "A silicon plate is already at the speed limit. You shrink it from 1 to 0.5 µm. The sensitivity…", ca: ["stays the same", "halves", "falls to a quarter"], cok: 1, cfb: ["That was true before the limit, when the electrons could still speed up.", "The speed is stuck, and the width halves.", "Only the width changes, so it falls once."],
+      plotT: "Sensitivity against plate size", next: "Many sensors turn what they feel into a frequency. The last step is to count it." },
+    count: { alt: "A frame standing over a strip of raised pulses, a second strip with fine clock ticks between two pulses, and two number counters.", cap: "Blue pulses are inside the open gate. The strip in front shows one pulse, stretched, over ticks of the clock. At most 44 pulses and 60 ticks are drawn; the two counters show the real numbers of ticks (left) and pulses (right).",
+      nav: "Counting pulses", title: "Ten pulses in one second", ref: "Ch. 2, eqs. (6), (16), (19) and (26), pp. 53–63",
+      story: "A sensor sends 10 pulses a second. A counter opens for 1 second and counts them. The gate and the pulses are not in step, so the count can be out by one: an error of 10%. The chip also has a 1 MHz clock.",
+      names: { fx: "Sensor frequency", T0: "Gate time", f0: "Clock frequency", direct: "Error counting pulses", period: "Error timing one pulse", ratio: "Error counting both", cross: "Frequency where the first two tie", pulses: "Pulses in the gate", tPeriod: "Length of one pulse" },
+      opts: {}, src: ["10 Hz, 1 s gate, 1 MHz clock", "10% error at 10 Hz; 1% for timing one pulse at 10 kHz; 0.0001% for counting both"], add: ["Clock taken as perfect, pulses as free of noise"],
+      q: "At 10 Hz, timing one pulse against the clock is far better than counting pulses. The sensor now speeds up to 10 kHz. Which is better?", a: ["Still timing one pulse", "Counting pulses", "They are equal"], ok: 1, fb: ["One pulse now lasts only 100 clock ticks, so one tick is a 1% error.", "10,000 pulses fit in the gate, so one lost pulse is 0.01%. Timing one pulse gives 1%.", "They tie at 1 kHz with this gate and clock."],
+      theory: ["A counter can always miss one or add one. The error is one divided by the count, so <b>count whatever gives the largest number</b>.", "Fast signal: count its pulses during a fixed gate. Slow signal: count clock ticks during one pulse. The third method opens and closes the gate on the sensor’s own pulses and counts clock ticks meanwhile. The sensor count is then exact and the error no longer depends on the sensor’s frequency."],
+      eq: "1 / (T<sub>0</sub>f<sub>x</sub>),  f<sub>x</sub> / f<sub>0</sub>,  1 / (T<sub>0</sub>f<sub>0</sub>)", sym: [["T<sub>0</sub>", "gate time"], ["f<sub>x</sub>", "sensor frequency"], ["f<sub>0</sub>", "clock frequency"]],
+      steps: (s, o, f) => [`Count pulses: ${f(o.pulses)} in the gate, so one is ${f(o.direct)}%.`, `Time one pulse: ${f(s.f0 / s.fx)} clock ticks, so one is ${f(o.period)}%.`, `Count both: ${f(s.f0 * s.T0)} clock ticks in the gate, so one is ${f(o.ratio)}%.`, `The first two tie at √(${f(s.f0)} ÷ ${f(s.T0)}) = ${f(o.cross)} Hz.`],
+      note: (s, o) => o.none ? "Less than one pulse fits in the gate, so counting pulses may read zero. An error above 100% means there is no reading." : o.tPeriod > s.T0 ? "One pulse lasts longer than the gate. Counting both has to wait for a whole pulse." : "",
+      cq: "The clock runs at 4 MHz and the gate is 0.25 s. At what frequency should the chip switch from timing one pulse to counting pulses?", ca: ["1 kHz", "4 kHz", "16 kHz"], cok: 1, cfb: ["1 kHz is the answer for a 1 MHz clock and a 1 s gate.", "√(4,000,000 ÷ 0.25) = 4000 Hz.", "The ratio is 16 million. The tie is at its square root."],
+      plotT: "Error against sensor frequency", next: "" },
+  },
+  recap: [["Shape", "Crystal faces and stop layers set the size of a part better than a clock does."], ["Response", "Length, thickness and isolation decide how much a small part moves, and each gain costs speed, stiffness or noise."], ["Meaning", "A frequency or voltage reports more than one cause. Check which one changed."], ["Digits", "Count whatever there is most of."]],
+  cov: ["Ch. 1: survey of sensor types", "Ch. 4 and 5: thick-film piezoelectric sensors, and wireless surface-wave tags", "Ch. 6: vector magnetic sensors", "Ch. 10: thermal design of microsystems", "In the covered chapters: dry etching, surface micromachining, SOI, LIGA, wafer bonding, optical uses of porous silicon, readout methods and most of the noise theory", "Ch. 14 and the biosensor parts of other chapters are left out on purpose"],
+  diff: ["Bending strip (p. 386): eq. (1) as printed gives 35.7 nm/K. The standard form, with (1+m)² on top and 3(1+m)² below, gives 42.4 nm/K and matches the book’s own 42.5.", "Heat leak (p. 397): radiation loss is printed with T⁴. A leak per kelvin needs T³, which is used here.", "Heat leak (p. 406): the model gives 9.8 ms against the book’s 10.2 ms, because radiation is included.", "Hall plate (p. 237): the text says low-frequency noise, as a field, grows with the square of the shrink once speed is limited. The book’s own eq. (9), with voltage lowered in step, gives plain proportion, which is used here.", "Hall plate (p. 236): 5 V over the stated limits gives 1.7 and 17 µm. The book rounds to about 1.5 and 15.", "Quartz balance (p. 103): the two-layer formula comes within 7% of shifts read off the book’s graphs."],
+  src: "Smart Sensors and MEMS, edited by Sergey Y. Yurish and Maria Teresa S. R. Gomes, NATO Science Series II, vol. 181, Kluwer, 2004. Page numbers are the printed ones.",
+} };
+
+// --- lesson
+// Turns the spec and the text into page sections. No drawing of the systems and no physics here.
+
+
+const L = T.en;
+const f = (x) => {
+  if (x === null || x === undefined) return L.none;
+  if (x === 0) return "0"; const a = Math.abs(x);
+  if (a >= 1e6) return `${+(a / 1e6).toPrecision(3)} million`.replace(/^/, x < 0 ? "−" : "");
+  if (a < 1e-3) { const e = Math.floor(Math.log10(a)), m = +(a / 10 ** e).toPrecision(2); return `${x < 0 ? "−" : ""}${m}×10${String(e).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])}`; }
+  const n = a >= 1000 ? Math.round(a).toLocaleString("en-US") : String(+a.toPrecision(3)); return (x < 0 ? "−" : "") + n;
+};
+const fu = (x, u) => x === null ? L.none : u === "Hz" && Math.abs(x) >= 1e6 ? `${f(x / 1e6)} MHz` : `${f(x)}${u === "%" || u === "×" ? "" : " "}${u}`.trim();
+const sub = (t) => t.replace(/_(\w+)/g, "<sub>$1</sub>");
+const li = (a) => a.map((x) => `<li>${x}</li>`).join("");
+const pos = (c, v) => c.log ? 1000 * Math.log(v / c.min) / Math.log(c.max / c.min) : v;
+const val = (c, p) => { if (!c.log) return +p; const v = c.min * (c.max / c.min) ** (p / 1000), q = +v.toPrecision(3); return Math.min(c.max, Math.max(c.min, q)); };
+const control = (id, c) => {
+  const p = L.p[id], b = SPEC[id].book[c.k];
+  if (c.options) return `<fieldset class="sw"><legend>${p.names[c.k]}</legend>${c.options.map((o) => `<label><input type="radio" name="${id}-${c.k}" value="${o}" data-k="${c.k}"${o === b ? " checked" : ""}><span>${p.opts[o]}</span></label>`).join("")}</fieldset>`;
+  const a = c.log ? `min="0" max="1000" step="1"` : `min="${c.min}" max="${c.max}" step="${c.step}"`;
+  return `<div class="ct"><label for="${id}-${c.k}"><i>${sub(c.sym)}</i> ${p.names[c.k]}</label><output id="${id}-${c.k}-v" for="${id}-${c.k}">${fu(b, c.unit)}</output><input type="range" id="${id}-${c.k}" data-k="${c.k}" ${a} value="${pos(c, b)}" aria-valuetext="${fu(b, c.unit)}"></div>`;
+};
+const quiz = (id, kind, q, a) => `<div class="quiz" data-kind="${kind}"><p class="q">${q}</p><div class="ans">${a.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="false">${x}</button>`).join("")}</div><p class="fb" role="status"></p>${kind === "predict" ? `<button type="button" class="go" hidden>${L.tryIt}</button>` : ""}</div>`;
+const problem = (id, n) => { const p = L.p[id], S = SPEC[id];
+  return `<section class="pr" id="${id}" aria-labelledby="${id}-title"><header><h3 id="${id}-title"><span class="n">${n}</span>${p.title}</h3><p class="ref">${L.ref}: ${p.ref}</p></header>
+<div class="lead"><p>${p.story}</p><div><h4>${L.predict}</h4>${quiz(id, "predict", p.q, p.a)}</div></div>
+<div class="lab"><div class="set"><h4>${L.set}</h4>${S.controls.map((c) => control(id, c)).join("")}<button type="button" class="reset">${L.reset}</button></div>
+<div class="see"><figure class="main"><svg class="iso-svg iso" role="img" aria-label="${p.alt}" preserveAspectRatio="xMidYMid meet"><g></g><g></g><g></g><g class="labels"></g></svg><figcaption>${p.cap}</figcaption></figure><p class="effect" role="status">${L.atStart}</p><p class="note" role="status" hidden></p>
+<table><caption>${L.results}</caption><thead><tr><th scope="col"></th><th scope="col">${L.now}</th><th scope="col">${L.base}</th><th scope="col">${L.change}</th></tr></thead><tbody>${S.outs.map((r) => `<tr data-k="${r.k}"><th scope="row">${p.names[r.k]}</th><td class="now"></td><td class="base"></td><td class="chg"></td></tr>`).join("")}</tbody></table>
+<figure class="plot"><figcaption>${p.plotT} <span>(${p.yU || S.plot.y.unit})</span></figcaption><div class="svg"></div><div class="tip" hidden></div></figure></div></div>
+<div class="think"><div><h4>${L.theory}</h4>${p.theory.map((x) => `<p>${x}</p>`).join("")}</div><div><p class="eq">${p.eq}</p><dl>${p.sym.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>
+<div><h4>${L.steps}</h4><ol class="steps"></ol></div><div><h4>${L.check}</h4>${quiz(id, "check", p.cq, p.ca)}</div></div>
+<details><summary>${L.origin}</summary><div class="src"><div><h5>${L.fromBook}</h5><ul>${li(p.src)}</ul></div><div><h5>${L.added}</h5><ul>${li(p.add)}</ul></div></div></details>
+${p.next ? `<p class="next">${p.next}</p>` : ""}</section>`; };
+const body = () => { let n = 0; const ids = PARTS.flatMap((p) => p[1]);
+  return `<header class="top"><h1>${L.title}</h1><p class="big">${L.lead}</p><p>${L.how}</p><p class="warn">${L.safe}</p></header>
+<nav aria-label="${L.nav}"><ol>${ids.map((id) => `<li><a href="#${id}">${L.p[id].nav}</a></li>`).join("")}</ol></nav>
+<main>${PARTS.map(([k, a]) => `<div class="part"><h2>${L.parts[k][0]}</h2><p>${L.parts[k][1]}</p></div>${a.map((id) => problem(id, ++n)).join("")}`).join("")}
+<section class="end"><h2>${L.recapH}</h2><dl class="recap">${L.recap.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+<h4>${L.diffH}</h4><ul>${li(L.diff)}</ul><h4>${L.covH}</h4><ul>${li(L.cov)}</ul><h4>${L.srcH}</h4><p>${L.src}</p></section></main>`; };
+
+const { FIGS, drawFig, W: FW, H: FH } = (() => {
+// The nine machines, drawn with the Anatomy kit. Geometry only: every size comes from the settings (s) or the model results (o).
+// drawFig(id, s, o, t) returns [fixed parts, moving parts, front parts]; t is a phase from 0 to 1 for the few that swing or run.
+
+
+const W = 720, H = 400;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const S = (p, st = {}) => k.solidSvg(p, { tone: "mid", ...st }), Ln = (d, tone = "lo", x = {}) => k.lineSvg(d, { tone, ...x }), Dt = (p, size = .5, tone = "mid") => k.dotsSvg(p, { size, tone });
+const pathOf = (p) => `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}Z`;
+
+// A small drawing set bound to one camera.
+function bench(plan, pts, azimuth = 62) {
+  const FOOT = 5, TH = 9, P = k.fitProjection([...k.boxCorners(plan, -TH - FOOT, 0), ...pts], W, H, { pad: 14, azimuth });
+  const at = (p) => k.iso(p, P), box = (x, y, z, w, d, h, st = {}, r = 1.2) => S(k.slabOf({ x, y, w, d, r: Math.min(r, w / 2 - .01, d / 2 - .01) }, z, h, P, 3, st.bevel ?? .5), st);
+  const rod = (x, y, z, r, h, st = {}) => S(k.cylinder(x, y, r, z, h, P, r > 14 ? 56 : 24, st.bevel ?? 0), st);
+  const seen = (pts) => pathOf(pts.map(at));
+  const face = (p, shade, st = {}) => `<path class="${st.cls || "iso-shade"}" data-shade="${shade}" d="${seen(p)}"/>${st.line === 0 ? "" : `<path class="iso-line" data-tone="${st.tone || "mid"}" d="${seen(p)}"/>`}`;
+  const top = (p, st = {}) => face(p, 3, { cls: "iso-top", ...st });
+  const order = (a) => [...a].sort((p, q) => k.depthOf([p[0], p[1], 0], P) - k.depthOf([q[0], q[1], 0], P));
+  const knob = (x, y, z, r = 5, h = 5) => rod(x, y, z, r, h) + Ln(k.knurl(x, y, r, z, z + h, 26, P)) + Ln(k.lineOnTop([x, y], [x + r, y], z + h, P), "hi") + Dt([at([x, y, z + h])], .9, "hi");
+  const screws = (list, z) => Ln(list.map(([x, y]) => k.ring(x, y, 1.7, z, P, 14)).join("")) + Dt(list.map(([x, y]) => at([x, y, z])), .6);
+  const strip = (x, y, w, z = 0) => { const t = k.topTicks(x + 3, x + w - 3, 4, 5, y + .4, z + .8, [2, 3.8], P); return box(x, y, z, w, 7, .8, { tone: "lo", crease: "none", bevel: 0 }) + Ln(t.minor) + Ln(t.major, "mid"); };
+  const plate = (x, y, z = 0, w = 30, d = 14) => box(x, y, z, w, d, .8, { bevel: 0 }) + [[3, w - 7], [6, w - 11], [9, w - 15]].map(([q, l]) => Ln(k.lineOnTop([x + 4, y + q + 1], [x + 4 + l, y + q + 1], z + .8, P), "lo", { free: true })).join("");
+  const dial = (x, y, z, R, share, st = {}) => { const h = 7, T = z + h, a = (-135 + 270 * clamp(share, 0, 1)) * Math.PI / 180, tk = k.radialTicks(x, y, R - 2.6, 31, 5, T, [1.6, 3.4], P, -Math.PI * .75, Math.PI * 1.5 * 31 / 30);
+    return S(k.cylinder(x, y, R, z, h, P, 56, .8), { tone: "hi", crease: "lo" }) + Ln(k.knurl(x, y, R, T - 3, T, 64, P, .3)) + Ln(k.ring(x, y, R - 1.8, T, P, 56)) + Ln(tk.minor) + Ln(tk.major, "mid")
+      + `<path class="iso-line needle" data-free d="${k.lineOnTop([x - Math.sin(a) * 3, y + Math.cos(a) * 3], [x + Math.sin(a) * (R - 5), y - Math.cos(a) * (R - 5)], T + .2, P)}"/>` + rod(x, y, T, 1.7, 1.2, { bevel: 0 }) + (st.zero ? Ln(k.lineOnTop([x, y - R + 2], [x, y - R + 6], T, P), "hi") : ""); };
+  const stand = (x, y, h, r = 2.6) => rod(x, y, 0, r + 3, 3.5) + rod(x, y, 3.5, r, h - 3.5, { crease: "none" }) + Ln(k.sideArc(x, y, r, h * .4, P, 12), "faint") + rod(x, y, h, r + .8, 2);
+  const lead = (pts, st = {}) => `<path class="iso-line cable" d="M${pts.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}"/>` + pts.filter((_, i) => i === 0 || i === pts.length - 1).map((p) => { const q = at(p); return `<circle class="iso-wire-end" cx="${q[0]}" cy="${q[1]}" r="1.8"/>`; }).join("");
+  const base = (o = {}) => { const c = k.corners(plan, 14), g = k.insetPlan(plan, 4); return `<path class="iso-halo" d="${k.haloOf(plan, -TH - FOOT, TH, P)}"/>` + order(c).map(([x, y]) => S(k.cylinder(x, y, 7, -TH - FOOT, 1.6, P, 24), { tone: "lo" }) + S(k.cylinder(x, y, 5.4, -TH - FOOT + 1.6, FOOT - 1.6, P, 24))).join("")
+      + S(k.slabOf(plan, -TH, TH, P, 8, 1.4), { inner: Ln(k.sideSeam(plan, -TH / 2, P, 8), "faint") }) + Ln(k.planOutline(g, 0, P)) + screws(k.corners(plan, 9), 0); };
+  // A flat strip that can curve: X(i), Z(i) along its length, layers from bottom to top.
+  const ribbon = (n, X, Z, y0, y1, layers) => { const up = Array.from({ length: n + 1 }, (_, i) => i), dn = [...up].reverse(); let out = "";
+    for (const l of layers) out += face([...up.map((i) => [X(i), y1, Z(i) + l.a]), ...dn.map((i) => [X(i), y1, Z(i) + l.b])], 2, l) + face([[X(n), y0, Z(n) + l.a], [X(n), y1, Z(n) + l.a], [X(n), y1, Z(n) + l.b], [X(n), y0, Z(n) + l.b]], 1, l);
+    const l = layers[layers.length - 1]; return out + face([...up.map((i) => [X(i), y0, Z(i) + l.b]), ...dn.map((i) => [X(i), y1, Z(i) + l.b])], 3, { ...l, cls: l.cls || "iso-top" }); };
+  return { P, at, box, rod, face, top, order, knob, screws, strip, plate, dial, stand, lead, base, ribbon, plan };
+}
+
+const F = {};
+// 1 Etch pit: a cut-open wafer in a hot cradle, with a depth gauge resting on the pit floor.
+{ const B = bench({ x: -128, y: -80, w: 256, d: 160, r: 8 }, [[0, 0, 158]]), u = .24, z0 = 12, zt = z0 + 380 * u, X = 95, Y = 44, { P } = B;
+  const fixed = B.base() + B.strip(-100, 64, 150) + B.plate(62, 60) + B.box(-86, -36, 0, 172, 72, 7, {}) + Ln(k.planOutline({ x: -80, y: -30, w: 160, d: 60, r: 3 }, 7, P), "faint") + B.stand(0, -62, 142)
+    + B.box(-108, -50, 0, 13, 100, 46) + B.screws([[-101.5, -40], [-101.5, 40]], 46) + B.box(-108, -12, 46, 13, 24, 5) + B.knob(-101.5, 0, 51, 4.6, 5);
+  F.pit = { labels: [["tl", "etchant"], ["tr", "depth"], ["bl", "w"], ["br", "floor"]], B, draw(s, o) {
+    const a = s.w / 2 * u, b = o.top / 2 * u, c = o.floor / 2 * u, zf = zt - o.depth * u, m = 2.4;
+    const y0 = -Y + 8, y1 = y0 + (b - c), gy = 30, scale = []; for (let d = 0; d <= 360; d += 20) scale.push([d % 100 ? "lo" : "mid", k.segment([X, Y, zt - d * u], [X - (d % 100 ? 2.4 : 4.4), Y, zt - d * u], P)]);
+    const mid = B.top([[-X, -Y, zt], [X, -Y, zt], [X, Y, zt], [-X, Y, zt]], { tone: "hi" }) + B.box(-X, -Y, zt, 2 * X, 8, m, { bevel: 0, className: "f-mask" }, .4) + B.box(-X, y0, zt, X - a, Y - y0, m, { bevel: 0, className: "f-mask" }, .4)
+      + B.face([[-b, y0, zt], [b, y0, zt], [c, y1, zf], [-c, y1, zf]], 2, { tone: "mid" }) + B.face([[-b, y0, zt], [-c, y1, zf], [-c, Y, zf], [-b, Y, zt]], 1, { cls: "f-cut", tone: "hi" }) + B.face([[b, y0, zt], [c, y1, zf], [c, Y, zf], [b, Y, zt]], 0, { cls: "f-cut", tone: "hi" }) + (c > .3 ? B.top([[-c, y1, zf], [c, y1, zf], [c, Y, zf], [-c, Y, zf]], { cls: "f-floor", tone: "hi" }) : "")
+      + B.rod(0, gy, zf, 2.4, 1.8, { tone: "hi" }) + B.rod(0, gy, zf + 1.8, 1.4, zt + 6 - zf - 1.8, { tone: "hi", crease: "none" })
+      + B.face([[-X, Y, z0], [X, Y, z0], [X, Y, zt], [b, Y, zt], [c, Y, zf], [-c, Y, zf], [-b, Y, zt], [-X, Y, zt]], 2, { tone: "hi" }) + scale.map(([q, d]) => Ln(d, q)).join("") + B.face([[X, -Y, z0], [X, Y, z0], [X, Y, zt], [X, -Y, zt]], 1, { tone: "hi" }) + B.box(a, y0, zt, X - a, Y - y0, m, { bevel: 0, className: "f-mask" }, .4);
+    const front = B.box(95, -50, 0, 13, 100, 46) + B.screws([[101.5, -40], [101.5, 40]], 46) + B.box(95, -12, 46, 13, 24, 5) + B.knob(101.5, 0, 51, 4.6, 5) + B.rod(0, gy, zt + 6, 1.4, 132 - zt - 6, { tone: "hi", crease: "none" }) + B.rod(0, gy, 124, 3, 8) + B.box(-3, -62, 135, 6, 62 + gy - 14, 4) + B.dial(0, gy, 132, 17, o.depth / 380);
+    this.on = { w: [-a, Y, zt + m], depth: [0, gy, 139], etchant: [-(b + c) / 2, y1 * .5 + Y * .5, (zt + zf) / 2], floor: [c * .5, Y, zf] }; return [fixed, mid, front]; } }; }
+
+// 2 Membrane: an uneven wafer cut through two pressure sensors, each with its own signal dial.
+{ const B = bench({ x: -128, y: -74, w: 256, d: 166, r: 8 }, [[-100, -40, 96]]), X = 114, Y = 36, q = 24, { P } = B, C = [-56, 56], z0 = q;
+  const fixed = B.base() + B.strip(-60, 78, 120) + B.box(-118, -44, 0, 14, 88, q) + B.box(104, -44, 0, 14, 88, q) + B.box(-9, -44, 0, 18, 88, q) + C.map((c) => B.rod(c, 0, 0, 9, 5) + B.rod(c, 0, 5, 5, 8) + Ln(k.ring(c, 0, 3, 13, P, 20), "faint")).join("");
+  F.membrane = { labels: [["tl", "dH"], ["tr", "method"], ["bl", "thin"], ["br", "thick"]], B, draw(s, o) {
+    const e = .8, D = 40 * s.H / 380, un = s.dH * 1.0, stop = s.method === "stop", loc = [stop ? s.d : s.d - s.dH, stop ? s.d : s.d + s.dH].map((v) => Math.max(0, v) * e);
+    const zs = (x) => z0 + s.d * e + D + un * e * x / 56, fl = (i) => z0 + loc[i], half = 11, wall = (i) => (zs(C[i]) - fl(i)) / 1.414, L = (i) => C[i] - half - wall(i), R = (i) => C[i] + half + wall(i), i2 = [0, 1];
+    const poly = [[-X, Y, z0], [X, Y, z0], [X, Y, zs(X)], ...[1, 0].flatMap((i) => [[R(i), Y, zs(R(i))], [C[i] + half, Y, fl(i)], [C[i] - half, Y, fl(i)], [L(i), Y, zs(L(i))]]), [-X, Y, zs(-X)]];
+    const mid = B.top([[-X, -Y, zs(-X)], [X, -Y, zs(X)], [X, Y, zs(X)], [-X, Y, zs(-X)]], { tone: "hi" }) + i2.map((i) => { const y0 = -Y + 4, y1 = y0 + wall(i), a = C[i] - half, b = C[i] + half, A = [L(i), zs(L(i))], Z = [R(i), zs(R(i))]; return B.face([[A[0], y0, A[1]], [Z[0], y0, Z[1]], [b, y1, fl(i)], [a, y1, fl(i)]], 2) + B.face([[A[0], y0, A[1]], [a, y1, fl(i)], [a, Y, fl(i)], [A[0], Y, A[1]]], 1, { cls: "f-cut" }) + B.face([[Z[0], y0, Z[1]], [b, y1, fl(i)], [b, Y, fl(i)], [Z[0], Y, Z[1]]], 0, { cls: "f-cut" }) + B.top([[a, y1, fl(i)], [b, y1, fl(i)], [b, Y, fl(i)], [a, Y, fl(i)]], { cls: loc[i] > 0 ? "f-floor" : "f-hole", tone: "hi" }); }).join("")
+      + B.face(poly, 2, { tone: "hi" }) + (stop ? B.face([[-X, Y, z0], [X, Y, z0], [X, Y, z0 + s.d * e], [-X, Y, z0 + s.d * e]], 0, { cls: "f-accent" }) : i2.map((i) => loc[i] > 0 ? B.face([[C[i] - half, Y, z0], [C[i] + half, Y, z0], [C[i] + half, Y, fl(i)], [C[i] - half, Y, fl(i)]], 0, { cls: "f-accent" }) : "").join("")) + B.face([[X, -Y, z0], [X, Y, z0], [X, Y, zs(X)], [X, -Y, zs(X)]], 1, { tone: "hi" }) + (stop ? B.face([[X, -Y, z0], [X, Y, z0], [X, Y, z0 + s.d * e], [X, -Y, z0 + s.d * e]], 0, { cls: "f-accent" }) : "");
+    const sh = [o.thin, o.thick].map((t) => t <= 0 ? 1 : (Math.log10((20 / t) ** 2) + 1.2) / 2.8);
+    const front = C.map((c, i) => B.box(c - 5, Y + 2, 0, 10, 10, 4) + B.lead([[c, Y + 6, 4], [c, 52, 5]]) + B.dial(c, 61, 0, 15, sh[i])).join("") + B.knob(0, 60, 0, 6, 6) + B.knob(-106, 60, 0, 5, 5) + B.knob(106, 60, 0, 5, 5);
+    this.on = { dH: [-X + 2, -Y + 2, zs(-X)], method: stop ? [X, -Y + 12, z0 + s.d * e / 2] : [106, 60, 5], thin: [C[0] - 6, Y, z0 + loc[0] / 2], thick: [C[1] + 6, Y, z0 + loc[1] / 2] }; return [fixed, mid, front]; } }; }
+
+// 3 Porous silicon: one wafer at three stages, each on its own scale.
+{ const B = bench({ x: -132, y: -66, w: 264, d: 150, r: 8 }, [[-84, 0, 104], [84, 0, 104]]), C = [-84, 0, 84], { P } = B, zb = 14;
+  const fixed = B.base() + B.strip(-120, 70, 150) + B.plate(66, 66, 0, 40, 14) + C.map((c) => B.box(c - 34, -44, 0, 68, 70, zb, { bevel: .9 }, 4) + B.screws(k.corners({ x: c - 34, y: -44, w: 68, d: 70, r: 4 }, 6), zb) + B.rod(c, -9, zb, 8, 2.5) + B.dial(c, 45, 0, 15, 0).replace(/<path class="iso-line needle"[^>]*>/, "")).join("");
+  F.porous = { labels: [["tl", "P"], ["tr", "layer"], ["bl", "a"], ["br", "b"]], B, draw(s, o) {
+    const h = 4 * Math.sqrt(o.layer), loss = [0, s.a, s.a + s.b], half = 27, Y0 = -36, Y1 = 18, rr = 1.9 * Math.sqrt(o.P / 100), dep = C.map((_, i) => 7 + 9 * loss[i] / 400);
+    const mid = C.map((c, i) => { const z = zb + dep[i], y0 = Y0, d = Y1 - Y0; let g = B.rod(c, -9, zb + 2.5, 4, dep[i] - 2.5, { crease: "none" }) + S(k.cylinder(c, -9, 32, z, 2, P, 56, .4)) + B.box(c - half, y0, z + 2, 2 * half, d, 16, { tone: "hi" });
+      if (i < 2) { g += B.box(c - half, y0, z + 18, 2 * half, d, h, { tone: "hi", bevel: 0, className: i ? "f-film" : "" }, .6);
+        if (i) { const top = [], fr = [], sd = [], zt = z + 18 + h; for (let x = -22; x <= 22; x += 5.5) { for (let y = Y0 + 5; y < Y1 - 2; y += 5.5) top.push(k.ring(c + x, y, rr, zt, P, 12)); for (let v = 2.6; v < h - 1.6; v += 4.6) fr.push(pathOf(Array.from({ length: 10 }, (_, j) => B.at([c + x + rr * Math.cos(j * .628), Y1, z + 18 + v + rr * Math.sin(j * .628)])))); }
+          for (let y = Y0 + 5; y < Y1 - 2; y += 5.5) for (let v = 2.6; v < h - 1.6; v += 4.6) sd.push(pathOf(Array.from({ length: 10 }, (_, j) => B.at([c + half, y + rr * Math.cos(j * .628), z + 18 + v + rr * Math.sin(j * .628)])))); g += `<path class="f-pore" d="${top.join("")}${fr.join("")}${sd.join("")}"/>`; } }
+      else g += Ln(k.planOutline({ x: c - half + 3, y: y0 + 3, w: 2 * half - 6, d: d - 6, r: 1 }, z + 18, P), "faint");
+      const needle = B.dial(c, 45, 0, 15, loss[i] / 400).match(/<path class="iso-line needle"[^>]*>/)[0]; return g + needle + B.rod(c, 45, 7, 1.7, 1.2); }).join("");
+    const z1 = zb + dep[1], z2 = zb + dep[2]; this.on = { a: [C[1], 45, 8], b: [C[2], 45, 8], P: [C[1] - 16, Y0 + 8, z1 + 18 + h], layer: [C[1] + half, Y0 + 14, z1 + 18 + h * .5] }; return [fixed, mid, ""]; } }; }
+
+// 4 Bending strip: two bonded layers in a clamp, over a warm plate, with a height scale at the tip.
+{ const B = bench({ x: -132, y: -62, w: 264, d: 124, r: 8 }, [[-100, -30, 104], [100, -30, 112]]), { P } = B, x0 = -78, zc = 62;
+  const fixed = B.base() + B.strip(-70, 46, 180) + B.box(-122, -30, 0, 44, 60, 40, { bevel: 1 }, 3) + B.box(-119, -27, 40, 41, 54, 22, {}, 2) + Ln(k.planOutline({ x: -30, y: -30, w: 130, d: 60, r: 4 }, 0, P)) + B.box(-28, -28, 0, 126, 56, 6, { bevel: .8 }, 3) + [0, 1, 2, 3, 4].map((i) => Ln(k.planOutline({ x: -20 + i * 23, y: -22, w: 17, d: 44, r: 3 }, 6, P), "faint")).join("") + B.lead([[98, 10, 3], [112, 10, 1], [112, 40, 1]]) + B.knob(112, 40, 0, 6, 6);
+  F.bend = { labels: [["tl", "t1"], ["tr", "z"], ["bl", "t2"], ["br", "dT"]], B, draw(s, o) {
+    const L = s.l * .82, a = s.t2 * .018, b = s.t1 * .018, dz = 46 * (1 - Math.exp(-o.z / 220)), n = 24, X = (i) => x0 + L * i / n, Z = (i) => zc - dz * (i / n) ** 2, yy = 13, tip = Z(n) + a;
+    const gx = X(n), gy = -30, stand = B.rod(gx, gy, 0, 6, 3) + B.box(gx - 3, gy - 3, 3, 6, 6, 97) + (() => { const m = []; for (let z = 10; z <= 98; z += 4) m.push(k.segment([gx - 3, gy + 3, z], [gx + (z % 20 === 10 ? .4 : -1.4), gy + 3, z], P)); return Ln(m.join(""), "mid"); })() + Ln(k.segment([gx - 3, gy + 3, zc + a], [gx + .4, gy + 3, zc + a], P), "hi");
+    const glow = `<path class="f-hot" style="opacity:${(.12 + .7 * s.dT / 10).toFixed(2)}" d="${k.planOutline({ x: -24, y: -24, w: 118, d: 48, r: 3 }, 6.1, P)}"/>`;
+    const mid = glow + stand + B.box(x0 - 34, -yy, zc, 34, 2 * yy, a, { tone: "hi", bevel: 0 }, .2) + B.box(x0 - 34, -yy, zc + a, 34, 2 * yy, b, { tone: "hi", bevel: 0, className: "f-film" }, .2) + B.ribbon(n, X, Z, -yy, yy, [{ a: 0, b: a, tone: "hi" }, { a, b: a + b, cls: "f-film", tone: "hi" }]) + B.box(gx - 1.6, -yy, tip + b, 3.2, 2 * yy, 2, { lit: true, bevel: 0 }) + B.box(gx - 1, gy + 3, tip + b, 2, 16, 1.6, { lit: true, bevel: 0 });
+    const zt = zc + a + b, front = B.box(-119, -27, zt, 41, 54, 12, { bevel: .8 }, 2) + [-16, 16].map((y) => B.rod(-98, y, zt + 12, 5, 4) + Ln(k.knurl(-98, y, 5, zt + 12, zt + 16, 22, P)) + Ln(k.lineOnTop([-101, y], [-95, y], zt + 16, P), "hi", { free: true })).join("") + B.screws([[-112, 0], [-85, 0]], zt + 12);
+    const mi = Math.round(n * .55), q = Math.round(n * .35); this.on = { t1: [X(q), -yy + 4, Z(q) + a + b], t2: [X(mi), yy, Z(mi) + a / 2], z: [gx, gy + 8, tip + b + 1], dT: [70, 24, 6] }; return [fixed, mid, front]; } }; }
+
+// 5 Heat leak: the detector's head hung on two folded legs inside a chip package.
+{ const B = bench({ x: -132, y: -74, w: 264, d: 148, r: 8 }, [[60, 0, 124]]), { P } = B, zh = 26, u = .8, x0 = -100, pins = Array.from({ length: 13 }, (_, i) => -96 + 16 * i);
+  const wallB = B.box(-118, -56, 0, 236, 6, 15) + B.box(-118, -56, 0, 6, 112, 15), wallF = B.box(-118, 50, 0, 236, 6, 15) + B.box(112, -56, 0, 6, 112, 15);
+  const fixed = B.base() + pins.map((x) => B.box(x - 2.5, -66, 0, 5, 10, 2, { bevel: 0 })).join("") + B.box(-112, -50, 0, 224, 100, 3, { bevel: 0 }) + Ln(k.planOutline({ x: -104, y: -43, w: 208, d: 86, r: 3 }, 3, P), "faint") + wallB + [-24, 24].map((y) => B.box(x0 - 9, y - 7, 3, 11, 14, zh - 3) + B.lead([[x0 - 5, y, zh], [-113, y, 15]])).join("");
+  F.heat = { labels: [["tl", "P"], ["tr", "dT"], ["bl", "G"], ["br", "tau"]], B, draw(s, o) {
+    const L = s.li * u, bx = x0 + L, hx = bx + 101 * u * .72, w = 1.5 * 2.6, th = s.tl * .012, hot = clamp(Math.log10(o.dT * 10 + 1) / 3.4, 0.04, 1), drop = 5 * (1 - Math.exp(-o.z / 4));
+    const leg = (y) => B.box(x0 - 1, y - w / 2, zh, L + 2, w, Math.max(1, th), { tone: "hi", bevel: 0, className: "f-leg" }, .4) + B.box(bx, y - 4.5, zh, hx - bx + 2, 9, 5, { tone: "hi", bevel: 0 }, .6) + B.box(bx, y - 4.5, zh + 5, hx - bx + 2, 9, 1.4, { tone: "hi", bevel: 0, className: "f-gold" }, .6) + `<path class="iso-line f-flow" style="opacity:${clamp(o.G / 1.2, .25, 1)}" d="${k.lineOnTop([hx, y], [x0, y], zh + 7, P)}"/>` + Dt([B.at([hx, y, zh + 7]), B.at([x0, y, zh + 7])], 1.1, "hi");
+    const air = s.pack === "air" ? Dt(Array.from({ length: 84 }, (_, i) => B.at([-100 + (i % 14) * 15.5 + (i % 3) * 3, -40 + Math.floor(i / 14) * 15 + (i % 5), 4 + (i * 7) % 18])), 1.3, "hi") : "";
+    const hz = zh - drop, head = B.box(hx, -31, hz, 60, 62, 6, { tone: "hi", lit: true, bevel: .8 }, 2) + `<path class="f-hot" style="opacity:${hot.toFixed(2)}" d="${k.planOutline({ x: hx + 2, y: -29, w: 56, d: 58, r: 2 }, hz + 6, P)}"/>` + B.top([[hx + 6, -24, hz + 6], [hx + 54, -24, hz + 6], [hx + 54, 24, hz + 6], [hx + 6, 24, hz + 6]], { cls: "f-none", tone: "mid" });
+    const lx = hx + 30, rays = [-14, 0, 14].flatMap((x) => [-14, 14].map((y) => Ln(k.segment([lx + x, y, 92], [lx + x, y, hz + 6], P), "red", { flow: true, className: "f-ray" }) + Dt([B.at([lx + x, y, 92]), B.at([lx + x, y, hz + 6])], 1.1, "hi"))).join("");
+    const lamp = B.rod(lx, 0, 92, 24, 5, { bevel: .5 }) + B.rod(lx, 0, 97, 17, 14, { bevel: .6 }) + Ln(k.knurl(lx, 0, 17, 97, 111, 40, P)) + B.rod(lx, 0, 111, 8, 7);
+    this.on = { P: [lx - 14, 0, 104], dT: [hx + 48, -18, hz + 6], G: [x0 + L * .5, 24, zh + th], tau: [hx + 30, 31, hz + 3] };
+    const post = B.box(lx - 4, -70, 0, 8, 8, 106) + B.box(lx - 3, -62, 100, 6, 46, 4) + B.rod(lx, -66, 106, 3, 3);
+    return [fixed, post + air + leg(-24) + head + leg(24) + rays + lamp, wallF + pins.map((x) => B.box(x - 2.5, 56, 0, 5, 10, 2, { bevel: 0 })).join("") + B.screws([[-115, 53], [115, 53], [115, -53]], 15)]; } }; }
+
+// 6 Ringing beam: laser, clamped beam with gold and mercury, split light cell, and a centre-zero dial.
+{ const B = bench({ x: -132, y: -70, w: 264, d: 140, r: 8 }, [[0, -40, 116]]), { P } = B, x0 = -76, zc = 54;
+  const drops = Array.from({ length: 50 }, (_, i) => [(i * .7549 + .3) % 1, (i * .5698 + .6) % 1]);
+  const fixed = B.base() + B.strip(-60, 56, 110) + B.box(-122, -30, 0, 46, 60, 34, { bevel: 1 }, 3) + B.box(-119, -27, 34, 43, 54, zc - 34, {}, 2) + B.stand(-20, -56, 100) + B.box(-27, -63, 86, 14, 14, 10) + B.box(-22, -50, 88, 5, 26, 5) + B.box(92, -52, 0, 26, 30, 5) + B.box(101, -41, 5, 8, 8, 60) + B.box(66, 22, 0, 52, 34, 3);
+  F.beam = { live: 1, labels: [["tl", "dk"], ["tr", "dm"], ["bl", "f1"], ["br", "shift"]], B, draw(s, o, t = 0) {
+    const L = s.l * .56, h = Math.max(1.6, s.t * 5), n = 22, amp = 5 * Math.sin(t * 2 * Math.PI), X = (i) => x0 + L * i / n, Z = (i) => zc + amp * ((i / n) ** 2) * (3 - i / n) / 2, y = 11, tip = Z(n) + h, ex = X(n), cover = s.dk > 0 ? 0 : .72, i0 = Math.round(n * cover);
+    const strip = [B.box(x0 - 34, -y, zc, 34, 2 * y, h, { tone: "hi", bevel: 0 }, .2), B.ribbon(n, X, Z, -y, y, [{ a: 0, b: h, tone: "hi" }]), (() => { const m = n - i0; return B.ribbon(m, (i) => X(i + i0), (i) => Z(i + i0) + h, -y, y, [{ a: 0, b: 1.4, cls: "f-film", tone: "hi" }]); })()].join("");
+    const nd = Math.round(s.dm), hg = drops.slice(0, nd).map(([a, b]) => B.at([ex - 3 - a * L * .22, -y + 3 + b * (2 * y - 6), tip + 1.8])), hs = s.dk > 0 ? drops.slice(0, Math.round(8 + s.dk * 12)).map(([a, b]) => B.at([x0 + 5 + a * L * .6, -y + 3 + b * (2 * y - 6), Z(Math.round(n * (.05 + a * .6))) + h + 1.8])) : [];
+    const spot = [ex - L * .1, 0, tip + 1.6], las = [-19.5, -26, 90.5], cell = [101, -37, 72 + amp * 2.2];
+    const optics = B.rod(-19.5, -26, 82, 4.5, 14) + Ln(k.knurl(-19.5, -26, 4.5, 90, 95, 18, P)) + B.box(96, -44, 60, 6, 16, 14, { tone: "hi" }) + B.box(96, -44, 74, 6, 16, 14, { tone: "hi" });
+    const beamL = `<path class="iso-line f-beam" data-free d="${k.segment(las.map((v, i) => i === 2 ? 82 : v), spot, P)}${k.segment(spot, [102, -36, cell[2]], P)}"/>`;
+    const mid = optics + strip + `<g class="f-hg">${[...hg, ...hs].map(([a, b]) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.1"/>`).join("")}</g>` + beamL;
+    const front = B.box(-119, -27, zc + h, 43, 54, 11, { bevel: .8 }, 2) + [-16, 16].map((q) => B.rod(-98, q, zc + h + 11, 5, 4) + Ln(k.knurl(-98, q, 5, zc + h + 11, zc + h + 15, 22, P))).join("") + B.dial(92, 39, 3, 16, .5 + .5 * Math.tanh(o.shift / 300), { zero: 1 }) + B.knob(20, 38, 0, 7, 7) + B.knob(42, 38, 0, 5, 6);
+    this.on = { dk: [X(6), 0, Z(6) + h], dm: [ex - 6, 0, tip + 2], f1: [X(12), y, Z(12) + h / 2], shift: [92, 39, 11] }; return [fixed, mid, front]; } }; }
+
+// 7 Quartz balance: a slab of quartz shearing between two clips, with a film on top.
+{ const B = bench({ x: -132, y: -66, w: 264, d: 132, r: 8 }, [[-20, 0, 108]]), { P } = B, z0 = 20, X0 = -62, X1 = 30, Y = 34;
+  const fixed = B.base() + B.strip(-110, 50, 130) + B.box(-86, -44, 0, 142, 86, 5, { bevel: .8 }, 4) + B.screws([[-79, -37], [49, -37], [-79, 35], [49, 35]], 5) + B.box(-16 - 20, -14, 5, 40, 28, z0 - 5) + B.box(-80, -10, 5, 10, 20, 30) + B.box(74, -50, 0, 48, 50, 34, { bevel: 1 }, 3) + Ln(k.planOutline({ x: 80, y: -44, w: 36, d: 38, r: 2 }, 34, P), "faint") + B.knob(90, -34, 34, 5, 5) + B.knob(107, -34, 34, 5, 5) + B.lead([[56, -20, 5], [66, -20, 2], [74, -20, 8]]);
+  F.quartz = { live: 1, labels: [["tl", "h"], ["tr", "tq"], ["bl", "phase"], ["br", "full"]], B, draw(s, o, t = 0) {
+    const hq = o.tq * .19, hf = 1 + s.h * 1.3, ph = Math.min(o.phase, 96) / 100 * Math.PI / 2, A = 6 * Math.sin(t * 2 * Math.PI), n = 12, uq = (z) => -A * Math.cos(Math.PI * z / hq), cp = Math.cos(ph), grow = Math.min(3, 1 / cp), uf = (z) => A * (1 + (grow - 1) * (cp > .99999 ? 0 : (Math.cos(ph * (1 - z / hf)) - cp) / (1 - cp)));
+    const block = (za, h, u, st) => { const up = Array.from({ length: n + 1 }, (_, i) => h * i / n), dn = [...up].reverse(), g = [.25, .5, .75].map((f) => { const x = X0 + (X1 - X0) * f; return `M${up.map((z) => B.at([x + u(z), Y, za + z]).map((v) => v.toFixed(1)).join(" ")).join("L")}`; }).join("");
+      return B.face([...up.map((z) => [X0 + u(z), Y, za + z]), ...dn.map((z) => [X1 + u(z), Y, za + z])], 2, st) + Ln(g, "faint") + B.face([...up.map((z) => [X1 + u(z), Y, za + z]), ...dn.map((z) => [X1 + u(z), -Y, za + z])], 1, st) + B.top([[X0 + u(h), -Y, za + h], [X1 + u(h), -Y, za + h], [X1 + u(h), Y, za + h], [X0 + u(h), Y, za + h]], { ...st, cls: st.cls || "iso-top" }); };
+    const zt = z0 + hq, mid = block(z0, hq, uq, { tone: "hi" }) + block(zt, 1.4, () => A, { cls: "f-gold", tone: "mid" }) + block(zt + 1.4, hf, uf, { cls: "f-film", tone: "hi" });
+    const top = zt + 1.4 + hf, c = (X0 + X1) / 2, sh = (o.full ?? 0) / 1200;
+    const front = B.box(62, -8, 0, 8, 16, zt - 6, {}) + B.box(X1 + 12, -5, zt - 6, 70 - X1 - 12, 10, 3) + B.lead([[X1 + 13, 0, zt - 3], [X1 + A, 6, zt + .7]]) + (o.full === null ? B.dial(98, 34, 0, 18, 0).replace(/<path class="iso-line needle"[^>]*>/, "") : B.dial(98, 34, 0, 18, sh)) + B.lead([[98, 0, 6], [98, 15, 5]]);
+    this.on = { h: [X0 + 22 + uf(hf), -Y + 20, top], phase: [c - 24 + uf(hf * .6), Y, zt + 1.4 + hf * .6], tq: [X1 + uq(hq * .45), -Y + 22, z0 + hq * .45], full: [98, 34, 8] }; return [fixed, mid, front]; } }; }
+
+// 8 Hall plate: a thin square plate over a magnet pole, a battery behind and a voltmeter at the side contacts.
+{ const B = bench({ x: -132, y: -76, w: 264, d: 156, r: 8 }, [[-19, -76, 116], [-14, -30, 112]]), { P } = B, zp = 34, cx = -14;
+  const fixed = B.base() + B.plate(92, -62) + S(k.cylinder(cx, 0, 58, 0, 4, P, 64, .6)) + S(k.cylinder(cx, 0, 50, 4, 16, P, 64, .8)) + Ln(k.sideArc(cx, 0, 50, 9, P, 40), "faint") + Ln([0, 1, 2, 3].map((i) => k.sideArc(cx, 0, 50, 11 + i * 2, P, 40)).join("")) + S(k.cylinder(cx, 0, 40, 20, 4, P, 60, .6));
+  F.hall = { live: 1, labels: [["tl", "V"], ["tr", "v"], ["bl", "L"], ["br", "VH"]], B, draw(s, o, t = 0) {
+    const w = 26 + 20 * Math.log10(s.L / .5), n = clamp(Math.round(w / 6), 4, 12), rows = 5, bias = .32 * Math.tanh(s.B * o.v / 5000), z = zp + 4, cells = Math.max(1, Math.round(s.V / 1.5));
+    const cellsG = B.order(Array.from({ length: cells }, (_, i) => [-112 + (i % 2) * 17, -52 + Math.floor(i / 2) * 17])).map(([x, y]) => B.rod(x, y, 0, 7, 24, { bevel: .5 }) + Ln(k.sideArc(x, y, 7, 6, P, 14) + k.sideArc(x, y, 7, 18, P, 14), "faint") + B.rod(x, y, 24, 2.4, 2.5)).join("");
+    const tray = B.box(-122, -62, 0, 38, 78, 1.5, { bevel: 0 }), ins = B.box(cx - 74, -64, 24, 148, 128, 4, { bevel: .6 }, 4) + Ln(k.planOutline({ x: cx - 69, y: -59, w: 138, d: 118, r: 3 }, 28, P), "faint") + B.screws([[cx - 66, -56], [cx + 66, -56], [cx - 66, 56], [cx + 66, 56]], 28);
+    const pads = [[cx - 60, -7, 12, 14], [cx + 48, -7, 12, 14], [cx - 7, -56, 14, 10], [cx - 7, 46, 14, 10]].map(([x, y, a, b]) => B.box(x, y, 28, a, b, 3, { className: "f-gold", bevel: 0 })).join("");
+    const pl = B.box(cx - w / 2, -w / 2, 28, w, w, zp - 28 + 4, { tone: "hi", lit: true, bevel: .5 }, .8);
+    const e = []; for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) { const f = ((i + t * (1 + 0) + r * .37) / n) % 1, q = (r + .5) / rows - .5; e.push(B.at([cx - w / 2 + 2 + f * (w - 4), clamp((q + bias * (.5 - q) * 1.5) * (w - 5), -w / 2 + 2, w / 2 - 2), z])); }
+    const wires = B.lead([[cx - 54, 0, 31], [cx - w / 2 + 1, 0, z]]) + B.lead([[cx + 54, 0, 31], [cx + w / 2 - 1, 0, z]]) + B.lead([[cx, -51, 31], [cx, -w / 2 + 1, z]]) + B.lead([[cx, 51, 31], [cx, w / 2 - 1, z]]);
+    const drive = B.lead([[cx + 54, 0, 31], [cx + 74, 0, 28], [cx + 76, 70, .5], [-100, 70, .5], [-100, 10, 2]]), feed = B.lead([[cells > 1 ? -95 : -112, -52, 26.5], [cx - 70, -14, 28], [cx - 54, 0, 31]]);
+    const field = [[-26, -26], [26, -26], [-26, 26], [26, 26]].map(([x, y]) => Ln(k.segment([cx + x, y, z], [cx + x, y, 104], P), "blue", { flow: true, className: "f-ray" }) + Dt([B.at([cx + x, y, z]), B.at([cx + x, y, 104])], 1.1, "hi")).join(""), tt = B.box(cx - 5, -76, 0, 10, 10, 112) + B.box(cx - 4, -66, 104, 8, 40, 5), pole = S(k.cylinder(cx, 0, 34, 92, 8, P, 56, .6), {}) + S(k.cylinder(cx, 0, 26, 100, 9, P, 48, .6)) + Ln(k.sideArc(cx, 0, 26, 104, P, 30), "faint") + B.screws([[cx - 12, 0], [cx + 12, 0]], 109);
+    const front = B.box(82, 14, 0, 44, 44, 3) + B.dial(104, 36, 3, 18, Math.log10(o.VH * 100 + 1) / 4.3) + B.lead([[cx, 51, 31], [cx + 30, 64, 14], [98, 56, 5]]) + B.lead([[cx, -51, 31], [cx + 66, -62, 28], [104, 18, 8]]) + B.knob(104, -20, 0, 7, 7);
+    this.on = { V: [-104, -44, 26], L: [cx - w / 2 + 3, w / 2, 32], v: [cx + w * .25, -w * .2, z], VH: [104, 36, 11] }; return [fixed, tt + tray + cellsG + ins + pads + pl + `<g class="f-e">${e.map(([a, b]) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="1.9"/>`).join("")}</g>` + wires + feed + drive + field + pole, front]; } }; }
+
+// 9 Counting pulses: a gate frame over a strip of sensor pulses, and one pulse stretched over a comb of clock ticks.
+{ const B = bench({ x: -136, y: -84, w: 272, d: 168, r: 8 }, [[-90, -50, 62]]), { P } = B, G0 = -84, G1 = 74, wheels = (x, y, text) => { const t = text.padStart(8, " "); return B.box(x, y, 0, 88, 24, 18, { bevel: .9 }, 3) + [...t].map((ch, i) => { const X = x + 4 + i * 10.1; return `<path class="f-win" d="${pathOf([[X, y + 24, 3], [X + 9, y + 24, 3], [X + 9, y + 24, 15], [X, y + 24, 15]].map(B.at))}"/>${ch === " " ? "" : k.faceTextSvg(k.sideMatrix([X + 4.5, y + 24, 5.4], 5.4, P, "left"), ch, { size: 10.5, tone: "hi", anchor: "middle" })}`; }).join(""); };
+  const fixed = B.base() + B.box(-122, -58, 0, 244, 26, 6, { bevel: .6 }, 2) + B.box(-122, 0, 0, 160, 26, 6, { bevel: .6 }, 2) + B.box(-128, -62, 0, 6, 34, 11) + B.box(122, -62, 0, 6, 34, 11) + B.box(-128, -4, 0, 6, 34, 11) + B.box(38, -4, 0, 6, 34, 11) + B.strip(-100, 66, 90);
+  const cap = (n, top) => n <= top ? n : top;
+  F.count = { labels: [["tl", "fx"], ["tr", "T0"], ["bl", "f0"], ["br", "pulses"]], B, draw(s, o) {
+    const N = cap(Math.max(.4, o.pulses), 44), gap = (G1 - G0) / N, off = .45 * gap, pegs = []; for (let x = G0 + off - gap * Math.ceil((G0 + off + 118) / gap); x <= 118; x += gap) if (x > -118) pegs.push(x);
+    const pw = clamp(gap * .4, 1.4, 9), strip = pegs.map((x) => { const on = x >= G0 && x <= G1; return B.box(x - pw / 2, -54, 6, pw, 18, 10, { tone: on ? "hi" : "lo", lit: on, bevel: 0, className: on ? "f-in" : "" }, .4); }).join("");
+    const ticks = s.f0 / s.fx, M = Math.round(cap(ticks, 60)), a = -104, b = 22, comb = Array.from({ length: M + 1 }, (_, i) => a + (b - a) * i / M).map((x) => B.box(x - .5, 6, 6, 1, 12, 5, { bevel: 0, tone: "lo", crease: "none" }, .2)).join(""), big = [a, b].map((x) => B.box(x - 4, 3, 6, 8, 20, 16, { lit: true, tone: "hi", bevel: 0 }, 1)).join("");
+    const back = B.box(G0 - 3, -66, 0, 3, 5, 34) + B.box(G1, -66, 0, 3, 5, 34) + B.box(G0 - 3, -66, 34, G1 - G0 + 6, 5, 4), fr = B.box(G0 - 3, -29, 0, 3, 5, 34) + B.box(G1, -29, 0, 3, 5, 34) + B.box(G0 - 3, -61, 34, 3, 32, 4) + B.box(G1, -61, 34, 3, 32, 4) + B.box(G0 - 3, -29, 34, G1 - G0 + 6, 5, 4, { tone: "hi" }) + B.knob((G0 + G1) / 2, -26.5, 38, 2.4, 5);
+    const whole = (x) => String(Math.floor(x + 1e-9));
+    const front = wheels(42, 34, whole(o.pulses)) + wheels(-66, 38, whole(ticks));
+    const p0 = pegs.find((x) => x >= G0) ?? 0; this.on = { fx: [p0, -45, 16], T0: [G1 - 30, -26, 38], f0: [a + 30, 18, 9], pulses: [90, 58, 9] }; return [fixed, back + strip + fr + comb + big, front]; } }; }
+
+const FIGS = F;
+const drawFig = (id, s, o, t = 0) => F[id].draw(s, o, t);
+
+return { FIGS, drawFig, W, H };
+})();
+{
+// --- live
+// What happens in the browser: controls, results, cause and effect line, plots, quizzes.
+
+
+
+
+const low = (t) => /^Hall/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+const near = (a, b) => a === b || (a !== null && b !== null && Math.abs(a - b) <= 1e-3 * Math.max(Math.abs(a), Math.abs(b)));
+const tick = (a, b, log) => { if (log) { const t = []; for (let e = Math.ceil(Math.log10(a) - 1e-9); e <= Math.log10(b) + 1e-9; e++) t.push(10 ** e); const k = Math.ceil(t.length / 6); return t.filter((_, i) => i % k === 0); }
+  const raw = (b - a) / 4, m = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].map((q) => q * m).find((q) => q >= raw), t = []; for (let v = Math.ceil(a / s - 1e-9) * s; v <= b + s * 1e-9; v += s) t.push(Math.abs(v) < s * 1e-9 ? 0 : +v.toPrecision(12)); return t; };
+function plot(id, s, o, box) {
+  const S = SPEC[id], P = S.plot, p = L.p[id], fn = MODEL[id], W = Math.max(280, Math.min(720, box.clientWidth || 600)), H = 250, l = 58, rt = 12, t = 14, b = 44;
+  const X = P.x, lg = Math.log, xs = Array.from({ length: 121 }, (_, i) => X.log ? X.min * (X.max / X.min) ** (i / 120) : X.min + (i / 120) * (X.max - X.min));
+  const data = P.series.map((q) => xs.map((x) => { const y = q.y(x, s, fn); return y === null || !Number.isFinite(y) ? null : y; }));
+  const here = X.k === "f" ? P.at : s[X.k], dots = P.marks ? P.marks(s, o) : P.series.map((q) => ({ k: q.k, x: here, y: q.y(here, s, fn) })).filter((d) => d.y !== null);
+  const all = [...data.flat().filter((y) => y !== null), ...dots.map((d) => d.y)];
+  let y0 = P.y.min ?? Math.min(...all), y1 = P.y.max ?? Math.max(...all); if (P.y.zero) { y0 = Math.min(0, y0); y1 = Math.max(0, y1); if (y1 - y0 < 1) y1 = y0 + 1; }
+  if (P.y.cap) y1 = Math.min(y1, P.y.cap); if (P.y.log) { y0 = 10 ** Math.floor(Math.log10(y0)); y1 = 10 ** Math.ceil(Math.log10(y1) + 1e-9); } else if (!P.y.max) y1 += (y1 - y0) * .06;
+  const sx = (x) => l + (W - l - rt) * (X.log ? lg(x / X.min) / lg(X.max / X.min) : (x - X.min) / (X.max - X.min));
+  const sy = (y) => H - b - (H - b - t) * (P.y.log ? lg(y / y0) / lg(y1 / y0) : (y - y0) / (y1 - y0));
+  const path = (d) => { let r = "", on = 0; d.forEach((y, i) => { if (y === null || y > y1 * 1.0001 || y < y0 - 1e-9) { on = 0; return; } r += `${on ? "L" : "M"}${sx(xs[i]).toFixed(1)} ${sy(y).toFixed(1)}`; on = 1; }); return r; };
+  let g = P.band ? `<rect class="band" x="${l}" width="${W - l - rt}" y="${sy(P.band[1])}" height="${sy(P.band[0]) - sy(P.band[1])}"/>` : "";
+  for (const v of tick(y0, y1, P.y.log)) g += `<path class="grid" d="M${l} ${sy(v)}H${W - rt}"/><text x="${l - 8}" y="${sy(v) + 4}" text-anchor="end">${f(v)}</text>`;
+  const xt = tick(X.min, X.max, X.log); for (const v of xt) g += `<text x="${sx(v)}" y="${H - b + 18}" text-anchor="${sx(v) > W - rt - 20 ? "end" : "middle"}">${f(v)}</text>`;
+  g += `<path class="axis" d="M${l} ${H - b}H${W - rt}"/><text x="${(l + W - rt) / 2}" y="${H - 6}" text-anchor="middle">${p.names[X.k] || L.fl}, ${X.unit}</text>`;
+  data.forEach((d, i) => g += `<path class="ln s${i + 1}${P.series[i].dash ? " dash" : ""}" d="${path(d)}"/>`);
+  for (const d of dots) if (d.y <= y1 && d.y >= y0 - 1e-9) g += `<circle class="dot s${P.marks ? 1 : P.series.findIndex((q) => q.k === d.k) + 1}" cx="${sx(d.x)}" cy="${sy(d.y)}" r="5.5"/>${P.marks ? `<text class="lab" x="${Math.min(sx(d.x) + 9, W - 130)}" y="${sy(d.y) - 7}">${p.names[d.k]}</text>` : ""}`;
+  g += `<path class="cross" d="" />`;
+  const key = P.series.length > 1 ? `<ul class="key">${P.series.map((q, i) => `<li><svg width="22" height="8" aria-hidden="true"><path class="ln s${i + 1}${q.dash ? " dash" : ""}" d="M0 4H22"/></svg>${p.names[q.k]}</li>`).join("")}</ul>` : "";
+  box.innerHTML = `${key}<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${L.plotAlt(p.plotT, p.names[X.k] || L.fl)}">${g}</svg>`;
+  const el = box.querySelector(":scope > svg"), tip = box.parentNode.querySelector(".tip"), cr = el.querySelector(".cross");
+  el.onpointermove = (e) => { const r = el.getBoundingClientRect(), q = Math.min(1, Math.max(0, ((e.clientX - r.left) * W / r.width - l) / (W - l - rt))), i = Math.round(q * 120); cr.setAttribute("d", `M${sx(xs[i])} ${t}V${H - b}`);
+    tip.innerHTML = `<b>${fu(xs[i], X.unit)}</b>` + P.series.map((z, j) => `<br>${p.names[z.k]}: ${fu(data[j][i], P.y.unit)}`).join(""); tip.hidden = false; const left = sx(xs[i]) * r.width / W; tip.style.left = `${left > r.width / 2 ? Math.max(0, left - tip.offsetWidth - 10) : left + 10}px`; };
+  el.onpointerleave = () => { tip.hidden = true; cr.setAttribute("d", ""); };
+}
+for (const [id, S] of Object.entries(SPEC)) {
+  const root = document.getElementById(id), $ = (q) => root.querySelector(q), p = L.p[id], base = MODEL[id](S.book);
+  let s = { ...S.book }, o = base; const names = p.names, C = Object.fromEntries(S.controls.map((c) => [c.k, c]));
+  const show = (was) => {
+    for (const c of S.controls) if (c.options) root.querySelectorAll(`[data-k="${c.k}"]`).forEach((e) => { if (e.type === "radio") e.checked = e.value === s[c.k]; });
+      else { const e = $(`#${id}-${c.k}`), v = fu(s[c.k], c.unit); e.value = pos(c, s[c.k]); e.setAttribute("aria-valuetext", v); $(`#${id}-${c.k}-v`).textContent = v; }
+    for (const r of S.outs) { const tr = $(`tr[data-k="${r.k}"]`), a = o[r.k], b = base[r.k], u = (v) => fu(v, r.unit);
+      tr.querySelector(".now").textContent = u(a); tr.querySelector(".base").textContent = u(b); const eq = near(a, b), way = eq ? "" : a === null ? "" : a > (b ?? -Infinity) ? "up" : "down";
+      const c = tr.querySelector(".chg"); c.className = `chg ${way}`; c.textContent = eq ? L.same : a === null ? L.none : `${way === "up" ? "▲" : "▼"} ${L[way]}`; }
+    if (was) { const ch = Object.keys(s).filter((k) => s[k] !== was.s[k]);
+      if (ch.length) { const up = [], down = [], same = []; for (const r of S.outs) { const a = o[r.k], b = was.o[r.k]; if (near(a, b)) same.push(low(names[r.k])); else if (a === null) down.push(`${low(names[r.k])} (${L.none})`); else (a > (b ?? -Infinity) ? up : down).push(low(names[r.k])); }
+        const k = ch[0], cause = ch.length > 1 ? L.causeMany : C[k].options ? L.causeSet(names[k], p.opts[s[k]]) : (s[k] > was.s[k] ? L.causeUp : L.causeDown)(names[k]);
+        $(".effect").textContent = Object.keys(s).every((q) => s[q] === S.book[q]) ? L.backStart : L.effect(cause, up, down, same); } }
+    const n = p.note(s, o), ne = $(".note"); ne.hidden = !n; if (ne.textContent !== n) ne.textContent = n;
+    $(".steps").innerHTML = p.steps(s, o, f, ETCH[s.etchant] || HALL[s.mat]).map((x) => `<li>${x}</li>`).join("");
+    ease();
+    plot(id, s, o, $(".svg"));
+  };
+  let from = { s, o };
+  // Main figure: the machine glides from the settings it shows to the settings asked for. Labels always show the real values.
+  const fg = FIGS[id], svg = $(".main svg"), layers = [...svg.children], still = matchMedia("(prefers-reduced-motion: reduce)"), was = ["", "", ""];
+  let shown = { ...s }, frame = 0, last = 0, t = still.matches ? .25 : 0, seen = false;
+  const paint = () => { const L3 = drawFig(id, shown, MODEL[id](shown), t); L3.forEach((x, i) => { if (x !== was[i]) layers[i].innerHTML = was[i] = x; }); labels(); };
+  const labels = () => { const w = svg.clientWidth || 700, u = FW / w, fs = 14 * u, band = fs * 3.1; svg.setAttribute("viewBox", `0 ${-band} ${FW} ${FH + 2 * band}`);
+    layers[3].innerHTML = fg.labels.map(([c, k]) => { const r = S.outs.find((q) => q.k === k), v = r ? o[k] : s[k], b = r ? base[k] : S.book[k], ctl = C[k], tx = ctl?.options ? p.opts[v] : fu(v, (r || ctl).unit);
+      const arrow = typeof v !== "number" || near(v, b) ? "" : v > b ? " ▲" : " ▼", R = c[1] === "r", x = R ? FW - 2 : 2, up = c[0] === "t", y = up ? -band + fs * 1.05 : FH + band - fs * 1.75, [px, py] = fg.B.at(fg.on[k]), wy = up ? y + fs * 1.65 : y - fs * 1.05, wx = R ? FW - 40 : 40;
+      return `<path class="wire" d="M${wx} ${wy}L${px.toFixed(1)} ${py.toFixed(1)}"/><circle class="end" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(2.6 * u).toFixed(1)}"/><text x="${x}" y="${y}" font-size="${fs}" text-anchor="${R ? "end" : "start"}">${names[k]}<tspan x="${x}" dy="1.25em" class="val">${tx}${arrow}</tspan></text>`; }).join(""); };
+  const step = (now) => { frame = 0; const dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now; let busy = false; const q = still.matches ? 1 : 1 - Math.exp(-dt / .09);
+    for (const c of S.controls) { const a = shown[c.k], b = s[c.k]; if (a === b) continue; if (c.options) { shown[c.k] = b; continue; } const n = c.log ? a * (b / a) ** q : a + (b - a) * q; shown[c.k] = Math.abs(pos(c, n) - pos(c, b)) < .002 * Math.abs(pos(c, c.max) - pos(c, c.min)) ? b : n; if (shown[c.k] !== b) busy = true; }
+    if (fg.live && !still.matches) { t = (t + dt * fg.rate(o)) % 1; busy = true; }
+    paint(); if (busy && seen) run(); else last = 0; };
+  const run = () => { if (!frame) frame = requestAnimationFrame(step); };
+  const ease = () => { if (still.matches || !seen) { shown = { ...s }; paint(); } else run(); };
+  fg.rate = id === "hall" ? (r) => .1 + r.v / 80 : () => .55;
+  new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) run(); }, { rootMargin: "80px" }).observe(svg);
+  new ResizeObserver(() => labels()).observe(svg);
+  const set = (n, hold) => { s = { ...s, ...n }; o = MODEL[id](s); show(from); if (!hold) from = { s, o }; };
+  root.addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; const c = C[k]; set({ [k]: c.options ? e.target.value : val(c, e.target.value) }, !c.options); });
+  root.addEventListener("change", (e) => { if (e.target.dataset.k) from = { s, o }; }); // a slider drag counts as one change
+  $(".reset").onclick = () => set(S.book);
+  root.querySelectorAll(".quiz").forEach((q) => q.querySelectorAll(".ans button").forEach((b) => b.onclick = () => { const i = +b.dataset.i, pre = q.dataset.kind === "predict", ok = i === (pre ? p.ok : p.cok);
+    q.querySelectorAll(".ans button").forEach((z) => { z.setAttribute("aria-pressed", z === b); z.className = ""; }); b.className = ok ? "yes" : "no";
+    q.querySelector(".fb").textContent = `${ok ? L.right : L.wrong} ${(pre ? p.fb : p.cfb)[i]}`; if (pre) q.querySelector(".go").hidden = false; }));
+  $(".go").onclick = () => { set(S.book); set(S.tryIt); $(".lab").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+  show(); let w = 0; new ResizeObserver(() => { const n = $(".plot").clientWidth; if (n !== w) { w = n; plot(id, s, o, $(".svg")); } }).observe($(".plot"));
+}
+
+}</script></body></html>

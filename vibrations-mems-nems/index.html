@@ -1,0 +1,2063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibrations of small structures</title>
+<link rel="icon" href="data:,">
+<style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+:root{color-scheme:light;--bg:#fff;--ink:#1b1d1f;--soft:#5b6166;--line:#d5d9dc;--fill:#f3f5f6;--accent:#1c62b0;--s1:#257de0;--s2:#f47230;--ref:#7b8388;--ok:#1d6b35;--no:#a3301f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#a9afb3;--line:#3b4043;--fill:#232628;--accent:#7db4f0;--s1:#338ced;--s2:#e76624;--ref:#8d9599;--ok:#7cc894;--no:#f0978a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent)}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.5rem}
+.page{max-width:76rem;margin:0 auto;padding:2.5rem 1.5rem 4rem;display:grid;grid-template-columns:14rem minmax(0,1fr);gap:0 3.5rem}
+header{grid-column:2;max-width:42rem}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 .75rem;letter-spacing:-.01em}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 1rem}
+h3{font-size:1.2rem;line-height:1.3;margin:0}
+h4{font-size:1rem;margin:2rem 0 .5rem}
+p,ul,ol{margin:0 0 .9rem}
+.src,.ref,.note{color:var(--soft);font-size:.9375rem}
+nav{grid-column:1;grid-row:1/span 3;font-size:.9375rem}
+nav>div{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow:auto}
+nav p{font-weight:600;margin:1rem 0 .25rem}nav p:first-child{margin-top:0}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.25rem 0;color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--accent);font-weight:600}
+main{grid-column:2;min-width:0}
+.group{margin-top:3.5rem}
+.prob{padding:2rem 0 2.5rem;border-top:1px solid var(--line)}
+.prose{max-width:42rem}
+.prob>.prose>.idea{color:var(--soft);margin:.15rem 0 1rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:.5rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem 0;cursor:pointer}
+input[type=radio]{accent-color:var(--accent);width:1.1rem;height:1.1rem;margin:.25rem 0 0;flex:none}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px;padding:.45rem .9rem;min-height:2.75rem;cursor:pointer}
+button:hover{background:var(--fill)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{margin:.75rem 0 0;min-height:1.55em}.fb b.r{color:var(--ok)}.fb b.w{color:var(--no)}
+.lab{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1.5rem 2.5rem;margin-top:.75rem}
+.ctl{margin-bottom:1.1rem}
+.ctl .top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.ctl output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ctl input[type=range]{width:100%;height:2rem;margin:0;accent-color:var(--accent);display:block}
+.ctl .seg{display:flex;flex-wrap:wrap;gap:0 1.1rem}.ctl .opt{padding:.3rem 0}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px;min-height:2.75rem;padding:0 .5rem;width:100%;margin-top:.3rem}
+i.v{font-style:italic;font-family:Cambria,Georgia,serif}
+.why{min-height:4.7em;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+th,td{text-align:left;padding:.4rem .6rem .4rem 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+thead th{color:var(--soft);white-space:nowrap}th:first-child{width:46%}fieldset~button,fieldset button{margin-top:.6rem}
+td{font-variant-numeric:tabular-nums}
+tr.main th,tr.main td{font-weight:600}
+.warn{border:1px solid var(--no);padding:.6rem .8rem;border-radius:4px;font-size:.9375rem}
+.fig{margin-bottom:1.75rem}.fig .iso-figure{margin:0}
+.iso.fig{--anatomy-card:var(--bg);--anatomy-text:var(--soft);--anatomy-muted:var(--soft)}
+.fig .iso-plate{padding:2.6rem .75rem 2.4rem;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.fig .iso-plate-corners{inset:.8rem .9rem}
+.fig .iso-plate-corner{font:.875rem/1 system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0!important;text-transform:none!important}
+.fig .iso-plate-corner[data-corner=readout]{color:var(--ink);font-weight:600}
+.fig .iso-legend{font-size:.875rem}
+.lampglow{fill:#ffd36a;filter:blur(7px);mix-blend-mode:multiply}.iso[data-theme=dark] .lampglow{mix-blend-mode:screen;fill:#b98a2a}
+.motion{margin-top:.6rem}
+.plot{margin:0 0 1.75rem}.plot figcaption{font-weight:600;margin-bottom:.35rem}
+.plot .ax{color:var(--soft);font-size:.875rem;margin:0}.plot .x{text-align:right}
+.plot svg{display:block;width:100%;touch-action:pan-y}
+.plot svg text{font:13px system-ui,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--soft)}
+.grid{stroke:var(--line);stroke-width:1}.axis{stroke:var(--soft);stroke-width:1}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round}.c0{stroke:var(--ref);stroke-dasharray:5 4}.c1{stroke:var(--s1)}.c2{stroke:var(--s2)}
+.dot{fill:var(--s1);stroke:var(--bg);stroke-width:2}.vl{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.leg{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;font-size:.875rem;margin:.1rem 0 .3rem}
+.leg svg{display:inline-block;width:1.6rem;height:.6rem;margin-right:.4rem;vertical-align:middle}
+.tip{font-size:.875rem;color:var(--ink);min-height:1.5em;font-variant-numeric:tabular-nums}
+details{font-size:.9375rem}summary{cursor:pointer;color:var(--accent);padding:.35rem 0}
+.eq{overflow-x:auto;font-family:Cambria,Georgia,serif;font-size:1.2rem;padding:.4rem 0;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .3em}.fr>span:last-child{padding:0 .3em}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem 1.1rem;margin:0}dt{font-family:Cambria,Georgia,serif;font-style:italic;max-width:9rem}dd{margin:0}
+.steps{padding-left:1.4rem}.steps li{margin-bottom:.4rem;overflow-wrap:anywhere}
+.recap{border-top:1px solid var(--line);padding-top:1.5rem;max-width:42rem}
+sub,sup{line-height:0;font-size:.72em}
+@media (max-width:62rem){.page{display:block;padding:1.5rem 1.1rem 3rem}nav{margin:1.5rem 0 0}nav>div{position:static;max-height:none}nav a{padding:.55rem 0}.lab{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:62rem) and (min-width:40rem){nav ol{columns:2}}
+@media (max-width:40rem){body{font-size:1rem}h1{font-size:1.75rem}h2{font-size:1.35rem}.eq{font-size:1.05rem}dl{grid-template-columns:minmax(0,1fr);gap:0}dt{max-width:none}dd{margin-bottom:.5rem}}
+@media (max-width:40rem){.fig .iso-plate-corner[data-corner=hint]{bottom:0}.fig .iso-plate{padding:2.4rem .25rem 2.4rem}}
+@media print{nav,button{display:none}.page{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the problems</a>
+<div class="page">
+<header>
+<h1>Vibrations of small structures</h1>
+<p>Ten problems on MEMS and NEMS resonators: what sets the frequency, what drains the energy, and how to put both to work.</p>
+<p class="src">Based on Edward B. Magrab, <cite>Vibrations of Elastic Systems: With Applications to MEMS and NEMS</cite> (Springer, 2012). Page numbers are the printed ones.</p>
+<p class="src">The book has no exercises. Each problem is added, built from the equation, table or figure cited with it. Device sizes and material values that the book does not give are marked “added”. For learning only. Do not use it to design a real device.</p>
+</header>
+<nav aria-label="Problems"><div></div></nav>
+<main id="main"></main>
+</div>
+<script>
+const m_fmt = (() => {
+// Number formatting shared by the page and the worked steps.
+const sig = (x, n = 3) => {
+  if (!Number.isFinite(x)) return 'none';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e6 || a < 1e-4) { const [m, e] = x.toExponential(n - 1).split('e'); return `${m.replace('-', '−')} × 10<sup>${e.replace('+', '').replace('-', '−')}</sup>`; }
+  const d = Math.max(0, n - 1 - Math.floor(Math.log10(a)));
+  return Number(x.toFixed(d)).toLocaleString('en-US', { minimumFractionDigits: a >= 1000 ? 0 : d, maximumFractionDigits: d }).replace('-', '−');
+};
+const PRE = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p'], [1e-15, 'f']];
+const eng = (x, unit, n = 3) => {
+  if (!Number.isFinite(x)) return 'none';
+  if (x === 0) return `0\u00a0${unit}`;
+  const a = Math.abs(x) * (1 + 10 ** -n / 2), [s, p] = PRE.find(q => a >= q[0]) || PRE.at(-1);
+  return `${sig(x / s, n)}\u00a0${p}${unit}`;
+};
+const pct = (x, n = 3) => `${sig(100 * x, n)}%`;
+
+return { sig, eng, pct };
+})();
+const m_model = (() => {
+// Physics only: inputs in, all outputs out. No drawing code.
+// Eq. numbers refer to Magrab, Vibrations of Elastic Systems (Springer, 2012).
+
+const PI = Math.PI;
+
+// ---------- small numerical tools ----------
+
+function cholesky(K, n) {
+  const L = Array.from({ length: n }, () => new Float64Array(n));
+  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+    let s = K[i][j];
+    for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k];
+    if (i === j) { if (s <= 0) return null; L[i][i] = Math.sqrt(s); }
+    else L[i][j] = s / L[j][j];
+  }
+  return L;
+}
+function cholSolve(L, n, b) {
+  const y = new Float64Array(n);
+  for (let i = 0; i < n; i++) { let s = b[i]; for (let k = 0; k < i; k++) s -= L[i][k] * y[k]; y[i] = s / L[i][i]; }
+  for (let i = n - 1; i >= 0; i--) { let s = y[i]; for (let k = i + 1; k < n; k++) s -= L[k][i] * y[k]; y[i] = s / L[i][i]; }
+  return y;
+}
+function bisect(f, a, b, it = 80) {
+  let fa = f(a);
+  for (let i = 0; i < it; i++) {
+    const c = (a + b) / 2, fc = f(c);
+    if ((fc > 0) === (fa > 0)) { a = c; fa = fc; } else b = c;
+  }
+  return (a + b) / 2;
+}
+
+// ---------- beam: lowest modes, dimensionless ----------
+// Thin beam y'''' - S y'' = Omega^4 y with springs and masses at points, solved with cubic beam elements.
+// ends: 'cc' clamped both ends, 'cf' cantilever, 'hh' hinged both ends, 'ch' clamped and hinged.
+// spring {K, at}, mass {m, at}: K in units EI/L^3, m in units of the beam's own mass.
+function beamModes({ ends = 'cf', S = 0, spring = null, mass = null, count = 1, perSeg = 12 }) {
+  const cuts = [0, 1];
+  for (const a of [spring?.at, mass?.at]) if (a > 1e-6 && a < 1 - 1e-6 && !cuts.some(c => Math.abs(c - a) < 1e-6)) cuts.push(a);
+  cuts.sort((a, b) => a - b);
+  const x = [0];
+  for (let i = 1; i < cuts.length; i++) for (let j = 1; j <= perSeg; j++) x.push(cuts[i - 1] + (cuts[i] - cuts[i - 1]) * j / perSeg);
+  const N = x.length, nd = 2 * N;
+  const K = Array.from({ length: nd }, () => new Float64Array(nd));
+  const M = Array.from({ length: nd }, () => new Float64Array(nd));
+  for (let e = 0; e < N - 1; e++) {
+    const h = x[e + 1] - x[e], h2 = h * h, h3 = h2 * h;
+    const kb = [[12, 6 * h, -12, 6 * h], [6 * h, 4 * h2, -6 * h, 2 * h2], [-12, -6 * h, 12, -6 * h], [6 * h, 2 * h2, -6 * h, 4 * h2]];
+    const kg = [[36, 3 * h, -36, 3 * h], [3 * h, 4 * h2, -3 * h, -h2], [-36, -3 * h, 36, -3 * h], [3 * h, -h2, -3 * h, 4 * h2]];
+    const mm = [[156, 22 * h, 54, -13 * h], [22 * h, 4 * h2, 13 * h, -3 * h2], [54, 13 * h, 156, -22 * h], [-13 * h, -3 * h2, -22 * h, 4 * h2]];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      K[2 * e + i][2 * e + j] += kb[i][j] / h3 + S * kg[i][j] / (30 * h);
+      M[2 * e + i][2 * e + j] += mm[i][j] * h / 420;
+    }
+  }
+  const nodeAt = a => x.reduce((b, v, i) => Math.abs(v - a) < Math.abs(x[b] - a) ? i : b, 0);
+  if (spring) { const i = 2 * nodeAt(spring.at); K[i][i] += spring.K; }
+  if (mass) { const i = 2 * nodeAt(mass.at); M[i][i] += mass.m; }
+  const fixed = new Set();
+  const fix = (node, kind) => { if (kind !== 'f') fixed.add(2 * node); if (kind === 'c') fixed.add(2 * node + 1); };
+  fix(0, ends[0]); fix(N - 1, ends[1]);
+  const free = []; for (let i = 0; i < nd; i++) if (!fixed.has(i)) free.push(i);
+  const n = free.length;
+  const k = free.map(i => Float64Array.from(free, j => K[i][j]));
+  const m = free.map(i => Float64Array.from(free, j => M[i][j]));
+  const L = cholesky(k, n);
+  if (!L) return null; // stiffness lost: the beam has buckled
+  const mul = v => m.map(r => { let s = 0; for (let j = 0; j < n; j++) s += r[j] * v[j]; return s; });
+  const dot = (a, b) => { let s = 0; for (let i = 0; i < n; i++) s += a[i] * b[i]; return s; };
+  const found = [], out = [];
+  for (let q = 0; q < count; q++) {
+    let v = Float64Array.from({ length: n }, (_, i) => Math.sin(1.7 * i + q + 1) + 0.3), lam = 0;
+    for (let it = 0; it < 300; it++) {
+      for (const f of found) { const c = dot(f.mv, v); for (let i = 0; i < n; i++) v[i] -= c * f.v[i]; }
+      const w = cholSolve(L, n, mul(v)), mw = mul(w), nn = Math.sqrt(dot(w, mw));
+      const l2 = Math.sqrt(dot(v, mul(v))) / nn;
+      v = w.map(a => a / nn);
+      if (Math.abs(l2 - lam) < 1e-12 * l2) { lam = l2; break; }
+      lam = l2;
+    }
+    const mv = mul(v); found.push({ v, mv });
+    const full = new Float64Array(nd); free.forEach((d, i) => { full[d] = v[i]; });
+    out.push({ Omega: lam ** 0.25, x: x.slice(), full, y: shape(x, full) });
+  }
+  return out;
+}
+// Cubic interpolation of a mode on 81 points, scaled so the largest movement is 1.
+function shape(x, d) {
+  const pts = [];
+  let e = 0;
+  for (let i = 0; i <= 80; i++) {
+    const z = i / 80;
+    while (e < x.length - 2 && z > x[e + 1]) e++;
+    const h = x[e + 1] - x[e], t = (z - x[e]) / h, t2 = t * t, t3 = t2 * t;
+    pts.push([z, (1 - 3 * t2 + 2 * t3) * d[2 * e] + h * (t - 2 * t2 + t3) * d[2 * e + 1] + (3 * t2 - 2 * t3) * d[2 * e + 2] + h * (t3 - t2) * d[2 * e + 3]]);
+  }
+  const big = pts.reduce((a, p) => Math.abs(p[1]) > Math.abs(a) ? p[1] : a, 0) || 1;
+  return pts.map(p => [p[0], p[1] / big]);
+}
+
+// Material values are added, not from the book: typical handbook numbers along <110>/<film> directions.
+const MATERIALS = {
+  si: { E: 169e9, rho: 2330 },
+  sin: { E: 250e9, rho: 3100 },
+  al: { E: 70e9, rho: 2700 },
+};
+
+// Bare-beam coefficients never change, so work them out once.
+const bare = {};
+function bareOmega(ends) { return bare[ends] ??= beamModes({ ends, perSeg: 24 })[0].Omega; }
+
+// f = Omega^2/(2 pi) * r/L^2 * sqrt(E/rho), r = h/sqrt(12) (Eq. 3.131 for a rectangular section)
+function beamHz(Omega, L, h, mat) {
+  const { E, rho } = MATERIALS[mat];
+  return Omega ** 2 / (2 * PI) * h / (Math.sqrt(12) * L * L) * Math.sqrt(E / rho);
+}
+
+// ---------- 1. Size sets the pitch ----------
+function scaling({ L, slender, ends, mat }) { // L in m, slender = L/h
+  const h = L / slender, Om = bareOmega(ends), f = beamHz(Om, L, h, mat);
+  return { Om: Om / PI, h, f, T: 1 / f, big: beamHz(Om, 0.5, 0.5 / slender, mat), ratio: 0.5 / L };
+}
+
+// ---------- 2. A support in the middle ----------
+function support({ ends, K, at }) {
+  const r = beamModes({ ends, spring: { K, at }, count: 1 })[0];
+  const b = beamModes({ ends, count: 2, perSeg: 16 });
+  const O = r.Omega, near = r.y.reduce((a, p) => Math.abs(p[0] - at) < Math.abs(a[0] - at) ? p : a);
+  return { Om: O / PI, bare: b[0].Omega / PI, second: b[1].Omega / PI, gain: (O / b[0].Omega) ** 2,
+    move: Math.abs(near[1]), shape: r.y, shape2: b[1].y, shape1: b[0].y };
+}
+
+// ---------- 3. Weighing with a cantilever ----------
+// L, b, h in m; dm in kg; at = position of the added mass along the beam
+function weigh({ L, h, b, dm, at, mat = 'si' }) {
+  const mb = MATERIALS[mat].rho * L * h * b, mi = dm / mb;
+  const O0 = bareOmega('cf'), O = beamModes({ ends: 'cf', mass: { m: mi, at } })[0].Omega;
+  const f0 = beamHz(O0, L, h, mat), f = beamHz(O, L, h, mat), k = MATERIALS[mat].E * b * h ** 3 / (4 * L ** 3);
+  // Lumped estimate: k_eq = 3EI/L^3 at the tip, M_eq = M_i + 0.237 m_b (Eqs. 3.140, 3.144; Table 3.9)
+  const fl = Math.sqrt(k / (dm + 0.237 * mb)) / (2 * PI);
+  return { mb, mi, Om: O / PI, f0, f, df: f0 - f, k, fl, err: fl / f - 1, perPg: (f0 - f) / (dm * 1e15) };
+}
+
+// ---------- 4. Film stress ----------
+const S_BUCKLE = -4 * PI * PI; // clamped at both ends (footnote p. 242)
+function stress({ strain, L, slender, mat = 'sin' }) { // strain as a fraction, + is tension
+  const S = 12 * strain * slender * slender; // p. 240
+  const h = L / slender, crit = S_BUCKLE / (12 * slender * slender);
+  const m = S > S_BUCKLE * 0.9999 ? beamModes({ ends: 'cc', S, perSeg: 28 }) : null;
+  const O0 = bareOmega('cc');
+  return { S, crit, sigma: strain * MATERIALS[mat].E, buckled: !m, Om: m ? m[0].Omega / PI : 0,
+    f: m ? beamHz(m[0].Omega, L, h, mat) : 0, f0: beamHz(O0, L, h, mat), shape: m ? m[0].y : null, margin: strain / crit };
+}
+
+// ---------- 5. Round plate ----------
+// Bessel functions by power series; arguments stay below about 13 here, where double precision is ample.
+function bes(n, x, sign) {
+  let t = 1; for (let i = 1; i <= n; i++) t *= x / 2 / i;
+  let s = t; const q = sign * x * x / 4;
+  for (let k = 1; k < 80; k++) { t *= q / (k * (k + n)); s += t; if (Math.abs(t) < 1e-17 * Math.abs(s)) break; }
+  return s;
+}
+const J = (n, x) => n < 0 ? (n % 2 ? -1 : 1) * bes(-n, x, -1) : bes(n, x, -1);
+const I = (n, x) => bes(Math.abs(n), x, 1);
+const dJ = (n, x) => (J(n - 1, x) - J(n + 1, x)) / 2;
+const dI = (n, x) => (I(n - 1, x) + I(n + 1, x)) / 2;
+const NU = 0.3;
+function plateD(edge, n, x) {
+  if (edge === 'clamped') return (J(n, x) * dI(n, x) - I(n, x) * dJ(n, x)) / I(n, x);
+  // hinged: W = 0 and radial moment W'' + nu W' = 0 at r = 1 (the n^2 term drops because W = 0)
+  const d2J = -dJ(n, x) / x - (1 - n * n / (x * x)) * J(n, x), d2I = -dI(n, x) / x + (1 + n * n / (x * x)) * I(n, x);
+  return (J(n, x) * (x * x * d2I + NU * x * dI(n, x)) - I(n, x) * (x * x * d2J + NU * x * dJ(n, x))) / (I(n, x) * x * x);
+}
+const plateCache = {};
+function plateMode(edge, n, m) {
+  const key = edge + n + m;
+  if (plateCache[key]) return plateCache[key];
+  let a = 0.5 + n * 0.5, c = 0, O = 0;
+  for (let x = a; x < 16; x += 0.05) if (plateD(edge, n, x) * plateD(edge, n, x + 0.05) < 0 && ++c === m) { O = bisect(z => plateD(edge, n, z), x, x + 0.05); break; }
+  const w = r => J(n, O * r) - J(n, O) / I(n, O) * I(n, O * r);
+  let prof = []; for (let i = 0; i <= 80; i++) prof.push([i / 80, w(i / 80)]);
+  const big = prof.reduce((q, p) => Math.abs(p[1]) > Math.abs(q) ? p[1] : q, 0); prof = prof.map(p => [p[0], p[1] / big]);
+  const nodes = [];
+  for (let r = 0.05; r < 0.985; r += 0.01) if (w(r) * w(r + 0.01) < 0) nodes.push(bisect(w, r, r + 0.01));
+  return plateCache[key] = { O2: O * O, prof, nodes };
+}
+function plate({ a, h, edge, n, m, mat = 'si' }) {
+  const { E, rho } = MATERIALS[mat], p = plateMode(edge, n, m), p0 = plateMode(edge, 0, 1);
+  const c = h / (a * a) * Math.sqrt(E / (12 * (1 - NU * NU) * rho)) / (2 * PI);
+  return { ...p, f: p.O2 * c, f1: p0.O2 * c, ratio: p.O2 / p0.O2, lines: n, circles: p.nodes.length, vsClamped: p.O2 / plateMode('clamped', n, m).O2 };
+}
+
+// ---------- 6. Damping and Q ----------
+const H = (O, z) => 1 / Math.hypot(1 - O * O, 2 * z * O);             // Eq. 2.20
+const theta = (O, z) => Math.atan2(2 * z * O, 1 - O * O) * 180 / PI;
+function resonance({ zeta, Om }) {
+  const root = 2 * zeta * Math.sqrt(1 - zeta * zeta), c = 1 - 2 * zeta * zeta;
+  const Hmax = 1 / root, Omax = Math.sqrt(Math.max(c, 0));                    // Eqs. 2.25, 2.26
+  const lowOk = c > root, up = Math.sqrt(c + root), lo = lowOk ? Math.sqrt(c - root) : NaN; // Eq. 2.27
+  const Bw = up - lo, Q = Math.sqrt(up * lo) / Bw;
+  return { H: H(Om, zeta), phase: theta(Om, zeta), Hmax, Omax, up, lo, Bw, Q, Qa: 1 / (2 * zeta), err: 1 / (2 * zeta) / Q - 1, ring: 1 / (2 * PI * zeta) };
+}
+
+// ---------- 7. Squeezed air ----------
+// Square plate vented on all four sides, Eqs. 2.51, 2.58, 2.59, 2.66, 2.70.
+function squeezeS(sig, beta = 1, terms = 41) {
+  let k = 0, d = 0;
+  for (let n = 1; n < 2 * terms; n += 2) for (let m = 1; m < 2 * terms; m += 2) {
+    const q = m * m + (n / beta) ** 2, D = m * m * n * n * (q * q + sig * sig / PI ** 4);
+    k += 1 / D; d += q / D;
+  }
+  return { k: 64 * sig * sig / PI ** 8 * k, d: 64 * sig / PI ** 6 * d };
+}
+const SIGMA_C = 21.6349; // Fig. 2.4, square plate; checked in test.mjs
+// Peak and half-power width of any one-hump response, by sampling then refining.
+function peakOf(fn, lo, hi, n = 240) {
+  let best = lo, bv = 0; const st = (hi - lo) / n;
+  for (let i = 0; i <= n; i++) { const v = fn(lo + i * st); if (v > bv) { bv = v; best = lo + i * st; } }
+  let a = Math.max(lo, best - st), b = best + st;
+  for (let i = 0; i < 40; i++) { const c = a + (b - a) / 3, d = b - (b - a) / 3; if (fn(c) < fn(d)) a = c; else b = d; }
+  const O = (a + b) / 2, Hm = fn(O), tgt = Hm / Math.SQRT2;
+  let l = O, step = O / 400; while (l > 0 && fn(l) > tgt) l -= step *= 1.1;
+  let u = O; step = O / 400; while (u < 60 && fn(u) > tgt) u += step *= 1.1;
+  const cl = l > 0 ? bisect(x => fn(x) - tgt, l, O, 40) : NaN, cu = bisect(x => fn(x) - tgt, O, u, 40);
+  return { O, H: Hm, cl, cu, Q: Math.sqrt(cl * cu) / (cu - cl) };
+}
+function squeezeH(sn, rk, zeta = 0) {
+  return O => { const s = squeezeS(sn * O, 1, 13); return 1 / Math.hypot(1 + rk * s.k - O * O, 2 * zeta * O + rk * s.d); };
+}
+// Example device (added): 1 mm square plate, 42 kHz, stiffness picked so that a 5 um gap in air gives the book's
+// sigma_n = 21.63 and r_k = 0.1 (Fig. 2.6).
+const SQ = { side: 1e-3, k: 2e5, mu: 1.83e-5, lam0: 8e-8, P0: 1e5 };
+const knudsenMu = Kn => 1 / (1 + 9.638 * Kn ** 1.159);
+SQ.wn = 21.63 * SQ.P0 * (5e-6) ** 2 / (12 * SQ.mu * knudsenMu(0.016) * SQ.side ** 2);
+function squeeze({ gap, P, side }) { // m, Pa, m
+  const Kn = SQ.lam0 * SQ.P0 / P / gap, mu = SQ.mu * knudsenMu(Kn);
+  const sn = 12 * mu * SQ.wn * side * side / (P * gap * gap), rk = P * side * side / (SQ.k * gap);
+  const fn = squeezeH(sn, rk), pk = peakOf(fn, 0.5, 1.2 * Math.sqrt(1 + rk) + 0.1);
+  const s = squeezeS(sn * pk.O);
+  return { Kn, muRatio: mu / SQ.mu, sn, rk, Q: pk.Q, Opk: pk.O, f: pk.O * SQ.wn / (2 * PI), f0: SQ.wn / (2 * PI), Sk: s.k, Sd: s.d, valid: Kn <= 10,
+    regime: sn * pk.O < SIGMA_C ? 'damper' : 'spring' };
+}
+
+// ---------- 8. Voltage tuning ----------
+const PULL = 4 / 27, EPS0 = 8.854e-12;
+function restPoint(g) { // smaller root of w(1-w)^2 = g, Eq. 2.94
+  return g >= PULL ? NaN : bisect(w => w * (1 - w) ** 2 - g, 0, 1 / 3);
+}
+// Voltage switched on at once: Eq. 2.92 from rest by RK4. Stops at contact.
+function stepRun(g, zeta, tEnd = 40, dt = 0.02) {
+  let w = 0, v = 0, max = 0, hit = false; const pts = [[0, 0]];
+  const acc = (w, v) => g / (1 - Math.min(w, 0.999)) ** 2 - w - 2 * zeta * v;
+  for (let i = 1; i <= tEnd / dt; i++) {
+    const a1 = acc(w, v), v2 = v + a1 * dt / 2, a2 = acc(w + v * dt / 2, v2), v3 = v + a2 * dt / 2, a3 = acc(w + v2 * dt / 2, v3), v4 = v + a3 * dt, a4 = acc(w + v3 * dt, v4);
+    w += dt * (v + 2 * v2 + 2 * v3 + v4) / 6; v += dt * (a1 + 2 * a2 + 2 * a3 + a4) / 6;
+    if (w >= 0.98) { pts.push([i * dt, 1]); max = 1; hit = true; break; }
+    max = Math.max(max, w); if (i % 5 === 0) pts.push([i * dt, w]);
+  }
+  return { pts, max, hit };
+}
+const dynCache = {};
+function stepLimit(zeta) { // largest e1^2 V^2 that survives being switched on at once
+  const key = zeta.toFixed(3);
+  return dynCache[key] ??= bisect(g => stepRun(g, zeta, 60, 0.04).hit ? 1 : -1, 0.12, PULL, 22);
+}
+const ES = { A: (200e-6) ** 2, k: 5 }; // example device, added
+function electro({ V, gap, zeta }) {
+  const g = EPS0 * ES.A * V * V / (2 * ES.k * gap ** 3); // Eq. 2.93
+  const Vs = Math.sqrt(PULL * 2 * ES.k * gap ** 3 / (EPS0 * ES.A)), Vd = Vs * Math.sqrt(stepLimit(zeta) / PULL);
+  const w = restPoint(g), stuck = !(g < PULL);
+  const run = stepRun(g, zeta);
+  return { g, Vs, Vd, w, stuck, On: stuck ? 0 : Math.sqrt(Math.max(0, 1 - 2 * g / (1 - w) ** 3)), keff: stuck ? 0 : 1 - 2 * g / (1 - w) ** 3, run, hit: run.hit, wmax: run.max };
+}
+
+// ---------- 9. Filter from two resonators ----------
+function filterH(O, k21, z) { // Eqs. 2.240, 2.241
+  const re = O ** 4 - 2 * (1 + k21 + 2 * z * z) * O * O + 1 + 2 * k21, im = -4 * z * O ** 3 + 4 * z * (1 + k21) * O;
+  return k21 / Math.hypot(re, im);
+}
+function filter({ k21, zeta, fn }) {
+  const O2 = Math.sqrt(1 + 2 * k21), mid = Math.sqrt(1 + k21), fnH = O => filterH(O, k21, zeta);
+  const span = Math.max(O2 - 1, 6 * zeta), a = 1 - 3 * span, b = O2 + 3 * span;
+  let max = 0; for (let i = 0; i <= 1500; i++) max = Math.max(max, fnH(a + (b - a) * i / 1500));
+  let dip = Infinity; for (let i = 0; i <= 300; i++) dip = Math.min(dip, fnH(1 + (O2 - 1) * i / 300));
+  // two humps only when the split beats the damping
+  const n = 1500; let humps = 0, first = 0, last = 0;
+  for (let i = 1; i < n; i++) { const o = a + (b - a) * i / n, v = fnH(o); if (v > fnH(o - (b - a) / n) && v >= fnH(o + (b - a) / n)) { humps++; first ||= o; last = o; } }
+  if (humps === 2) { dip = Infinity; for (let i = 0; i <= 400; i++) dip = Math.min(dip, fnH(first + (last - first) * i / 400)); }
+  const ripple = humps === 2 ? 20 * Math.log10(max / dip) : 0;
+  const tgt = max / Math.SQRT2;
+  let l = first, u = last; const st = span / 400;
+  while (fnH(l) > tgt) l -= st; while (fnH(u) > tgt) u += st;
+  const split = humps === 2 && dip < tgt;
+  return { O1: 1, O2, mid, max, ripple, humps, split, Bw: u - l, f1: fn, f2: fn * O2, BwHz: (u - l) * fn, lo: l, up: u, Hm: max };
+}
+
+// ---------- 10. Harvester ----------
+const kE2 = k33 => k33 * k33 / (1 - k33 * k33);                       // Eq. 2.147
+function harvestP(O, r, z, ke2) {                                     // Eqs. 2.151, 2.154
+  const A = 1 - O * O * (1 + 2 * z * r), B = O * (2 * z + r * (1 + ke2 - O * O));
+  return O * O * r * ke2 / (2 * (A * A + B * B));
+}
+function ropt(O, z, ke2) {                                            // Eq. 2.157
+  const q = 1 + ke2;
+  return Math.sqrt((O ** 4 + (4 * z * z - 2) * O * O + 1) / (O ** 4 + (4 * z * z - 2 * q) * O * O + q * q)) / O;
+}
+const HV = { m: 1e-3, f: 200, C: 10e-9, g: 9.81 };                    // example device, added
+function harvest({ Om, R, zeta, k33 }) { // R in ohm
+  const wn = 2 * PI * HV.f, r = wn * HV.C * R, ke2 = kE2(k33), Pref = HV.g ** 2 * HV.m / wn; // Eq. 2.155 with K = m wn^2
+  const P = harvestP(Om, r, zeta, ke2), rb = ropt(Om, zeta, ke2), Pb = harvestP(Om, rb, zeta, ke2);
+  return { r, ke: Math.sqrt(ke2), Oc: Math.sqrt(1 + ke2), p: P, W: P * Pref, f: Om * HV.f, rb, Rb: rb / (wn * HV.C), pb: Pb, Wb: Pb * Pref, lim: 1 / (16 * zeta), match: P / Pb,
+    V: Math.sqrt(2 * P * Pref * R), Pref };
+}
+
+return { bisect, beamModes, MATERIALS, bareOmega, beamHz, scaling, support, weigh, S_BUCKLE, stress, plateMode, plate, H, theta, resonance, squeezeS, SIGMA_C, peakOf, squeezeH, SQ, knudsenMu, squeeze, PULL, restPoint, stepRun, stepLimit, ES, electro, filterH, filter, kE2, harvestP, ropt, HV, harvest };
+})();
+const m_kit_iso_kit = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml, ISO_CSS };
+})();
+const m_text_en = (() => {
+// Every word on the page. For another language, copy this file and translate the strings.
+const { sig, eng, pct } = m_fmt;
+const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const O = 'Ω<sub>1</sub>', Lo = 'Ω<sub>1</sub>/π';
+
+const T = {
+  lang: 'en',
+  title: 'Vibrations of small structures',
+  sub: 'Ten problems on MEMS and NEMS resonators: what sets the frequency, what drains the energy, and how to put both to work.',
+  source: 'Based on Edward B. Magrab, <cite>Vibrations of Elastic Systems: With Applications to MEMS and NEMS</cite> (Springer, 2012). Page numbers are the printed ones.',
+  added: 'The book has no exercises. Each problem is added, built from the equation, table or figure cited with it. Device sizes and material values that the book does not give are marked “added”.',
+  learning: 'For learning only. Do not use it to design a real device.',
+  nav: 'Problems',
+  sections: { predict: 'Predict', interact: 'Change it', theory: 'The rule behind it', steps: 'Work it through', check: 'Check', limits: 'Where this stops being true' },
+  ui: {
+    reset: 'Reset to book values', now: 'Now', book: 'Book values', result: 'Result', check: 'Check answer', pick: 'Pick an answer first.',
+    right: 'Correct.', wrong: 'Not quite.', same: 'All controls are at the book’s values.', noChange: 'No change', up: 'up', down: 'down', becomes: 'now',
+    then: 'so', table: 'Plot values as a table', fig: 'Fig.', figHint: 'Motion enlarged and slowed', figBook: 'Thin hand on the dial: the book’s values', pause: 'Pause motion', play: 'Play motion', next: 'Next', ref: 'Source', symbols: 'Symbols',
+    nowSeries: 'Now', bookSeries: 'Book values', values: 'Results now and at the book’s values', skip: 'Skip to the problems', valueOf: 'value', to: 'to', switched: 'changed',
+  },
+  groups: [
+    { title: 'What sets the frequency', recap: 'Frequency follows shape, size, supports, added mass and stress. Small structures ring high, extra stiffness raises the pitch and extra mass lowers it.', next: 'None of these beams ever stops ringing. The next two problems add what is missing: loss.' },
+    { title: 'What drains the energy', recap: 'Q measures how slowly a resonator loses energy. In narrow gaps, air is usually the main loss, and it can also act as a spring.', next: 'With frequency and loss both understood, the last three problems use a resonator to tune, to filter and to generate power.' },
+    { title: 'Putting a resonator to work', recap: 'A voltage softens a resonator, a weak coupling spring splits its frequency into a pass band, and a matched load takes the most power from it.', next: '' },
+  ],
+  p: {
+    scaling: {
+      fig: { title: 'Beam on a length bench', keys: ['Beam', 'Dial: frequency, 1 Hz to 100 MHz, in equal steps per tenfold'], caption: 'The carriage, or the second support, marks the beam’s length. Drawn length and thickness follow the sliders but not to scale.', alt: 'A beam in a clamp on a workbench. A carriage on rails marks its length and a dial shows its frequency.' },
+      title: 'Why small beams ring fast', idea: 'Frequency and size',
+      ref: 'Sec. 3.3.3, Eqs. 3.131 to 3.133, pp. 120 to 121; coefficients from Table 3.5, p. 122',
+      situation: 'A cantilever 0.5 mm long sits on a chip. A machine part 0.5 m long has the same shape, the same material and the same supports. The book compares their lowest natural frequencies. The 100:1 slenderness and the silicon are added.',
+      predict: { q: 'The small beam is 1000 times shorter and 1000 times thinner. How does its frequency compare?', opts: ['The same, because the shape is the same', '1000 times higher', '1,000,000 times higher'], right: 1, why: ['Shape alone does not fix frequency. Size is still in the formula.', 'Shrinking the length raises frequency by 1000². Shrinking the thickness lowers it by 1000. One factor of 1000 is left.', 'That would hold if only the length shrank. The beam also became 1000 times thinner, which lowers its bending stiffness.'] },
+      controls: { L: 'Length', slender: 'Length ÷ thickness', ends: 'Supports', mat: 'Material (added)' },
+      sym: { L: 'L', slender: 'L/h', ends: '', mat: '' },
+      opts: { ends: { cf: 'Cantilever', cc: 'Clamped at both ends', hh: 'Hinged at both ends' }, mat: { si: 'Silicon', sin: 'Silicon nitride', al: 'Aluminum' } },
+      outs: { f: 'Lowest frequency', T: 'Time for one cycle', h: 'Beam thickness', Om: `Coefficient ${Lo}`, big: 'Same beam, 0.5 m long' },
+      plots: { a: { title: 'Frequency against length', x: 'Length', y: 'Frequency' } },
+      theory: `<p>For a beam with a rectangular section:</p><p class="eq">f = ${fr('Ω²', '2π')} · ${fr('h', '√12 L²')} · √${fr('E', 'ρ')}</p><p>Keep L/h fixed and the formula becomes a constant divided by L. Ten times smaller means ten times higher.</p>`,
+      symbols: [['f', 'natural frequency, Hz'], ['Ω', 'frequency coefficient, set only by the supports'], ['L, h', 'length and thickness, m'], ['E', 'Young’s modulus, the stiffness of the material, Pa'], ['ρ', 'density, kg/m³']],
+      steps: (s, o, m) => [`Thickness: h = L ÷ ${sig(s.slender)} = ${eng(o.h, 'm')}`, `Coefficient for these supports: ${Lo} = ${sig(o.Om, 4)}, so Ω² = ${sig((o.Om * Math.PI) ** 2, 4)}`, `Speed of sound in the material: √(E/ρ) = ${sig(Math.sqrt(m.E / m.rho), 4)} m/s`, `f = ${sig((o.Om * Math.PI) ** 2, 4)} ÷ 2π × ${eng(o.h, 'm')} ÷ (3.464 × (${eng(s.L, 'm')})²) × ${sig(Math.sqrt(m.E / m.rho), 4)} m/s = <b>${eng(o.f, 'Hz')}</b>`, `Against the 0.5 m beam: 0.5 m ÷ ${eng(s.L, 'm')} = ${sig(o.ratio)} times higher`],
+      limits: 'Thin-beam theory. It runs high for stubby beams with L/h below about 10, and it leaves out air, stress and soft anchors. The material is treated as uniform, which starts to fail for beams a few tens of nanometers thick.',
+      check: { q: 'You halve the length of a cantilever but keep the film thickness the same. What happens to its frequency?', opts: ['It doubles', 'It rises four times', 'It rises eight times'], right: 1, why: ['It doubles only if the thickness halves too.', 'With h fixed, f goes as 1/L². This is why designers tune frequency with the mask, not the film.', 'Stiffness rises eight times, but the beam’s mass also halves. Frequency follows the square root of 8 × 2 = 16, which is 4.'] },
+    },
+    support: {
+      fig: { title: 'Beam over a sliding post', keys: ['Beam', 'Dial: from the bare beam up to mode 2'], caption: 'The spring stands on a carriage under the beam. A stiffer spring is drawn with thicker wire and fewer turns. When it is stiff enough, the beam stays still above it.', alt: 'A beam above a coil spring that stands on a sliding carriage. A dial shows how far the frequency has climbed toward the second mode.' },
+      title: 'A post under the beam', idea: 'Mode shapes and node points',
+      ref: 'Sec. 3.3.4, Table 3.5, p. 122; node points in Table 3.4, p. 120; Fig. 3.11, p. 131',
+      situation: 'A beam is clamped at both ends. A spring at mid-span holds it down, like a leftover post or a soft contact. The book tabulates how the lowest frequency climbs as the spring stiffens. Its K = 100 case is the starting point.',
+      predict: { q: 'You keep making the middle spring stiffer. What happens to the lowest frequency?', opts: ['It climbs without limit', 'It climbs, then levels off', 'It does not change'], right: 1, why: ['A stiff enough spring simply stops that point moving. Making it stiffer after that changes nothing.', 'It levels off at the second natural frequency, whose shape already has a still point at mid-span.', 'Mid-span moves the most in the first mode, so a spring there has a strong effect.'] },
+      controls: { K: 'Spring stiffness', at: 'Spring position', ends: 'Supports' }, sym: { K: 'K', at: 'η', ends: '' },
+      opts: { ends: { cc: 'Clamped at both ends', cf: 'Cantilever', hh: 'Hinged at both ends' } },
+      outs: { Om: `Coefficient ${Lo}`, gain: 'Frequency ÷ bare beam', move: 'Movement at the spring', bare: 'Bare beam, mode 1', second: 'Bare beam, mode 2' },
+      plots: { a: { title: 'Shape of the lowest mode', x: 'Position along the beam, η', y: 'Movement (largest = 1)', bare: 'No spring' }, b: { title: 'Lowest frequency against spring position', x: 'Spring position, η', y: Lo, second: 'Mode 2, no spring' } },
+      theory: `<p>A <b>node</b> is a point that stays still in a given mode. A stiff support forces a node where it stands. The lowest mode must then take a shape that is still there.</p><p>The best place for one stiff support is a node of the second mode. It costs that mode nothing, so the lowest frequency climbs all the way up to it.</p>`,
+      symbols: [['η', 'position along the beam, from 0 to 1'], ['K', 'spring stiffness divided by EI/L³, the beam’s own bending stiffness'], [Lo, 'frequency coefficient; frequency goes as its square']],
+      steps: (s, o) => [`Bare beam: ${Lo} = ${sig(o.bare, 4)}`, `With K = ${sig(s.K)} at η = ${s.at.toFixed(2)}: ${Lo} = ${sig(o.Om, 5)}, found numerically`, `Frequency goes as the square: (${sig(o.Om, 5)} ÷ ${sig(o.bare, 5)})² = <b>${sig(o.gain)} times</b> the bare beam`, `Ceiling set by mode 2: (${sig(o.second, 5)} ÷ ${sig(o.bare, 5)})² = ${sig((o.second / o.bare) ** 2)} times`],
+      limits: 'The spring acts at a single point and has no mass. A real post has width and also resists tilting, which raises the frequency further.',
+      check: { q: 'You may put one rigid post under a cantilever. Where does it raise the lowest frequency the most?', opts: ['At the middle, η = 0.5', 'At η = 0.783', 'At the free tip, η = 1'], right: 1, why: ['That gives a coefficient of 1.000. There is a better place.', 'This is the node of the cantilever’s second mode. The coefficient reaches 1.494, up from 0.597.', 'The tip gives 1.250, the value for a beam clamped at one end and hinged at the other. It is not a node of mode 2.'] },
+    },
+    weigh: {
+      fig: { title: 'Beam with a weight on it', keys: ['Beam', 'Dial: frequency drop, 0 to 60%'], caption: 'The weight on the beam has the volume of the added mass, compared with the row of spare weights behind it. The carriage marks where it landed.', alt: 'A cantilever with a round weight standing on it. Spare weights sit in a tray behind, and a dial shows the drop in frequency.' },
+      title: 'Weighing with a cantilever', idea: 'Added mass and equivalent mass',
+      ref: 'Table 3.8, p. 125; Sec. 3.4, Eqs. 3.140 to 3.147 and Table 3.9, pp. 134 to 136',
+      situation: 'A speck of metal lands on the free end of a silicon cantilever. Its mass is one tenth of the beam’s. The book gives the new frequency coefficient as 0.54837, down from 0.5969. The beam’s size (1 µm thick, 20 µm wide) is added.',
+      predict: { q: 'The speck adds 10% to the total mass. How far does the frequency fall?', opts: ['About 1%', 'About 5%', 'About 16%'], right: 2, why: ['The shift is much larger. The speck sits where the beam moves most.', 'That treats the whole beam as if it moved as much as the tip. Most of it barely moves.', 'Seen from the tip, the beam weighs only 0.237 of its true mass, so a 10% speck is a 42% addition.'] },
+      controls: { r: 'Added mass ÷ beam mass', at: 'Landing position', L: 'Beam length (added)' }, sym: { r: 'm<sub>i</sub>', at: 'η', L: 'L' },
+      outs: { f: 'Frequency with the speck', f0: 'Frequency of the bare beam', drop: 'Frequency drop', dm: 'Mass of the speck', perPg: 'Drop per picogram', err: 'Error of the lumped formula' },
+      onlyTip: 'tip only',
+      plots: { a: { title: 'Frequency drop against landing position', x: 'Landing position, η', y: 'Frequency drop, %' }, b: { title: 'Frequency drop against added mass', x: 'Added mass ÷ beam mass', y: 'Frequency drop, %' } },
+      theory: `<p>Replace the beam by one spring and one mass at the tip:</p><p class="eq">f = ${fr('1', '2π')} √${fr('3EI/L³', 'M<sub>i</sub> + 0.237 m<sub>b</sub>')}</p><p>The 0.237 is the book’s fit. It is the share of the beam’s mass that counts at the tip. An added mass matters most where the beam moves most.</p>`,
+      symbols: [['M<sub>i</sub>', 'added mass, kg'], ['m<sub>b</sub>', 'mass of the beam, kg'], ['3EI/L³', 'stiffness of the cantilever at its tip, N/m'], ['m<sub>i</sub>', 'added mass divided by beam mass']],
+      steps: (s, o) => [`Beam mass: ${eng(o.mb * 1e3, 'g')}, so the speck weighs ${eng(o.mb * s.r * 1e3, 'g')}`, `Stiffness at the tip: 3EI/L³ = ${sig(o.k)} N/m`, `Bare beam: ${eng(o.f0, 'Hz', 4)}`, `Full beam model with the speck: ${Lo} = ${sig(o.Om, 5)}, so f = <b>${eng(o.f, 'Hz', 4)}</b>`, s.at > 0.999 ? `Lumped formula: ${eng(o.fl, 'Hz', 4)}, off by ${pct(o.err, 2)}` : 'The lumped formula above has its mass at the tip, so it is not used for this landing position'],
+      limits: 'The speck is a point: it adds mass but no stiffness and no resistance to rotation. The book quotes less than 0.02% error for the lumped formula only when the added mass is more than half the beam’s. For tiny masses it runs about 1.2% high, so it is not good enough to weigh a small speck by itself.',
+      check: { q: 'You see a 2% drop in the lowest frequency. Can you state the speck’s mass?', opts: ['Yes, from the drop alone', 'Only if you also know where it landed', 'No, frequency does not depend on mass'], right: 1, why: ['A speck of 1% at the tip and one of about 9% at mid-length give nearly the same drop.', 'One number cannot fix two unknowns. A second mode’s shift can supply the missing information.', 'It does. Mass is under the square root in the formula.'] },
+    },
+    stress: {
+      fig: { title: 'Beam in a stretching frame', keys: ['Beam', 'Dial: frequency ÷ stress-free, 0.1 to 10'], caption: 'The right jaw slides out to stretch the film and in to squeeze it. The jaw’s travel is enlarged. Past the buckling strain the beam bows and stops ringing.', alt: 'A beam held between a fixed clamp and a clamp on a slide with a spring and a hand wheel. A dial shows the frequency compared with a stress-free beam.' },
+      title: 'Tuning by film stress', idea: 'Axial tension and buckling',
+      ref: 'Sec. 4.3.1, p. 240; Sec. 4.3.2, Eqs. 4.76 to 4.84 and Fig. 4.6, pp. 240 to 242',
+      situation: 'Deposited films often come out stretched or squeezed. A released beam that is clamped at both ends keeps that strain. The book takes 0.1% stretch in a beam 100 times longer than it is thick. The silicon nitride and the 100 µm length are added.',
+      predict: { q: 'The film is stretched by only 0.1%. What does that do to the beam’s lowest frequency?', opts: ['Hardly anything', 'Raises it by about 10%', 'Nearly doubles it'], right: 2, why: ['The strain is small, but a thin beam bends so easily that tension takes over.', 'The effect is much larger, because it is multiplied by the slenderness squared.', 'The tension number S reaches 120 and the frequency rises 1.95 times.'] },
+      controls: { e: 'Film strain (+ is stretch)', slender: 'Length ÷ thickness' }, sym: { e: 'ε', slender: 'L/h' },
+      outs: { S: 'Tension number S', f: 'Lowest frequency', rel: 'Frequency ÷ stress-free beam', sigma: 'Film stress', crit: 'Strain at buckling' },
+      buckled: 'buckled',
+      plots: { a: { title: 'Frequency against film strain', x: 'Film strain, %', y: 'Frequency ÷ stress-free beam', crit: 'Buckles' } },
+      theory: `<p>Tension pulls the bent beam straight, like a guitar string. Compression pushes it further out. The effect is measured by one number:</p><p class="eq">S = 12 ε (L/h)²</p><p>At S = −39.478, which is −4π², compression cancels the bending stiffness. The frequency reaches zero and the beam buckles.</p>`,
+      symbols: [['S', 'axial force compared with bending stiffness'], ['ε', 'strain: change in length divided by length'], ['L/h', 'length divided by thickness']],
+      steps: (s, o) => [`S = 12 × ${sig(s.e / 100, 3)} × ${sig(s.slender)}² = <b>${sig(o.S)}</b>`, `Film stress: E × ε = 250 GPa × ${sig(s.e / 100, 3)} = ${eng(o.sigma, 'Pa')}`, `Buckling strain: −39.478 ÷ (12 × ${sig(s.slender)}²) = ${sig(o.crit * 100, 3)}%`, o.buckled ? 'The compression is past the buckling strain. The straight beam is no longer stable and has no natural frequency.' : `Beam equation with this S: ${Lo} = ${sig(o.Om, 4)}, so f = <b>${eng(o.f, 'Hz')}</b>, or ${sig(o.f / o.f0)} times the stress-free value`],
+      limits: 'The beam is straight and its anchors do not move. After buckling, a real beam settles into a bowed shape and rings about that new position. This model does not follow it there.',
+      check: { q: 'Two nitride beams share the same strain. Beam B is twice as slender. How does its tension number compare?', opts: ['The same', 'Twice as large', 'Four times as large'], right: 2, why: ['S depends on the shape as well as the strain.', 'Slenderness enters as a square.', 'S goes as (L/h)². Long thin beams feel film stress most, and they buckle first too.'] },
+    },
+    plate: {
+      fig: { title: 'Drum in a clamping ring', keys: ['Edge of the plate', 'Dial: frequency, 10 kHz to 1 GHz'], caption: 'Twelve bolts hold a clamped edge. A hinged edge rests on a thin rim with no bolts. The box drives the plate in the chosen mode. Still lines and circles stay level.', alt: 'A round plate on a drum with a bolted ring. Its surface moves in the chosen vibration mode and a dial shows the frequency.' },
+      title: 'A round drum and its modes', idea: 'Plates',
+      ref: 'Sec. 6.4.3, Figs. 6.2 and 6.3, pp. 363 to 364; time scale from Eq. 6.37, p. 352',
+      situation: 'A round plate covers a cavity, as in a pressure sensor or a micromachined ultrasound source. The book lists the frequency coefficients Ω² for clamped and hinged edges. The first is 10.216. The size (100 µm radius, 2 µm thick) and the silicon are added.',
+      predict: { q: 'You halve the plate’s radius and keep its thickness. What happens to the frequency?', opts: ['It doubles', 'It rises four times', 'It halves'], right: 1, why: ['Radius enters as a square, as length does for a beam of fixed thickness.', 'f goes as h/a². Radius is set by the etch, so a small etch error moves the frequency twice as much.', 'Smaller plates are stiffer and lighter, so the frequency goes up.'] },
+      controls: { a: 'Radius (added)', h: 'Thickness (added)', edge: 'Edge', mode: 'Mode' }, sym: { a: 'a', h: 'h', edge: '', mode: 'n, m' },
+      opts: { edge: { clamped: 'Clamped', hinged: 'Hinged' }, mode: { '01': '0 lines, mode 1', '11': '1 line, mode 1', '21': '2 lines, mode 1', '02': '0 lines, mode 2', '12': '1 line, mode 2' } },
+      outs: { f: 'Frequency of this mode', O2: 'Coefficient Ω²', ratio: 'Ratio to the lowest mode', nodes: 'Still circles inside the edge', lines: 'Still lines across the plate', thin: 'Thickness ÷ radius' },
+      none: 'none', at: 'at r/a =',
+      plots: { a: { title: 'Movement from center to edge', x: 'Distance from center, r/a', y: 'Movement (largest = 1)' } },
+      theory: `<p class="eq">f = ${fr('Ω²', '2π')} · ${fr('h', 'a²')} · √${fr('E', '12 (1 − ν²) ρ')}</p><p>Each mode is named by two counts: still lines across the plate (n) and position in the family (m). Unlike a string’s overtones, the ratios are not whole numbers.</p>`,
+      symbols: [['a, h', 'radius and thickness, m'], ['ν', 'Poisson’s ratio, taken as 0.3 as in the book’s Fig. 6.4'], ['Ω²', 'coefficient set by the edge and the mode']],
+      steps: (s, o) => [`Coefficient from the ${s.edge} edge condition: Ω² = ${sig(o.O2, 5)}`, `h/a² = ${eng(s.h, 'm')} ÷ (${eng(s.a, 'm')})² = ${sig(s.h / s.a ** 2)} per meter`, `√(E ÷ (12 × 0.91 × ρ)) = ${sig(Math.sqrt(169e9 / (12 * 0.91 * 2330)), 4)} m/s`, `f = ${sig(o.O2, 5)} ÷ 2π × ${sig(s.h / s.a ** 2)} × ${sig(Math.sqrt(169e9 / (12 * 0.91 * 2330)), 4)} = <b>${eng(o.f, 'Hz')}</b>`, `Against the lowest mode with this edge: ${sig(o.ratio)} times`],
+      limits: 'Thin-plate theory with no stress, no air and an equal stiffness in every direction, which silicon only approximates.',
+      thick: 'This plate is thicker than a tenth of its radius. Thin-plate theory now overstates the frequency.',
+      check: { q: 'Your etched plate measures 20% below the clamped value. Its size and film are correct. What is a likely cause?', opts: ['The edge can tilt a little, so it is between clamped and hinged', 'The plate is ringing in a higher mode', 'The film is in tension'], right: 0, why: ['A hinged edge gives 4.935 against 10.216, about half. A slightly soft anchor lands in between.', 'Higher modes sit above the lowest one, not below.', 'Tension raises the frequency, as in the last problem.'] },
+    },
+    quality: {
+      fig: { title: 'Driven mass on a spring', keys: ['Mass', 'Dial: motion ÷ static push, 0.1 to 60'], caption: 'The plunger on the left shows the push and the block on the right shows the answer. Compare the two pointers on the scale to see the lag. A wider damper means more damping. Large motions are compressed to fit.', alt: 'A plunger on the left moves up and down. On the right a block on a spring and a damper follows it with a delay, beside a height scale.' },
+      title: 'How sharp is the peak?', idea: 'Damping and Q',
+      ref: 'Sec. 2.2.2, Eqs. 2.20 to 2.29 and Fig. 2.2, pp. 11 to 13',
+      situation: 'A mass on a spring is pushed at a steady rhythm. The book plots its response for damping factors of 0.05, 0.1 and 0.25. Start at 0.05, driven exactly at the natural frequency.',
+      predict: { q: 'You cut the damping in half. What happens at resonance?', opts: ['The peak is twice as high', 'The peak moves to twice the frequency', 'Nothing far from resonance or at it'], right: 0, why: ['At resonance only damping holds the mass back, so half the damping gives twice the motion.', 'Damping hardly moves a sharp peak. Mass and stiffness set its place.', 'Far from resonance that is nearly true. At resonance damping is all that matters.'] },
+      controls: { zeta: 'Damping factor', Om: 'Drive ÷ natural frequency' }, sym: { zeta: 'ζ', Om: 'Ω' },
+      outs: { H: 'Motion ÷ static push', phase: 'Lag behind the push', Q: 'Quality factor Q', Bw: 'Half-power bandwidth', Qa: 'Quick estimate 1/(2ζ)', region: 'What limits the motion' },
+      regions: { k: 'stiffness', c: 'damping', m: 'mass' }, noBand: 'no lower edge',
+      plots: { a: { title: 'Response against drive frequency', x: 'Drive ÷ natural frequency, Ω', y: 'Motion ÷ static push' }, b: { title: 'Lag against drive frequency', x: 'Drive ÷ natural frequency, Ω', y: 'Lag, degrees' } },
+      theory: `<p class="eq">H = ${fr('1', '√[(1 − Ω²)² + (2ζΩ)²]')} &nbsp; Q = ${fr('Ω<sub>c</sub>', 'bandwidth')} ≈ ${fr('1', '2ζ')}</p><p>Below resonance the spring limits the motion. At resonance the damper does. Above it the mass does.</p>`,
+      symbols: [['ζ', 'damping factor; 1 means no overshoot'], ['Ω', 'drive frequency divided by natural frequency'], ['H', 'motion divided by the motion a steady push would give'], ['Q', 'center frequency Ω<sub>c</sub> divided by the width at 0.707 of the peak']],
+      steps: (s, o) => [`1 − Ω² = 1 − ${sig(s.Om)}² = ${sig(1 - s.Om ** 2)}`, `2ζΩ = 2 × ${sig(s.zeta)} × ${sig(s.Om)} = ${sig(2 * s.zeta * s.Om)}`, `H = 1 ÷ √(${sig(1 - s.Om ** 2)}² + ${sig(2 * s.zeta * s.Om)}²) = <b>${sig(o.H)}</b>`, Number.isFinite(o.Q) ? `Band edges at ${sig(o.lo, 4)} and ${sig(o.up, 4)}, so Q = √(${sig(o.lo, 4)} × ${sig(o.up, 4)}) ÷ ${sig(o.Bw)} = <b>${sig(o.Q)}</b>` : 'The curve never falls to 0.707 of its peak on the low side, so Q has no value here', `Quick estimate: 1 ÷ (2 × ${sig(s.zeta)}) = ${sig(o.Qa)}`],
+      limits: 'The spring and damper are linear and the push has been running long enough to settle. The book says the quick estimate is within 3% below ζ = 0.1. The same equations give 3.1% at 0.1. Above ζ ≈ 0.38 there is no lower band edge.',
+      check: { q: 'You want a sensor that responds evenly over a range of frequencies. Where should its natural frequency be?', opts: ['Right in the range, for the most motion', 'Well above the range', 'Well below the range'], right: 1, why: ['The response there changes steeply with frequency, so it is not even.', 'Then the drive stays in the stiffness-limited region, where H stays close to 1. The book points to it for sensors.', 'Then the mass limits the motion and the response falls as frequency rises. That region is used to isolate from vibration.'] },
+    },
+    squeeze: {
+      fig: { title: 'Plate over a narrow gap', keys: ['Moving plate', 'Dial: Q, 5 to 200,000, in equal steps per tenfold'], caption: 'Dots show the air. More dots mean higher pressure. They travel far when the air flows out and takes energy, and barely move when it is trapped and acts as a spring.', alt: 'A square plate on four corner springs above a fixed block. Dots at the open sides show air moving in and out of the gap.' },
+      title: 'Air trapped in the gap', idea: 'Squeeze-film damping',
+      ref: 'Sec. 2.3.2, Eqs. 2.48 to 2.59 and Fig. 2.4, pp. 17 to 20; Sec. 2.3.4, Eq. 2.70 and Fig. 2.6, pp. 22 to 23',
+      situation: 'A square plate moves up and down just above a fixed surface and has to push the air out sideways. The book’s worst case is a squeeze number of 21.63 with an air-to-spring ratio of 0.1, where Q is 27.9. The 1 mm plate, 200 kN/m spring and 42.3 kHz frequency are added so that a 5 µm gap in normal air gives exactly those two numbers.',
+      predict: { q: 'You pump the pressure down from 100 kPa to 1 kPa. What happens to Q?', opts: ['It drops, because the plate loses its cushion', 'It stays the same, because viscosity does not depend on pressure', 'It rises more than a hundred times'], right: 2, why: ['The cushion is what takes the energy. Less air means less loss.', 'That is true in open air. In a narrow gap the molecules meet the walls more often than each other, so the effective viscosity falls. The air force falls with pressure too.', 'Q goes from 28 to about 4800. This is why many resonators are sealed in a vacuum.'] },
+      controls: { gap: 'Air gap', P: 'Air pressure', side: 'Plate side (added)' }, sym: { gap: 'h<sub>o</sub>', P: 'P<sub>a</sub>', side: 'L' },
+      outs: { Q: 'Quality factor Q', f: 'Resonant frequency', sn: 'Squeeze number σ', rk: 'Air-to-spring ratio r', Kn: 'Knudsen number', regime: 'Air acts mostly as a' },
+      regimes: { damper: 'damper', spring: 'spring', both: 'damper and spring equally' },
+      plots: { a: { title: 'Response of the plate', x: 'Drive ÷ natural frequency, Ω', y: 'Motion amplification' }, b: { title: 'The two forces from the air', x: 'Squeeze number at resonance', y: 'Force ÷ (P<sub>a</sub>A/h<sub>o</sub>)', k: 'Spring part', d: 'Damper part' } },
+      theory: `<p class="eq">σ = ${fr('12 μ ω L²', 'P<sub>a</sub> h<sub>o</sub>²')} &nbsp; r = ${fr('P<sub>a</sub> A', 'k h<sub>o</sub>')}</p><p>At a low squeeze number the air has time to flow out, and the flow takes energy. At a high one it is trapped and springs back. The loss peaks where the two parts are equal: σ = 21.63 for a square plate.</p><p>The ratio r says how much the air matters next to the spring.</p>`,
+      symbols: [['σ', 'squeeze number: how little time the air has to escape'], ['μ', 'viscosity of air, lowered when the gap is close to the mean free path, Pa·s'], ['ω', 'angular frequency, rad/s'], ['A, L', 'area and side of the plate'], ['k', 'stiffness of the spring, N/m'], ['Knudsen number', 'mean free path of the air molecules divided by the gap']],
+      steps: (s, o) => [`Mean free path ÷ gap: Kn = ${sig(o.Kn)}, so the effective viscosity is ${pct(o.muRatio)} of normal`, `Squeeze number at the natural frequency: σ = <b>${sig(o.sn)}</b>`, `Air-to-spring ratio: r = ${sig(o.rk)}`, `At resonance the spring part is ${sig(o.Sk)} and the damper part ${sig(o.Sd)} (times P<sub>a</sub>A/h<sub>o</sub>)`, `Peak at Ω = ${sig(o.Opk, 4)}, so f = ${eng(o.f, 'Hz')}; its width gives Q = <b>${sig(o.Q)}</b>`],
+      limits: 'Motion is small next to the gap, the plate is solid with no holes, all four sides are open, and air is the only loss. Real parts also lose energy in the anchors and in the material, so very high values of Q will not be reached. The viscosity correction holds up to a Knudsen number of 10.',
+      check: { q: 'A solid plate has too much squeeze-film damping, but the gap cannot change. Which layout change helps most?', opts: ['Etch a grid of holes through the plate', 'Make the plate thicker', 'Make the plate wider'], right: 0, why: ['Each hole lets nearby air escape, so the path L in the squeeze number shrinks from the plate’s width to the hole spacing.', 'Thickness does not change how the air escapes.', 'Air would have further to travel. A larger area also gives a larger r.'] },
+    },
+    electro: {
+      fig: { title: 'Plate pulled by a voltage', keys: ['Moving plate', 'Dial: frequency ÷ frequency at 0 V'], caption: 'The plate hangs on two springs above the electrode. The knob on the supply follows the voltage. At pull-in the plate drops onto the electrode and stops ringing.', alt: 'A plate hanging from a crossbar on two springs above a fixed electrode, wired to a supply box with a knob.' },
+      title: 'Tuning with a voltage', idea: 'Electrostatic softening',
+      ref: 'Sec. 2.5.2, Eqs. 2.90 to 2.115, pp. 31 to 38; step response in Fig. 2.14, p. 36',
+      situation: 'A plate hangs on a spring above a fixed electrode. A voltage pulls it down. The book uses a dimensionless load e²V² and shows a plate with damping 0.15 that only just survives a load of 0.13855 applied all at once. The device here (200 µm square, 5 N/m, 2 µm gap) is added, and 5.59 V gives a load of 0.1383.',
+      predict: { q: 'You raise the voltage slowly. What happens to the natural frequency?', opts: ['It rises, because the plate is pulled tight', 'It falls', 'It stays the same, because mass and spring have not changed'], right: 1, why: ['Nothing is stretched here. The pull grows as the plate gets closer, which works against the spring.', 'The electric pull acts like a negative spring. At the pull-in voltage the total stiffness reaches zero.', 'The spring has not changed, but the electric force changes with position, and that acts as a stiffness.'] },
+      controls: { V: 'Voltage', gap: 'Gap with no voltage', zeta: 'Damping factor' }, sym: { V: 'V', gap: 'd', zeta: 'ζ' },
+      outs: { On: 'Frequency ÷ frequency at 0 V', w: 'Rest position, share of the gap', wmax: 'Largest swing if switched on at once', Vs: 'Pull-in voltage, raised slowly', Vd: 'Pull-in voltage, switched on at once', g: 'Load e²V²' },
+      stuck: 'pulled in', hit: 'touches the electrode',
+      plots: { a: { title: 'After the voltage is switched on at once', x: 'Time (radians of free vibration)', y: 'Position, share of the gap', rest: 'Rest position' }, b: { title: 'Frequency against voltage', x: 'Voltage, V', y: 'Frequency ÷ frequency at 0 V' } },
+      theory: `<p class="eq">Ω = √(1 − ${fr('2e²V²', '(1 − w)³')}) &nbsp; e² = ${fr('ε<sub>o</sub>A', '2kd³')}</p><p>Raised slowly, the voltage can reach a load of 4/27, with the plate one third of the way across. Switched on at once, the plate overshoots. With no damping the limit is then only 91.9% of the slow one.</p>`,
+      symbols: [['w', 'rest position as a share of the gap'], ['V', 'voltage'], ['ε<sub>o</sub>', 'permittivity of free space, 8.854 × 10<sup>−12</sup> F/m'], ['A, d, k', 'plate area, gap and spring stiffness'], ['Ω', 'natural frequency divided by its value at 0 V']],
+      steps: (s, o) => [`Load: e²V² = <b>${sig(o.g, 4)}</b> (the slow limit is 4/27 = 0.1481)`, o.stuck ? 'The load is past the limit, so there is no rest position. The plate snaps to the electrode.' : `Rest position from w(1 − w)² = ${sig(o.g, 4)}: w = ${sig(o.w)}`, o.stuck ? `Slow pull-in is at ${sig(o.Vs)} V for this gap` : `Stiffness left: 1 − 2 × ${sig(o.g, 4)} ÷ (1 − ${sig(o.w)})³ = ${sig(o.keff)}`, o.stuck ? 'Lower the voltage or widen the gap' : `Frequency: √${sig(o.keff)} = <b>${sig(o.On)}</b> of its value at 0 V`, `Limits: ${sig(o.Vs, 4)} V raised slowly, ${sig(o.Vd, 4)} V switched on at once with ζ = ${sig(s.zeta)}`],
+      limits: 'The plate stays flat and parallel, and the field at its edges is ignored. The book shows on pp. 247 to 250 that edge fields and stretching both change these numbers for a beam. The damping does not change with the gap here, although squeezed air would.',
+      check: { q: 'A lightly damped switch pulls in at 10 V when the voltage is raised slowly. Can you safely switch on 9.5 V in one step?', opts: ['Yes, 9.5 V is below 10 V', 'No, it can overshoot and touch', 'Yes, a sudden voltage gives the plate less time to move'], right: 1, why: ['That limit is for a slow rise. A sudden step makes the plate swing past its rest position.', 'With almost no damping the step limit is about 9.2 V. More damping brings it closer to 10 V.', 'The plate gains speed and overshoots, which takes it closer to the electrode.'] },
+    },
+    filter: {
+      fig: { title: 'Two masses and a weak spring', keys: ['Second mass, the output', 'Dial: ripple, 0 to 20 dB'], caption: 'Each mass has a comb behind it. The motion shown is free motion after pulling the first mass: it passes to the second and back, faster when the coupling spring is stronger.', alt: 'Two blocks on rails joined by a thin spring, each tied to an end post by a stronger spring, with comb fingers behind them.' },
+      title: 'Two resonators make a filter', idea: 'Coupled resonators',
+      ref: 'Sec. 2.7.4, Eqs. 2.240 and 2.241 and Fig. 2.34, pp. 71 to 72',
+      situation: 'Two identical resonators are joined by a weak spring. A comb drive shakes the first and a second comb reads the other. The book couples them with 0.6% of the main spring’s stiffness at a damping factor of 0.0015, and finds a pass band with 1.94 dB of ripple. The 1 MHz center is added.',
+      predict: { q: 'You make the coupling spring stronger. What happens to the pass band?', opts: ['It gets wider, with a deeper dip in the middle', 'It gets narrower', 'It moves up without changing shape'], right: 0, why: ['The two natural frequencies move apart, which widens the band and leaves a gap between them.', 'A weaker spring narrows it. A stronger one pushes the two peaks apart.', 'Only the upper peak moves. In the lower mode the coupling spring is never stretched.'] },
+      controls: { k21: 'Coupling ÷ main spring', zeta: 'Damping factor' }, sym: { k21: 'k<sub>21</sub>', zeta: 'ζ' },
+      outs: { ripple: 'Ripple in the band', Bw: 'Bandwidth (−3 dB)', f1: 'Moving together', f2: 'Moving opposite ways', Hm: 'Peak output ÷ static push' },
+      merged: 'none, one peak', split: 'band splits in two', 
+      plots: { a: { title: 'Output of the second resonator', x: 'Frequency, MHz', y: 'Output, dB below its peak' } },
+      theory: `<p class="eq">f<sub>together</sub> = f<sub>n</sub> &nbsp; f<sub>opposite</sub> = f<sub>n</sub> √(1 + 2k<sub>21</sub>)</p><p>When the two masses move together, the coupling spring keeps its length and adds nothing. When they move opposite ways, it is worked twice. Enough damping blurs the two peaks into one flat-topped band.</p>`,
+      symbols: [['k<sub>21</sub>', 'coupling stiffness divided by main stiffness'], ['f<sub>n</sub>', 'frequency of one resonator by itself'], ['ripple', 'depth of the dip between the peaks, in decibels; 3 dB is half the power']],
+      steps: (s, o) => ['Together: 1.00000 MHz, the frequency of one resonator by itself', `Opposite: 1 MHz × √(1 + 2 × ${sig(s.k21)}) = <b>${(o.f2 / 1e6).toFixed(5)} MHz</b>`, `Split: ${eng(o.f2 - o.f1, 'Hz')}. Width of one resonator’s peak: 2ζ × 1 MHz = ${eng(2 * s.zeta * 1e6, 'Hz')}`, o.humps === 2 ? `The dip is <b>${sig(o.ripple, 4)} dB</b> below the peaks. That is the ripple` : 'The peaks are wider than half the split, so they have merged', o.split ? 'The dip is deeper than 3 dB, so this is no longer one pass band' : `The band is ${eng(o.BwHz, 'Hz')} wide at −3 dB`],
+      limits: 'The two resonators are exactly equal and the coupling spring has no mass and no loss. In practice small etch differences between the two can spoil the band.',
+      check: { q: 'A filter’s band has too much ripple. The width must stay about the same. What can you do?', opts: ['Add a little damping', 'Strengthen the coupling spring', 'Reduce the damping'], right: 0, why: ['Broader peaks fill the dip. The price is a lower output, so more signal is lost.', 'That moves the peaks further apart, which deepens the dip and widens the band.', 'Sharper peaks leave a deeper dip.'] },
+    },
+    harvest: {
+      fig: { title: 'Piezoelectric block on a shaker', keys: ['Piezoelectric block', 'Dial: power, 10 nW to 1 mW, in equal steps per tenfold'], caption: 'The shaker moves the base and the mass squeezes the block. Two wires lead to the load box, whose knob follows the load resistor. The lamp brightens with the power.', alt: 'A stack of discs with a mass on top, standing on a shaker. Wires lead to a box with a knob and a small lamp.' },
+      title: 'Power from vibration', idea: 'Piezoelectric harvester',
+      ref: 'Sec. 2.6.2 and 2.6.3, Eqs. 2.147 to 2.167 and Fig. 2.20, pp. 47 to 51; material values in Table 2.1, p. 44',
+      situation: 'A mass sits on a piezoelectric block that is shaken at its base. The voltage drives a load resistor. The book uses a coupling coefficient of 0.75 and a damping factor of 0.03, and estimates a best power number of 2.08. The 1 g mass, 200 Hz frequency, 10 nF block and shaking at 1 g are added.',
+      predict: { q: 'You shake at 200 Hz and replace the best load resistor with one ten times larger. What happens to the power?', opts: ['It rises, because the voltage is higher', 'It falls to about a third', 'It stays the same'], right: 1, why: ['The voltage does go up, but the current falls faster.', 'Power needs both voltage and current. The best load sits between a short circuit and an open one.', 'The load also changes how hard the block pulls back on the mass, so the power changes.'] },
+      controls: { Om: 'Shaking ÷ short-circuit frequency', R: 'Load resistor', zeta: 'Damping factor', k33: 'Coupling coefficient' }, sym: { Om: 'Ω', R: 'R<sub>L</sub>', zeta: 'ζ', k33: 'k<sub>33</sub>' },
+      outs: { W: 'Power into the load', p: 'Power number', match: 'Share of the best at this frequency', Rb: 'Best load at this frequency', V: 'Peak voltage', Oc: 'Open-circuit peak at Ω' },
+      plots: { a: { title: 'Power against shaking frequency', x: 'Shaking ÷ short-circuit frequency, Ω', y: 'Power number', best: 'Best load at every frequency', now: 'This load' } },
+      theory: `<p>A block with its terminals joined is softer than one with them open. That gives two best frequencies:</p><p class="eq">Ω<sub>short</sub> = 1 &nbsp; Ω<sub>open</sub> = ${fr('1', '√(1 − k<sub>33</sub>²)')}</p><p>Near the first the best load is small. Near the second it is large. Both give almost the same power number:</p><p class="eq">p ≈ ${fr('1', '16 ζ')}</p>`,
+      symbols: [['k<sub>33</sub>', 'coupling coefficient: how well the block turns strain into charge'], ['Ω', 'shaking frequency divided by the short-circuit natural frequency'], ['ζ', 'mechanical damping factor'], ['p', 'power divided by g²m/ω, for shaking at 1 g; here the divisor is 76.6 µW']],
+      steps: (s, o) => [`Coupling: k<sub>e</sub> = k<sub>33</sub> ÷ √(1 − k<sub>33</sub>²) = ${sig(o.ke, 4)}`, `Load compared with the block: r = 2π × 200 Hz × 10 nF × ${eng(s.R, 'Ω')} = ${sig(o.r)}`, `Power number at Ω = ${sig(s.Om)}: p = <b>${sig(o.p)}</b>`, `Power: ${sig(o.p)} × ${eng(o.Pref, 'W')} = <b>${eng(o.W, 'W')}</b>`, `Best load here is ${eng(o.Rb, 'Ω')}, giving ${eng(o.Wb, 'W')}`, `Quick estimate of the best peak: 1 ÷ (16 × ${sig(s.zeta)}) = ${sig(o.lim)}`],
+      limits: 'The block is linear and has no electrical loss, and its supporting spring is much softer than the block. The estimate 1/(16ζ) always runs high. The book gives an error above 22% for ζ = 0.1 with k<sub>33</sub> = 0.40. A small circuit to turn the output into steady voltage would also take a share.',
+      check: { q: 'The machine you mount it on vibrates at a frequency that wanders. Which harvester is the safer choice?', opts: ['The one with the least damping, for the highest peak', 'One with more damping and a wider peak', 'It makes no difference'], right: 1, why: ['A sharp peak gives almost nothing once the vibration drifts off it.', 'It gives up peak power for a broad response, so the output stays useful as the frequency moves.', 'Peak height and width trade against each other through the damping.'] },
+    },
+  },
+};
+
+return { T };
+})();
+const m_figs = (() => {
+// The ten machines. Each figure is { pose, scene, live }:
+//   pose(state, out)  numbers the drawing depends on; the page eases them, so parts glide to new settings
+//   scene(p)          { back, front }: everything that does not vibrate
+//   live(p, t)        the vibrating parts at phase t (radians), drawn between back and front
+// Built with the drawing kit in kit/ (Anatomy, MIT licence). Sizes are drawing units, not device sizes.
+const k = m_kit_iso_kit;
+const M = m_model;
+
+const WIDTH = 600;
+const HEIGHT = 372;
+const PLATE = { x: -132, y: -62, w: 264, d: 124, r: 8 };
+const P = k.fitProjection([...k.boxCorners(PLATE, -17, 0), [-108, 0, 92], [60, 0, 100]], WIDTH, HEIGHT, { pad: 20, azimuth: 54 });
+const S = (paths, style) => k.solidSvg(paths, style), L = (d, style) => k.lineSvg(d, style), D = (pts, style) => k.dotsSvg(pts, style);
+const at = p => k.iso(p, P);
+const box = (x, y, w, d, z, h, style = { tone: 'mid' }, r = 1.5, bevel = 0.4) => S(k.slabOf({ x, y, w, d, r }, z, h, P, 4, bevel), style);
+const cyl = (x, y, r, z, h, style = { tone: 'mid' }, bevel = 0) => S(k.cylinder(x, y, r, z, h, P, r > 14 ? 60 : 28, bevel), style);
+const dots = (pts, size = 0.5, tone = 'mid') => D(pts.map(at), { size, tone });
+const sorted = pts => [...pts].sort((a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lg = (v, a, b) => clamp(Math.log(v / a) / Math.log(b / a), 0, 1);
+
+// ---------- shared parts ----------
+function thumb(x, y, z, r = 3, h = 4) {
+  return cyl(x, y, r - 1.2, z, 1.6, { tone: 'mid', crease: 'none' }) + cyl(x, y, r, z + 1.6, h) + L(k.knurl(x, y, r, z + 1.6, z + 1.6 + h, 20, P), { tone: 'lo' }) + L(k.lineOnTop([x - r, y], [x + r, y], z + 1.6 + h, P), { tone: 'lo' });
+}
+const bench = (() => {
+  const o = [`<path class="iso-halo" d="${k.haloOf(PLATE, -17, 12, P)}"/>`];
+  for (const [x, y] of sorted(k.corners(PLATE, 20))) o.push(cyl(x, y, 7, -17, 1.6, { tone: 'lo' }), cyl(x, y, 5.4, -15.4, 3.4));
+  o.push(S(k.slabOf(PLATE, -12, 12, P, 8, 1.6), { tone: 'mid', inner: L(k.sideSeam(PLATE, -7, P, 8), { tone: 'faint' }) }));
+  o.push(L(k.planOutline(k.insetPlan(PLATE, 5), 0, P), { tone: 'lo' }));
+  const sc = k.corners(PLATE, 11);
+  o.push(L(sc.map(([x, y]) => k.ring(x, y, 2.2, 0, P, 16)).join(''), { tone: 'lo' }), dots(sc.map(([x, y]) => [x, y, 0])));
+  const strip = { x: -114, y: 45, w: 172, d: 7, r: 1 };
+  o.push(S(k.slabOf(strip, 0, 0.8, P, 3), { tone: 'lo', crease: 'none' }));
+  const t = k.topTicks(-110, 54, 4, 5, 45, 0.8, [2.2, 4], P);
+  o.push(L(t.minor, { tone: 'lo' }), L(t.major, { tone: 'mid' }));
+  const lab = { x: 72, y: 42, w: 40, d: 12, r: 1.5 };
+  o.push(S(k.slabOf(lab, 0, 0.8, P, 4), { tone: 'lo' }), L(k.planOutline(k.insetPlan(lab, 1.6), 0.8, P), { tone: 'faint' }));
+  o.push([[46, 0, 26], [49, 0, 18]].map(([y, a, w]) => L(k.lineOnTop([79, y], [79 + w, y], 0.8, P), { tone: 'lo', free: true })).join(''), dots([[75.4, 48, 0.8], [108.6, 48, 0.8]], 0.45));
+  return o.join('');
+})();
+
+// Dial on a stand. now and book run from 0 to 1 over 300 degrees; the thin hand keeps the book's reading.
+function dial(now, book, x = 98, y = -30) {
+  const z = 34, R = 25, h = 9, top = z + h, a0 = -150 * Math.PI / 180, span = 300 * Math.PI / 180;
+  const o = [cyl(x, y, 13, 0, 3), dots([0, 1, 2, 3, 4, 5].map(i => [x + 10 * Math.cos(i * 1.047), y + 10 * Math.sin(i * 1.047), 3]), 0.5), cyl(x, y, 6, 3, 3), cyl(x, y, 4.4, 6, z - 12, { tone: 'mid', crease: 'none' }), L(k.sideArc(x, y, 4.4, 14, P, 16) + k.sideArc(x, y, 4.4, 20, P, 16), { tone: 'faint' }), cyl(x, y, 8, z - 6, 6)];
+  o.push(S(k.cylinder(x, y, R, z, h, P, 72, 0.8), { tone: 'hi', crease: 'lo' }), L(k.knurl(x, y, R, top - 3.4, top, 90, P, 0.3), { tone: 'lo' }), L(k.sideArc(x, y, R, top - 3.4, P, 44), { tone: 'faint' }), L(k.ring(x, y, R - 2.4, top, P, 64), { tone: 'lo' }));
+  const t = k.radialTicks(x, y, R - 3.2, 30, 5, top, [1.8, 3.4], P, a0, span * 30 / 30);
+  o.push(L(t.minor, { tone: 'lo' }), L(t.major, { tone: 'mid' }));
+  const hand = (v, tail, len) => { const a = a0 + span * clamp(v, 0, 1); return k.lineOnTop([x - Math.sin(a) * tail, y + Math.cos(a) * tail], [x + Math.sin(a) * len, y - Math.cos(a) * len], top + 0.2, P); };
+  o.push(`<path class="iso-line" data-tone="mid" data-free d="${hand(book, 0, R - 8)}"/>`, `<path class="iso-line" data-tone="lit" data-free d="${hand(now, 5, R - 5.4)}" style="stroke-width:1.6"/>`, cyl(x, y, 2, top, 1.4, { tone: 'hi' }));
+  return o.join('');
+}
+
+const LANE = 6, BW = 24, BZ = 46; // beam lane: far edge y, width, height above the bench
+// Clamp tower with its jaw line at beam height
+function tower(x, w = 26, z = BZ, h = 3) {
+  const y = LANE - 6, d = BW + 12, base = { x: x - 3, y: y - 3, w: w + 6, d: d + 6, r: 2 };
+  const bolts = k.corners(base, 3);
+  return S(k.slabOf(base, 0, 5, P, 4, 0.5), { tone: 'mid' }) + dots(bolts.map(([a, b]) => [a, b, 5]), 0.5)
+    + S(k.slabOf({ x, y, w, d, r: 1.5 }, 5, z - 5, P, 4, 0.4), { tone: 'mid', inner: L(k.sideSeam({ x, y, w, d, r: 1.5 }, 16, P, 4) + k.sideSeam({ x, y, w, d, r: 1.5 }, z - 8, P, 4), { tone: 'faint' }) })
+    + S(k.slabOf({ x: x + 0.6, y: y + 0.6, w: w - 1.2, d: d - 1.2, r: 1 }, z, h, P, 4), { tone: 'lo' })
+    + S(k.slabOf({ x, y, w, d, r: 1.5 }, z + h, 9, P, 4, 0.6), { tone: 'mid' }) + L(k.planOutline(k.insetPlan({ x, y, w, d, r: 1.5 }, 3), z + h + 9, P, 4), { tone: 'faint' })
+    + thumb(x + w / 2, y + 8, z + h + 9, 4, 5) + thumb(x + w / 2, y + d - 8, z + h + 9, 4, 5);
+}
+// Knife-edge stand: the beam rests on a ridge and is free to tilt
+function knife(x, z = BZ) {
+  const y = LANE - 4, d = BW + 8;
+  return box(x - 11, y - 3, 22, d + 6, 0, 5) + dots(k.corners({ x: x - 11, y: y - 3, w: 22, d: d + 6 }, 3).map(([a, b]) => [a, b, 5])) + box(x - 6, y, 12, d, 5, z - 11) + box(x - 3.5, y, 7, d, z - 6, 3.4) + box(x - 1.2, y, 2.4, d, z - 2.6, 2.6, { tone: 'hi' }, 0.4, 0);
+}
+const rails = (a, b) => [LANE - 1, LANE + BW - 4].map(y => box(a, y, b - a, 5, 0, 3) + dots([[a + 5, y + 2.5, 3], [(a + b) / 2, y + 2.5, 3], [b - 5, y + 2.5, 3]], 0.45)).join('')
+  + box(a - 5, LANE - 4, 5, BW + 8, 0, 6) + box(b, LANE - 4, 5, BW + 8, 0, 6) + dots([a - 2.5, b + 2.5].flatMap(x => [[x, LANE, 6], [x, LANE + BW, 6]]), 0.45);
+// Carriage with a pointer that reads the ruler on the bench
+function carriage(x, w = 26) {
+  const y = LANE - 4, d = BW + 8;
+  return box(x - w / 2, y, w, d, 3, 5, { tone: 'mid' }, 2.5, 0.6) + dots(k.corners({ x: x - w / 2, y, w, d }, 3).map(([a, b]) => [a, b, 8]), 0.45)
+    + box(x - 2, y + d, 4, 7, 4, 2.4, { tone: 'mid' }, 0.6, 0) + S(k.extrude([[x - 2, y + d + 7], [x + 2, y + d + 7], [x, y + d + 11.5]], 4, 2.4, P), { tone: 'hi' });
+}
+// A bent strip: pts are [x, z] along its underside
+function ribbon(pts, y0, y1, h, style = { tone: 'hi', lit: true }) {
+  const n = pts.length - 1, [xe, ze] = pts[n], [xs, zs] = pts[0];
+  const T0 = pts.map(([x, z]) => at([x, y0, z + h])), T1 = pts.map(([x, z]) => at([x, y1, z + h])), B1 = pts.map(([x, z]) => at([x, y1, z]));
+  const rev = a => [...a].reverse(), side = [...T1, ...rev(B1)], top = [...T0, ...rev(T1)], end = [at([xe, y0, ze + h]), at([xe, y1, ze + h]), at([xe, y1, ze]), at([xe, y0, ze])], c = q => k.pathOf(q, true);
+  const hull = [...T0, end[3], ...rev(B1), T1[0]];
+  return S({ fill: c(hull) + c(side) + c(top), outline: c(hull), crease: k.pathOf([...T1, T0[n]]) + k.pathOf([T1[n], B1[n]]), top: c(top), shades: [c(end), '', '', c(side)] }, style);
+}
+// Upright coil spring, split so a rod can stand inside it
+function vcoil(x, y, r, z0, z1, turns, width = 0.9, tone = 'mid') {
+  const n = Math.round(turns * 18), f = [], b = []; let run = [], near = null;
+  for (let i = 0; i <= n; i++) {
+    const a = i / 18 * 2 * Math.PI, p = at([x + r * Math.cos(a), y + r * Math.sin(a), z0 + (z1 - z0) * i / n]), is = Math.cos(a - 54 * Math.PI / 180) > 0;
+    if (near === null) near = is;
+    run.push(p);
+    if (is !== near || i === n) { (near ? f : b).push(k.pathOf(run)); run = [p]; near = is; }
+  }
+  const line = (d, t) => `<path class="iso-line" data-tone="${t}" data-free d="${d}" style="stroke-width:${width.toFixed(2)}"/>`;
+  return { back: line(b.join(''), 'lo'), front: line(f.join(''), tone) };
+}
+function hcoil(x0, x1, y, z, r, turns, width = 0.9) {
+  const c = k.coil(x0, x1, [y, z], r, turns, 'x', P), line = (d, t) => `<path class="iso-line" data-tone="${t}" data-free d="${d}" style="stroke-width:${width.toFixed(2)}"/>`;
+  return { back: line(c.back, 'lo'), front: line(c.front, 'mid') };
+}
+const beam = (shape, x0, x1, z, amp, h, style) => ribbon(shape.map(([u, y]) => [x0 + (x1 - x0) * u, z + amp * y]), LANE, LANE + BW, h, style);
+const thin = (p, n) => p.filter((_, i) => i % n === 0);
+const shapes = {}; const bareShape = e => shapes[e] ??= up(thin(M.beamModes({ ends: e, perSeg: 12 })[0].y, 3));
+const up = p => p.reduce((a, q) => Math.abs(q[1]) > Math.abs(a) ? q[1] : a, 0) < 0 ? p.map(q => [q[0], -q[1]]) : p;
+// Drive box with a knob and a cable gland, used where a machine is powered
+function supply(x, y, turn) {
+  const w = 34, d = 26, kx = x + 11, ky = y + 13, a = -2.4 + 4.8 * clamp(turn, 0, 1);
+  return box(x, y, w, d, 0, 3, { tone: 'lo' }) + box(x + 1, y + 1, w - 2, d - 2, 3, 15, { tone: 'mid' }, 2, 0.6) + L(k.planOutline({ x: x + 3.5, y: y + 3.5, w: w - 7, d: d - 7, r: 1 }, 18, P, 4), { tone: 'faint' })
+    + (() => { const t = k.radialTicks(kx, ky, 8.6, 13, 3, 18, [1, 1.8], P, -2.4, 4.8 * 13 / 13); return L(t.minor + t.major, { tone: 'lo', free: true }); })()
+    + cyl(kx, ky, 6, 18, 5) + L(k.knurl(kx, ky, 6, 18, 23, 30, P), { tone: 'lo' }) + L(k.lineOnTop([kx, ky], [kx + 6 * Math.sin(a), ky - 6 * Math.cos(a)], 23, P), { tone: 'hi', free: true })
+    + [y + 8, y + 18].map(q => cyl(x + 26, q, 2.6, 18, 2) + cyl(x + 26, q, 1.6, 20, 3, { tone: 'hi' })).join('');
+}
+const cable = (pts, tone = 'mid') => { const q = pts.map(at); return k.wireSvg(q[0], q[q.length - 1], { via: q.slice(1, -1), tone, size: 1.3 }); };
+
+// ---------- 1 ----------
+const X0 = -86;
+const scaling = {
+  pose: (s, o) => ({ len: 62 + 104 * lg(s.L, 1e-5, 0.5), h: clamp(300 / s.slender, 1.4, 10), d: lg(o.f, 1, 1e8), $e: s.ends, rate: 0.5 + 1.5 * lg(o.f, 1, 1e8) }),
+  book: { L: 5e-4, slender: 100, ends: 'cf', mat: 'si' },
+  scene(p, b) {
+    const x1 = X0 + p.len, hh = p.$e === 'hh', right = p.$e === 'cc' ? tower(x1, 24, BZ, p.h) : hh ? knife(x1) : '';
+    return { back: bench + rails(-46, 114) + dial(p.d, b.d) + (hh ? knife(X0) : tower(-112, 26, BZ, p.h)) + (p.$e === 'cf' ? carriage(x1) : '') + (hh ? right : ''), front: hh ? '' : right };
+  },
+  live: (p, t) => beam(bareShape(p.$e), X0 - (p.$e === 'hh' ? 4 : 0), X0 + p.len + (p.$e === 'hh' ? 4 : 0), BZ, 11 * Math.sin(t) * Math.min(1, 5 / p.h + 0.3), p.h),
+};
+
+// ---------- 2 ----------
+const support = {
+  pose: (s, o) => ({ at: s.at, k: Math.log10(s.K) / 5, d: (o.Om ** 2 - o.bare ** 2) / (o.second ** 2 - o.bare ** 2), $e: s.ends, $y: thin(up(o.shape), 2), rate: 0.8 + 0.5 * Math.min(2, o.gain) }),
+  scene(p, b) {
+    const x = X0 + 160 * p.at, y = LANE + BW / 2;
+    return { back: bench + rails(-76, p.$e === 'cf' ? 90 : 66) + dial(p.d, b.d) + (p.$e === 'hh' ? knife(X0) : tower(-112)) + (p.$e === 'hh' ? knife(X0 + 160) : '') + carriage(clamp(x, -66, p.$e === 'cf' ? 78 : 58), 20) + cyl(x, y, 8, 8, 3) + cyl(x, y, 6.6, 11, 2.4), front: p.$e === 'cc' ? tower(X0 + 160, 24) : '' };
+  },
+  live(p, t) {
+    const x = X0 + 160 * p.at, y = LANE + BW / 2, a = 12 * Math.sin(t), i = p.at * (p.$y.length - 1), j = Math.min(p.$y.length - 2, Math.floor(i)), z = BZ + a * (p.$y[j][1] + (p.$y[j + 1][1] - p.$y[j][1]) * (i - j));
+    const c = vcoil(x, y, 5.4, 13.4, z - 2.4, 7 - 3 * p.k, 0.7 + 1.9 * p.k);
+    return c.back + cyl(x, y, 2, 13.4, 12, { tone: 'mid', crease: 'none' }) + c.front + cyl(x, y, 6, z - 2.4, 2.4, { tone: 'hi' }) + beam(p.$y, X0, X0 + 160, BZ, a, 3);
+  },
+};
+
+// ---------- 3 ----------
+const weigh = {
+  pose: (s, o) => ({ at: s.at, r: 13 * Math.cbrt(s.r), len: 110 + 50 * (s.L - 5e-5) / 2.5e-4, d: o.drop / 0.6, rate: 1.5 * Math.sqrt(1 - o.drop) }),
+  scene(p, b) {
+    const tray = { x: -64, y: -50, w: 104, d: 26, r: 3 }, sizes = [2.8, 4.2, 6, 8.2, 10.4]; let x = -57;
+    const pots = sizes.map(r => { x += r; const c = [x, -37]; x += r + 6.5; return L(k.ring(c[0], c[1], r + 1.2, 5, P, 28), { tone: 'faint' }) + cyl(c[0], c[1], r, 5, r * 1.15, { tone: 'mid' }, 0.4) + cyl(c[0], c[1], r * 0.4, 5 + r * 1.15, r * 0.35); }).join('');
+    return { back: bench + S(k.slabOf(tray, 0, 5, P, 4, 0.7), { tone: 'mid' }) + L(k.planOutline(k.insetPlan(tray, 2), 5, P, 4), { tone: 'faint' }) + pots + dial(p.d, b.d) + rails(-76, 90) + tower(-112) + carriage(clamp(X0 + p.len * p.at, -65, 79), 20), front: '' };
+  },
+  live(p, t) {
+    const sh = bareShape('cf'), a = 13 * Math.sin(t), i = p.at * (sh.length - 1), j = Math.min(sh.length - 2, Math.floor(i)), z = BZ + a * (sh[j][1] + (sh[j + 1][1] - sh[j][1]) * (i - j)) + 3, x = X0 + p.len * p.at - (p.at > 0.95 ? Math.min(p.r, 11) : 0), y = LANE + BW / 2;
+    return beam(sh, X0, X0 + p.len, BZ, a, 3) + cyl(x, y, p.r, z, p.r * 1.15, { tone: 'hi' }, 0.5) + L(k.sideArc(x, y, p.r, z + p.r * 0.3, P, 28), { tone: 'faint' }) + cyl(x, y, p.r * 0.4, z + p.r * 1.15, p.r * 0.35, { tone: 'hi' });
+  },
+};
+
+// ---------- 4 ----------
+const stress = {
+  pose: (s, o) => ({ e: clamp(s.e, -0.05, 0.3), h: clamp(300 / s.slender, 1.2, 6), d: o.buckled ? 0 : lg(o.rel, 0.1, 10), bow: o.buckled ? 9 : 0, rate: o.buckled ? 0 : 0.6 + 0.9 * Math.min(3, o.rel), amp: o.buckled ? 0 : 9 / Math.max(1, Math.sqrt(o.rel)) }),
+  scene(p, b) {
+    const x = 42 + 50 * p.e, y = LANE + BW / 2, z = 24, c = hcoil(x + 25, 106, y, z, 6.4, 8), ang = 40 * p.e;
+    const wheel = [cyl(119, y, 11, 34, 4, { tone: 'hi' }, 0.4), L(k.knurl(119, y, 11, 34, 38, 44, P), { tone: 'lo' }), L(k.ring(119, y, 8, 38, P, 40), { tone: 'lo' }), cyl(119 + 7 * Math.cos(ang), y + 7 * Math.sin(ang), 1.8, 38, 6, { tone: 'hi' }), cyl(119, y, 2.4, 38, 2)].join('');
+    return { back: bench + rails(-40, 96) + dial(p.d, b.d) + tower(-112, 26, BZ, p.h),
+      front: tower(x, 24, BZ, p.h) + c.back + box(x + 24, y - 1.8, 84 - (x + 0), 3.6, z - 1.8, 3.6, { tone: 'mid', crease: 'none' }, 1.6, 0) + c.front + box(106, LANE - 4, 20, BW + 8, 0, 5) + box(108, LANE, 17, BW, 5, 27) + cyl(119, y, 4, 32, 2) + wheel };
+  },
+  live(p, t) {
+    const sh = bareShape('cc'), x1 = 42 + 50 * p.e;
+    return beam(sh, X0, x1, BZ, p.amp * Math.sin(t) + p.bow, p.h);
+  },
+};
+
+// ---------- 5 ----------
+const C = [-34, 0], RN = 9, AN = 40;
+const sect = []; for (let i = 0; i < RN; i++) for (let j = 0; j < AN; j++) sect.push([i, j]);
+sect.sort((a, b) => { const q = ([i, j]) => (i + 0.5) * Math.cos((j + 0.5) / AN * 2 * Math.PI - 54 * Math.PI / 180); return q(a) - q(b); });
+const plate = {
+  pose: (s, o) => ({ R: 26 + 22 * lg(s.a, 1e-5, 5e-4), h: 1.2 + 5 * lg(s.h, 2e-7, 1e-5), d: lg(o.f, 1e4, 1e9), cl: s.edge === 'clamped' ? 1 : 0, $n: o.lines, $w: Array.from({ length: RN + 1 }, (_, i) => o.prof[Math.round(80 * i / RN)][1]), rate: 0.6 + 1.6 * lg(o.f, 1e4, 1e9) }),
+  scene(p, b) {
+    const [x, y] = C, R = p.R, o = [bench, dial(p.d, b.d), cyl(x, y, R + 13, 0, 5, { tone: 'mid' }, 0.6), dots([...Array(10)].map((_, i) => [x + (R + 10) * Math.cos(i * 0.6283), y + (R + 10) * Math.sin(i * 0.6283), 5]), 0.6)];
+    o.push(cyl(x, y, R + 4, 5, 19), L(k.sideArc(x, y, R + 4, 10, P, 48) + k.sideArc(x, y, R + 4, 19, P, 48), { tone: 'faint' }), L(k.knurl(x, y, R + 4, 10, 19, 70, P, 0), { tone: 'faint' }));
+    o.push(cyl(x, y, R + 9, 24, 5, { tone: 'mid' }, 0.5));
+    if (p.cl > 0.5) { const bolts = [...Array(12)].map((_, i) => [x + (R + 5) * Math.cos(i * 0.5236 + 0.2), y + (R + 5) * Math.sin(i * 0.5236 + 0.2)]); o.push(cyl(x, y, R + 8, 29, p.h + 1, { tone: 'mid' }, 0.4), sorted(bolts).map(([a, c]) => cyl(a, c, 2, 30 + p.h, 2, { tone: 'hi' }) + dots([[a, c, 32 + p.h]], 0.5)).join('')); }
+    else o.push(L(k.ring(x, y, R + 6, 29, P, 64), { tone: 'faint' }), cyl(x, y, R + 0.5, 29, p.h + 1, { tone: 'hi' }));
+    o.push(L(k.ring(x, y, R + 0.5, 30 + p.h, P, 64), { tone: 'hi' }));
+    return { back: o.join(''), front: supply(46, -4, p.d) + cable([[72, 4, 23], [72, 4, 30], [40, 4, 30], [C[0] + p.R + 9, 4, 26.5]], 'mid') };
+  },
+  live(p, t) {
+    const [x, y] = C, z0 = 30 + p.h, A = 10 * Math.sin(t), pt = (i, j) => { const r = p.R * i / RN, a = j / AN * 2 * Math.PI; return [x + r * Math.cos(a), y + r * Math.sin(a), z0 + A * p.$w[i] * Math.cos(p.$n * a)]; };
+    const sh = ['', '', '', ''], q = [];
+    for (const [i, j] of sect) {
+      const a = pt(i, j), b = pt(i + 1, j), c = pt(i + 1, j + 1), d = pt(i, j + 1), u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - b[0], c[1] - b[1], c[2] - b[2]];
+      const nx = u[1] * v[2] - u[2] * v[1], ny = u[2] * v[0] - u[0] * v[2], nz = u[0] * v[1] - u[1] * v[0], len = Math.hypot(nx, ny, nz) || 1, g = clamp(Math.floor(2.6 + 5 * (nx * -0.81 + ny * 0.59) / len), 0, 4), pts = (i ? [a, b, c, d] : [a, b, c]).map(at);
+      q.push(g === 4 ? `<path class="iso-top" d="${k.pathOf(pts, true)}"/>` : `<path class="iso-shade" data-shade="${g}" d="${k.pathOf(pts, true)}"/>`);
+    }
+    const ring = i => k.pathOf(Array.from({ length: AN }, (_, j) => at(pt(i, j))), true), rad = j => k.pathOf(Array.from({ length: RN + 1 }, (_, i) => at(pt(i, j))));
+    return `<g class="iso-solid" data-seamless="">${q.join('')}</g>` + L([2, 4, 6, 8].map(ring).join('') + Array.from({ length: 10 }, (_, j) => rad(j * 4)).join(''), { tone: 'lo' }) + `<path class="iso-line iso-edge" data-tone="lit" d="${ring(RN)}" style="stroke-width:1.2"/>`;
+  },
+};
+
+// ---------- 6 ----------
+const amp6 = H => 25 * H / (H + 6);
+const quality = {
+  pose: (s, o) => ({ A: amp6(o.H), lag: o.phase * Math.PI / 180, c: 3.4 + 6 * lg(s.zeta, 0.01, 0.5), d: lg(o.H, 0.1, 60), rate: 0.25 + 1.5 * s.Om }),
+  scene(p, b) {
+    const o = [bench, dial(p.d, b.d)];
+    for (const x of [-46, 40]) o.push(cyl(x, -16, 6, 0, 4), cyl(x, -16, 2.6, 4, 92, { tone: 'mid', crease: 'none' }), L([24, 48, 72].map(z => k.sideArc(x, -16, 2.6, z, P, 14)).join(''), { tone: 'faint' }));
+    o.push(box(-52, -21, 98, 10, 94, 6, { tone: 'mid' }, 2, 0.6), dots([[-46, -16, 100], [40, -16, 100], [-3, -16, 100]], 0.6));
+    // height scale between the two movers
+    o.push(box(-60, 2, 5, 14, 0, 3), box(-59, 4, 3, 10, 3, 84, { tone: 'mid' }, 0.4, 0)); { const t = [...Array(17)].map((_, i) => k.segment([-59 + 3, 14, 7 + i * 5], [-56, 14 - (i % 4 ? 4 : 10), 7 + i * 5], P)); o.push(L(t.join('') + k.segment([-56, 14, 3], [-56, 14, 87], P), { tone: 'lo' })); }
+    // drive housing, left
+    o.push(cyl(-92, 14, 20, 0, 4, { tone: 'mid' }, 0.4), dots([0, 1, 2, 3, 4, 5].map(i => [-92 + 17 * Math.cos(i * 1.047 + 0.4), 14 + 17 * Math.sin(i * 1.047 + 0.4), 4]), 0.6), cyl(-92, 14, 14, 4, 26, { tone: 'mid' }, 0.6), L(k.knurl(-92, 14, 14, 9, 25, 44, P, 0), { tone: 'faint' }), L(k.sideArc(-92, 14, 14, 9, P, 32) + k.sideArc(-92, 14, 14, 25, P, 32), { tone: 'lo' }));
+    // spring seat and damper body, right
+    o.push(box(-40, -8, 74, 46, 0, 4, { tone: 'mid' }, 3, 0.6), dots(k.corners({ x: -40, y: -8, w: 74, d: 46 }, 4).map(([a, c]) => [a, c, 4]), 0.6), cyl(-22, 15, 12, 4, 3), cyl(18, 15, p.c + 3, 4, 3));
+    return { back: o.join(''), front: '' };
+  },
+  live(p, t) {
+    const push = 7 * Math.cos(t), z = 60 + p.A * Math.cos(t - p.lag), c = vcoil(-22, 15, 9, 7, z, 7, 1.2);
+    return cyl(-92, 14, 5, 30, 14 + push, { tone: 'mid', crease: 'none' }) + cyl(-92, 14, 9, 44 + push, 4, { tone: 'hi' }) + S(k.extrude([[-83, 11], [-83, 17], [-62, 14]], 44 + push, 2.4, P), { tone: 'hi' })
+      + c.back + cyl(-22, 15, 2, 7, 18, { tone: 'mid', crease: 'none' }) + c.front
+      + cyl(18, 15, p.c, 7, 24, { tone: 'mid' }, 0.4) + L(k.sideArc(18, 15, p.c, 12, P, 24) + k.sideArc(18, 15, p.c, 27, P, 24), { tone: 'faint' }) + cyl(18, 15, 2, 31, z - 31, { tone: 'hi', crease: 'none' })
+      + box(-38, 0, 70, 30, z, 18, { tone: 'hi', lit: true }, 2.5, 0.8) + S(k.extrude([[-38, 11], [-38, 17], [-53, 14]], z + 7, 2.4, P, {}), { tone: 'hi' }) + L(k.planOutline({ x: -34, y: 4, w: 62, d: 22, r: 1.5 }, z + 18, P, 4), { tone: 'faint' }) + dots([[-31, 7, z + 18], [25, 7, z + 18], [-31, 23, z + 18], [25, 23, z + 18]], 0.7);
+  },
+};
+
+// ---------- 7 ----------
+const squeeze = {
+  pose: (s, o) => ({ g: 7 + 25 * (s.gap - 2e-6) / 1.3e-5, w: 56 + 34 * (s.side - 5e-4) / 1e-3, n: lg(s.P, 5e2, 1e5), out: o.Sd / (o.Sd + o.Sk), d: lg(o.Q, 5, 2e5), rate: 1.4 }),
+  scene(p, b) {
+    const [x, y] = [-34, 4], w = p.w, h = w / 2, o = [bench, dial(p.d, b.d)];
+    o.push(box(x - h - 9, y - h - 1, w + 18, w + 2, 0, 5, { tone: 'mid' }, 3, 0.6), dots(k.corners({ x: x - h - 9, y: y - h - 1, w: w + 18, d: w + 2 }, 3).map(([a, c]) => [a, c, 5]), 0.6));
+    for (const [a, c] of feet7(p)) if (a < x) o.push(cyl(a, c, 6, 5, 4));
+    const an = { x: x - h, y: y - h, w, d: w, r: 2 };
+    o.push(S(k.slabOf(an, 5, 12, P, 4, 0.5), { tone: 'mid', inner: L(k.sideSeam(an, 10, P, 4), { tone: 'faint' }) }), L(k.planOutline(k.insetPlan(an, 4), 17, P, 4), { tone: 'faint' }));
+    return { back: o.join(''), front: '' };
+  },
+  live(p, t) {
+    const [x, y] = [-34, 4], w = p.w, h = w / 2, m = Math.min(4, p.g * 0.28) * Math.sin(t), z = 17 + p.g + m, o = [], f = feet7(p), near = c => {
+      const q = vcoil(c[0], c[1], 4.4, 9, z + 1, 5, 1.1); return q.back + q.front + cyl(c[0], c[1], 5.6, z + 1, 5, { tone: 'hi' }) + dots([[c[0], c[1], z + 6]], 0.7);
+    };
+    for (const c of f) if (c[0] < x) o.push(near(c));
+    // air: dots along the two open sides that face the reader, pushed out and drawn in by the plate
+    const rows = 5, cols = Math.round(4 + 10 * p.n), flow = -9 * p.out * Math.sin(t), air = [];
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const u = (i + 0.5) / cols * w - h, q = 3 + j * 4 + flow * (1 - j / 7), al = clamp((1 - j / rows) * (0.4 + 0.6 * p.n), 0.08, 1); if (q > 0.6) for (const c of [[x + u, y + h + q, 18 + p.g * 0.45], [x + h + q, y + u, 18 + p.g * 0.45]]) air.push([...at(c), al]); }
+    const pl = { x: x - h, y: y - h, w, d: w, r: 2 };
+    o.push(S(k.slabOf(pl, z, 8, P, 4, 0.8), { tone: 'hi', lit: true, inner: L(k.sideSeam(pl, z + 5, P, 4), { tone: 'faint' }) }), L(k.planOutline(k.insetPlan(pl, 5), z + 8, P, 4), { tone: 'faint' }), dots(k.corners(pl, 9).map(([a, c]) => [a, c, z + 8]), 0.8), L(k.ring(x, y, 9, z + 8, P, 32) + k.ring(x, y, 6, z + 8, P, 32), { tone: 'faint' }));
+    o.push(D(air, { size: 0.95, tone: 'hi' })); for (const c of f) if (c[0] > x) o.push(near(c));
+    return o.join('');
+  },
+};
+const feet7 = p => { const h = p.w / 2 + 5.5, v = p.w / 2 - 10; return [[-34 - h, 4 - v], [-34 - h, 4 + v], [-34 + h, 4 - v], [-34 + h, 4 + v]]; };
+
+// ---------- 8 ----------
+const electro = {
+  pose: (s, o) => ({ g: 12 + 22 * (s.gap - 1e-6) / 3e-6, w: o.stuck ? 1 : o.w, V: s.V / 8, d: o.On, A: o.stuck ? 0 : 1, rate: 0.3 + 1.4 * o.On }),
+  scene(p, b) {
+    const el = { x: -76, y: -22, w: 84, d: 54, r: 2 }, o = [bench, dial(p.d, b.d)];
+    o.push(cyl(-94, 5, 8, 0, 4), dots([[-99, 5, 4], [-89, 5, 4]], 0.6), cyl(-94, 5, 3.4, 4, 90, { tone: 'mid', crease: 'none' }), L([26, 50, 74].map(z => k.sideArc(-94, 5, 3.4, z, P, 16)).join(''), { tone: 'faint' }));
+    for (const [a, c] of sorted(k.corners(el, 8))) o.push(cyl(a, c, 5, 0, 2), cyl(a, c, 3.4, 2, 4));
+    o.push(S(k.slabOf(el, 6, 5, P, 4, 0.6), { tone: 'hi' }), L(k.planOutline(k.insetPlan(el, 4), 11, P, 4), { tone: 'faint' }), dots(k.corners(el, 6).map(([a, c]) => [a, c, 11]), 0.7));
+    const f = [cyl(26, 5, 8, 0, 4), dots([[21, 5, 4], [31, 5, 4]], 0.6), cyl(26, 5, 3.4, 4, 90, { tone: 'mid', crease: 'none' }), L([26, 50, 74].map(z => k.sideArc(26, 5, 3.4, z, P, 16)).join(''), { tone: 'faint' }), box(-101, 0, 134, 10, 94, 7, { tone: 'mid' }, 2, 0.7), dots([-94, -64, -4, 26].map(x => [x, 5, 101]), 0.7), thumb(-94, 5, 101, 3.4, 4), thumb(26, 5, 101, 3.4, 4)];
+    f.push(supply(58, 6, p.V), cable([[84, 14, 23], [84, 14, 29], [62, 14, 29], [26 + 2.4, 7.4, 29]]), cable([[84, 24, 23], [84, 24, 27], [54, 34, 1], [16, 34, 1], [8, 28, 8.5]]));
+    return { back: o.join(''), front: f.join('') };
+  },
+  live(p, t) {
+    const z = 11 + p.g * (1 - p.w) + p.A * Math.min(2.6, p.g * 0.12) * Math.sin(t), pl = { x: -78, y: -20, w: 88, d: 50, r: 2 }, o = [];
+    o.push(S(k.slabOf(pl, z, 6, P, 4, 0.8), { tone: 'hi', lit: true }), L(k.planOutline(k.insetPlan(pl, 5), z + 6, P, 4), { tone: 'faint' }), dots(k.corners(pl, 9).map(([a, c]) => [a, c, z + 6]), 0.7));
+    for (const x of [-64, -4]) { const c = vcoil(x, 5, 5.6, z + 9, 94, 8, 1.2); o.push(cyl(x, 5, 7, z + 6, 3, { tone: 'hi' }), c.back, c.front); }
+    return o.join('');
+  },
+};
+
+// ---------- 9 ----------
+const M1 = -62, M2 = 8, MW = 32;
+const filter = {
+  pose: (s, o) => ({ c: (s.k21 - 0.001) / 0.019, d: Math.min(1, o.ripple / 20), rate: 1.7 }),
+  scene(p, b) {
+    const o = [bench, dial(p.d, b.d)], y = 14;
+    for (const x of [M1, M2]) { // fixed comb behind each mass
+      o.push(box(x - 16, -46, 32, 12, 0, 20), dots([[x - 11, -40, 20], [x + 11, -40, 20]], 0.7)); for (let i = 0; i < 6; i++) o.push(box(x - 14 + i * 5.2, -34, 1.7, 15, 15, 4, { tone: 'mid', crease: 'none' }, 0.3, 0)); }
+    o.push(rails(-104, 50), box(-126, y - 14, 14, 28, 0, 34, { tone: 'mid' }, 2, 0.6), dots([[-119, y - 9, 34], [-119, y + 9, 34]], 0.7), L(k.planOutline({ x: -123.5, y: y - 11.5, w: 9, d: 23, r: 1 }, 34, P, 4), { tone: 'faint' }));
+    const f = [box(58, y - 14, 14, 28, 0, 34, { tone: 'mid' }, 2, 0.6), dots([[65, y - 9, 34], [65, y + 9, 34]], 0.7), L(k.planOutline({ x: 60.5, y: y - 11.5, w: 9, d: 23, r: 1 }, 34, P, 4), { tone: 'faint' })];
+    return { back: o.join(''), front: f.join('') };
+  },
+  live(p, t) {
+    // free motion of two equal coupled resonators started by pulling the first one: energy passes over and back
+    const s = t * (0.04 + 0.13 * p.c), a = 9, x1 = M1 + a * Math.cos(t) * Math.cos(s), x2 = M2 + a * Math.sin(t) * Math.sin(s), y = 14, z = 22, o = [];
+    const spring = (a, b, n, w) => { const c = hcoil(a, b, y, z, w === 1.2 ? 6 : 4.4, n, w); return c.back + box(a - 0.4, y - 1.6, b - a + 0.8, 3.2, z - 1.6, 3.2, { tone: 'mid', crease: 'none' }, 1.4, 0) + c.front; };
+    const mass = (x, lit) => { const q = []; for (let i = 0; i < 6; i++) q.push(box(x - 11.4 + i * 5.2, -24, 1.7, 24, 15, 4, { tone: 'hi', crease: 'none' }, 0.3, 0)); return q.join('') + box(x - MW / 2 - 1, 0, MW + 2, 28, 3, 5) + box(x - MW / 2, 0, MW, 28, 8, 26, { tone: 'hi', lit }, 2, 0.8) + L(k.planOutline({ x: x - MW / 2 + 3, y: 3, w: MW - 6, d: 22, r: 1 }, 34, P, 4), { tone: 'faint' }) + dots(k.corners({ x: x - MW / 2, y: 0, w: MW, d: 28 }, 5.5).map(([a, c]) => [a, c, 34]), 0.7) + thumb(x, y, 34, 4, 4); };
+    o.push(spring(-112, x1 - MW / 2, 6, 1.2), mass(x1, false), spring(x1 + MW / 2, x2 - MW / 2, 7, 0.5 + 1.2 * p.c), mass(x2, true), spring(x2 + MW / 2, 58, 6, 1.2));
+    return o.join('');
+  },
+};
+
+// ---------- 10 ----------
+const harvest = {
+  pose(s, o) {
+    const ke2 = M.kE2(s.k33), A = 1 - s.Om ** 2 * (1 + 2 * s.zeta * o.r), B = s.Om * (2 * s.zeta + o.r * (1 + ke2 - s.Om ** 2)), w = Math.hypot(1, s.Om * o.r) / Math.hypot(A, B); // Eq. 2.150, stretch of the block at fixed acceleration
+    return { a: 9 * w / (w + 5), R: lg(s.R, 1e3, 3e6), d: lg(o.W, 1e-8, 1e-3), glow: clamp(lg(o.W, 1e-7, 4e-4), 0, 1), rate: 0.4 + 1.1 * s.Om };
+  },
+  scene(p, b) {
+    const x = -72, y = 4, o = [bench, dial(p.d, b.d)];
+    o.push(cyl(x, y, 34, 0, 5, { tone: 'mid' }, 0.6), dots([...Array(10)].map((_, i) => [x + 30.5 * Math.cos(i * 0.6283), y + 30.5 * Math.sin(i * 0.6283), 5]), 0.7), cyl(x, y, 25, 5, 17, { tone: 'mid' }, 0.5), L(k.knurl(x, y, 25, 9, 18, 64, P, 0), { tone: 'faint' }), L(k.sideArc(x, y, 25, 9, P, 44) + k.sideArc(x, y, 25, 18, P, 44), { tone: 'lo' }), cyl(x, y, 12, 22, 2));
+    // lamp on the bench, then the load box
+    const lx = 10, ly = -34; o.push(cyl(lx, ly, 12, 0, 4, { tone: 'mid' }, 0.4), cyl(lx, ly, 7, 4, 10), L(k.knurl(lx, ly, 7, 4, 14, 26, P), { tone: 'lo' }));
+    const [gx, gy] = at([lx, ly, 25]); o.push(`<circle cx="${gx}" cy="${gy}" r="${(13 + 15 * p.glow).toFixed(1)}" class="lampglow" style="opacity:${(0.6 * p.glow).toFixed(2)}"/>`, cyl(lx, ly, 6, 14, 12, { tone: 'hi', lit: p.glow > 0.35 }, 0.6), cyl(lx, ly, 3.6, 26, 4, { tone: 'hi', lit: p.glow > 0.35 }), L(k.sideArc(lx, ly, 6, 18, P, 20), { tone: 'faint' }));
+    o.push(cable([[21, ly, 2], [40, -18, 0.5], [48, 6, 0.5]]));
+    const f = [box(-40, 28, 18, 12, 0, 7, { tone: 'mid' }, 1.5, 0.5), dots([[-34, 34, 7], [-28, 34, 7]], 1), supply(34, 4, p.R), cable([[-22, 32, 3], [-10, 35, 0.5], [70, 35, 0.5], [76, 22, 14], [60, 22, 23]]), cable([[-22, 36, 3], [-12, 39, 0.5], [73, 39, 0.5], [80, 12, 16], [60, 12, 23]])];
+    return { back: o.join(''), front: f.join('') };
+  },
+  live(p, t) {
+    const x = -72, y = 4, base = 24 + 2.6 * Math.sin(t), st = p.a * Math.sin(t - 1.2), H = 30 + st, n = 6, o = [];
+    o.push(cyl(x, y, 20, base, 4, { tone: 'mid' }, 0.5), dots([0, 1, 2, 3, 4, 5].map(i => [x + 17 * Math.cos(i * 1.047), y + 17 * Math.sin(i * 1.047), base + 4]), 0.7));
+    for (let i = 0; i < n; i++) { const z = base + 4 + H * i / n; o.push(cyl(x, y, 11, z, H / n - 1, { tone: 'hi', lit: true }), cyl(x, y, 11.8, z + H / n - 1, 1, { tone: 'mid', crease: 'none' })); }
+    const z = base + 4 + H; o.push(cyl(x, y, 20, z, 17, { tone: 'hi' }, 0.8), L(k.sideArc(x, y, 20, z + 4, P, 36) + k.sideArc(x, y, 20, z + 13, P, 36), { tone: 'faint' }), L(k.ring(x, y, 14, z + 17, P, 40), { tone: 'faint' }), thumb(x, y, z + 17, 4, 4));
+    o.push(cable([[x + 7, y + 9.6, base + 8], [-46, 27, base + 2], [-34, 34, 9]]), cable([[x + 8.4, y + 8.3, base + 4 + H * 0.66], [-40, 24, base + 14], [-28, 34, 9]]));
+    return o.join('');
+  },
+};
+
+const FIGS = { scaling, support, weigh, stress, plate, quality, squeeze, electro, filter, harvest };
+
+return { WIDTH, HEIGHT, FIGS };
+})();
+const m_lesson = (() => {
+// Controls, results and plots for each problem. No physics and no words: those are in model.mjs and text.en.mjs.
+const M = m_model;
+const { sig, eng, pct } = m_fmt;
+const { T } = m_text_en;
+const { FIGS } = m_figs;
+
+const range = (a, b, n, f, log) => Array.from({ length: n + 1 }, (_, i) => { const x = log ? a * (b / a) ** (i / n) : a + (b - a) * i / n; return [x, f(x)]; });
+const memo = new Map();
+const cached = (key, fn) => { if (!memo.has(key)) { if (memo.size > 80) memo.clear(); memo.set(key, fn()); } return memo.get(key); };
+const u = T.ui, t = T.p;
+
+const PROBLEMS = [
+  {
+    id: 'scaling', group: 0,
+    controls: [
+      { k: 'L', min: 1e-5, max: 0.5, def: 5e-4, log: true, show: v => eng(v, 'm') },
+      { k: 'slender', min: 20, max: 200, step: 5, def: 100, show: v => sig(v) },
+      { k: 'ends', options: ['cf', 'cc', 'hh'], def: 'cf' }, { k: 'mat', options: ['si', 'sin', 'al'], def: 'si' }],
+    calc: s => M.scaling(s), extra: s => M.MATERIALS[s.mat],
+    outputs: [{ k: 'f', show: o => eng(o.f, 'Hz'), main: true }, { k: 'T', show: o => eng(o.T, 's') }, { k: 'h', show: o => eng(o.h, 'm') }, { k: 'Om', show: o => sig(o.Om, 4) }, { k: 'big', show: o => eng(o.big, 'Hz') }],
+    plots: [{ k: 'a', data: (s, o) => ({ x: { min: 1e-5, max: 0.5, log: true, show: v => eng(v, 'm', 2) }, y: { min: 1, max: 1e8, log: true, show: v => eng(v, 'Hz', 2) },
+      series: [{ k: 'now', c: 1, pts: range(1e-5, 0.5, 40, L => M.scaling({ ...s, L }).f, true) }], dot: [s.L, o.f] }) }],
+  },
+  {
+    id: 'support', group: 0,
+    controls: [{ k: 'K', min: 1, max: 1e5, def: 100, log: true, show: v => sig(v) }, { k: 'at', min: 0.1, max: 0.95, step: 0.01, def: 0.5, show: v => v.toFixed(2) }, { k: 'ends', options: ['cc', 'cf', 'hh'], def: 'cc' }],
+    calc: s => M.support(s),
+    outputs: [{ k: 'Om', show: o => sig(o.Om, 5), main: true }, { k: 'gain', show: o => `${sig(o.gain)} ×` }, { k: 'move', show: o => o.move < 5e-4 ? '0%' : pct(o.move, 2) }, { k: 'bare', show: o => sig(o.bare, 5) }, { k: 'second', show: o => sig(o.second, 5) }],
+    plots: [
+      { k: 'a', data: (s, o) => ({ x: { min: 0, max: 1 }, y: { min: -1, max: 1 }, series: [{ k: 'bare', c: 0, name: t.support.plots.a.bare, pts: flip(o.shape1) }, { k: 'now', c: 1, name: u.nowSeries, pts: flip(o.shape) }], vline: { x: s.at } }) },
+      { k: 'b', data: (s, o) => ({ x: { min: 0, max: 1 }, y: { min: 0, max: 2.75 }, series: [{ k: 'second', c: 0, name: t.support.plots.b.second, pts: [[0, o.second], [1, o.second]] }, { k: 'now', c: 1, name: u.nowSeries, pts: cached(`sup${s.K}${s.ends}`, () => range(0.02, 0.98, 32, at => M.beamModes({ ends: s.ends, spring: { K: s.K, at }, perSeg: 6 })[0].Omega / Math.PI)) }], dot: [s.at, o.Om] }) }],
+  },
+  {
+    id: 'weigh', group: 0,
+    controls: [{ k: 'r', min: 0.001, max: 1, def: 0.1, log: true, show: v => pct(v) }, { k: 'at', min: 0.2, max: 1, step: 0.01, def: 1, show: v => v.toFixed(2) }, { k: 'L', min: 5e-5, max: 3e-4, step: 1e-5, def: 1e-4, show: v => eng(v, 'm') }],
+    calc: s => { const g = { L: s.L, h: 1e-6, b: 20e-6 }, mb = 2330 * s.L * 2e-11, o = M.weigh({ ...g, dm: s.r * mb, at: s.at }); return { ...o, dm: s.r * mb, drop: o.df / o.f0 }; },
+    outputs: [{ k: 'f', show: o => eng(o.f, 'Hz', 4), main: true }, { k: 'f0', show: o => eng(o.f0, 'Hz', 4) }, { k: 'drop', show: o => pct(o.drop) }, { k: 'dm', show: o => eng(o.dm * 1e3, 'g') }, { k: 'perPg', show: o => eng(o.perPg, 'Hz') }, { k: 'err', show: (o, s) => s.at > 0.999 ? pct(o.err, 2) : t.weigh.onlyTip }],
+    plots: [
+      { k: 'a', data: (s, o) => { const pts = cached(`wa${s.r}`, () => range(0.05, 1, 24, at => dropPct(s.r, at))); return { x: { min: 0, max: 1 }, y: { min: 0, max: top(pts) }, series: [{ k: 'now', c: 1, pts }], dot: [s.at, 100 * o.drop] }; } },
+      { k: 'b', data: (s, o) => { const pts = cached(`wb${s.at}`, () => range(0.001, 1, 24, r => dropPct(r, s.at), true)); return { x: { min: 0.001, max: 1, log: true, show: v => pct(v, 1) }, y: { min: 0, max: top(pts) }, series: [{ k: 'now', c: 1, pts }], dot: [s.r, 100 * o.drop] }; } }],
+  },
+  {
+    id: 'stress', group: 0,
+    controls: [{ k: 'e', min: -0.05, max: 0.3, step: 0.002, def: 0.1, show: v => `${v.toFixed(3).replace('-', '−')}%` }, { k: 'slender', min: 50, max: 300, step: 10, def: 100, show: v => sig(v) }],
+    calc: s => { const o = M.stress({ strain: s.e / 100, L: 1e-4, slender: s.slender }); return { ...o, rel: o.f / o.f0 }; },
+    outputs: [{ k: 'f', show: o => o.buckled ? t.stress.buckled : eng(o.f, 'Hz'), main: true }, { k: 'rel', show: o => o.buckled ? t.stress.buckled : `${sig(o.rel)} ×` }, { k: 'S', show: o => sig(o.S) }, { k: 'sigma', show: o => eng(o.sigma, 'Pa') }, { k: 'crit', show: o => pct(o.crit) }],
+    warn: o => o.buckled && t.stress.limits,
+    plots: [{ k: 'a', data: (s, o) => { const lo = Math.max(-0.05, 100 * o.crit * 0.9999);
+      const pts = cached(`st${s.slender}`, () => range(0, 1, 34, x => x).map(([x]) => { const e = lo + (0.3 - lo) * x * x, q = M.stress({ strain: e / 100, L: 1e-4, slender: s.slender }); return [e, q.f / q.f0]; }));
+      return { x: { min: -0.05, max: 0.3 }, y: { min: 0, max: top(pts) }, series: [{ k: 'now', c: 1, pts }], dot: [s.e, o.rel], vline: 100 * o.crit > -0.05 ? { x: 100 * o.crit, name: t.stress.plots.a.crit } : null }; } }],
+  },
+  {
+    id: 'plate', group: 0,
+    controls: [{ k: 'a', min: 1e-5, max: 5e-4, def: 1e-4, log: true, show: v => eng(v, 'm') }, { k: 'h', min: 2e-7, max: 1e-5, def: 2e-6, log: true, show: v => eng(v, 'm') }, { k: 'edge', options: ['clamped', 'hinged'], def: 'clamped' }, { k: 'mode', options: ['01', '11', '21', '02', '12'], def: '01' }],
+    calc: s => ({ ...M.plate({ a: s.a, h: s.h, edge: s.edge, n: +s.mode[0], m: +s.mode[1] }), thin: s.h / s.a }),
+    outputs: [{ k: 'f', show: o => eng(o.f, 'Hz'), main: true }, { k: 'O2', show: o => sig(o.O2, 5) }, { k: 'ratio', show: o => `${sig(o.ratio)} ×` }, { k: 'lines', show: o => o.lines || t.plate.none, val: o => o.lines }, { k: 'nodes', show: o => o.nodes.length ? `${o.nodes.length}, ${t.plate.at} ${o.nodes.map(r => r.toFixed(3)).join(', ')}` : t.plate.none, val: o => o.nodes.length }, { k: 'thin', show: o => sig(o.thin, 2) }],
+    warn: o => o.thin > 0.1 && t.plate.thick,
+    plots: [{ k: 'a', data: (s, o) => ({ x: { min: 0, max: 1 }, y: { min: -1, max: 1 }, series: [{ k: 'now', c: 1, pts: o.prof }] }) }],
+  },
+  {
+    id: 'quality', group: 1,
+    controls: [{ k: 'zeta', min: 0.01, max: 0.5, def: 0.05, log: true, show: v => sig(v) }, { k: 'Om', min: 0, max: 2, step: 0.01, def: 1, show: v => v.toFixed(2) }],
+    calc: s => { const o = M.resonance(s); return { ...o, region: Math.abs(1 - s.Om ** 2) < 2 * s.zeta * s.Om ? 'c' : s.Om < 1 ? 'k' : 'm' }; },
+    outputs: [{ k: 'H', show: o => sig(o.H), main: true }, { k: 'phase', show: o => `${sig(o.phase)}°` }, { k: 'Q', show: o => Number.isFinite(o.Q) ? sig(o.Q) : t.quality.noBand }, { k: 'Bw', show: o => Number.isFinite(o.Bw) ? sig(o.Bw) : t.quality.noBand }, { k: 'Qa', show: o => sig(o.Qa) }, { k: 'region', show: o => t.quality.regions[o.region], val: o => o.region }],
+    plots: [
+      { k: 'a', data: (s, o) => ({ x: { min: 0, max: 2 }, y: { min: 0, max: Math.max(12, o.Hmax * 1.05) }, series: [{ k: 'book', c: 0, name: u.bookSeries, pts: range(0, 2, 400, x => M.H(x, 0.05)) }, { k: 'now', c: 1, name: u.nowSeries, pts: range(0, 2, 400, x => M.H(x, s.zeta)) }], dot: [s.Om, o.H] }) },
+      { k: 'b', data: (s, o) => ({ x: { min: 0, max: 2 }, y: { min: 0, max: 180 }, series: [{ k: 'book', c: 0, name: u.bookSeries, pts: range(0, 2, 200, x => M.theta(x, 0.05)) }, { k: 'now', c: 1, name: u.nowSeries, pts: range(0, 2, 200, x => M.theta(x, s.zeta)) }], dot: [s.Om, o.phase] }) }],
+  },
+  {
+    id: 'squeeze', group: 1,
+    controls: [{ k: 'gap', min: 2e-6, max: 1.5e-5, step: 1e-7, def: 5e-6, show: v => eng(v, 'm') }, { k: 'P', min: 1e3, max: 1e5, def: 1e5, log: true, show: v => eng(v, 'Pa') }, { k: 'side', min: 5e-4, max: 1.5e-3, step: 5e-5, def: 1e-3, show: v => eng(v, 'm') }],
+    calc: s => { const o = M.squeeze(s), q = o.Sk / o.Sd; return { ...o, regime: q > 0.9 && q < 1.1 ? 'both' : o.regime }; },
+    outputs: [{ k: 'Q', show: o => sig(o.Q), main: true }, { k: 'f', show: o => eng(o.f, 'Hz', 4) }, { k: 'sn', show: o => sig(o.sn) }, { k: 'rk', show: o => sig(o.rk) }, { k: 'Kn', show: o => sig(o.Kn) }, { k: 'regime', show: o => t.squeeze.regimes[o.regime], val: o => o.regime }],
+    plots: [
+      { k: 'a', data: (s, o) => { const book = cached('sqb', () => { const f = M.squeezeH(21.63, 0.1); return range(0.9, 1.15, 160, f); }), f = M.squeezeH(o.sn, o.rk);
+        const pts = [...range(0.9, 1.15, 120, f), ...range(o.Opk * (1 - 4 / o.Q), o.Opk * (1 + 4 / o.Q), 60, f)].filter(p => p[0] >= 0.9 && p[0] <= 1.15).sort((a, b) => a[0] - b[0]);
+        return { x: { min: 0.9, max: 1.15 }, y: { min: 1, max: Math.max(100, top(pts)), log: true, show: v => sig(v, 1) }, series: [{ k: 'book', c: 0, name: u.bookSeries, pts: book }, { k: 'now', c: 1, name: u.nowSeries, pts }] }; } },
+      { k: 'b', data: (s, o) => { const c = cached('sqs', () => range(0.1, 1000, 60, x => M.squeezeS(x), true)); return { x: { min: 0.1, max: 1000, log: true, show: v => sig(v, 1) }, y: { min: 0, max: 1 },
+        series: [{ k: 'k', c: 1, name: t.squeeze.plots.b.k, pts: c.map(p => [p[0], p[1].k]) }, { k: 'd', c: 2, name: t.squeeze.plots.b.d, pts: c.map(p => [p[0], p[1].d]) }], vline: { x: o.sn * o.Opk, name: u.nowSeries } }; } }],
+  },
+  {
+    id: 'electro', group: 2,
+    controls: [{ k: 'V', min: 0, max: 8, step: 0.01, def: 5.59, show: v => `${v.toFixed(2)} V` }, { k: 'gap', min: 1e-6, max: 4e-6, step: 1e-7, def: 2e-6, show: v => eng(v, 'm') }, { k: 'zeta', min: 0.02, max: 1, def: 0.15, log: true, show: v => sig(v) }],
+    calc: s => M.electro(s),
+    outputs: [{ k: 'On', show: o => o.stuck ? t.electro.stuck : sig(o.On), main: true }, { k: 'w', show: o => o.stuck ? t.electro.stuck : pct(o.w) }, { k: 'wmax', show: o => o.hit ? t.electro.hit : pct(o.wmax) }, { k: 'Vs', show: o => `${sig(o.Vs)} V` }, { k: 'Vd', show: o => `${sig(o.Vd)} V` }, { k: 'g', show: o => sig(o.g, 4) }],
+    plots: [
+      { k: 'a', data: (s, o) => ({ x: { min: 0, max: 40 }, y: { min: 0, max: 1 }, series: [...(o.stuck ? [] : [{ k: 'rest', c: 0, name: t.electro.plots.a.rest, pts: [[0, o.w], [40, o.w]] }]), { k: 'now', c: 1, name: u.nowSeries, pts: o.run.pts }] }) },
+      { k: 'b', data: (s, o) => { const top = Math.min(o.Vs, 8), pts = range(0, 1, 60, x => x).map(([x]) => { const V = top * (1 - (1 - x) ** 2) * 0.99999, g = M.PULL * (V / o.Vs) ** 2, w = M.restPoint(g); return [V, Math.sqrt(Math.max(0, 1 - 2 * g / (1 - w) ** 3))]; });
+        return { x: { min: 0, max: 8 }, y: { min: 0, max: 1 }, series: [{ k: 'now', c: 1, pts }], dot: o.stuck ? null : [s.V, o.On] }; } }],
+  },
+  {
+    id: 'filter', group: 2,
+    controls: [{ k: 'k21', min: 0.001, max: 0.02, step: 0.0005, def: 0.006, show: v => pct(v) }, { k: 'zeta', min: 0.0005, max: 0.005, step: 0.0001, def: 0.0015, show: v => v.toFixed(4) }],
+    calc: s => M.filter({ ...s, fn: 1e6 }),
+    outputs: [{ k: 'ripple', show: o => o.humps === 2 ? `${sig(o.ripple, 4)} dB` : t.filter.merged, main: true }, { k: 'Bw', show: o => o.split ? t.filter.split : eng(o.BwHz, 'Hz'), val: o => o.split ? 'split' : o.Bw }, { k: 'f1', show: o => `${(o.f1 / 1e6).toFixed(4)} MHz` }, { k: 'f2', show: o => `${(o.f2 / 1e6).toFixed(4)} MHz` }, { k: 'Hm', show: o => sig(o.Hm) }],
+    plots: [{ k: 'a', data: (s, o) => { const db = (k, z, m) => x => 20 * Math.log10(M.filterH(x, k, z) / m), b = cached('fb', () => { const q = M.filter({ k21: 0.006, zeta: 0.0015, fn: 1 }); return range(0.97, 1.04, 500, db(0.006, 0.0015, q.max)); });
+      return { x: { min: 0.97, max: 1.04 }, y: { min: -45, max: 0 }, series: [{ k: 'book', c: 0, name: u.bookSeries, pts: b }, { k: 'now', c: 1, name: u.nowSeries, pts: range(0.97, 1.04, 700, db(s.k21, s.zeta, o.max)) }] }; } }],
+  },
+  {
+    id: 'harvest', group: 2,
+    controls: [{ k: 'Om', min: 0.5, max: 2.5, step: 0.01, def: 1, show: v => v.toFixed(2) }, { k: 'R', min: 1e3, max: 3e6, def: 3700, log: true, show: v => eng(v, 'Ω') }, { k: 'zeta', min: 0.01, max: 0.1, step: 0.005, def: 0.03, show: v => v.toFixed(3) }, { k: 'k33', min: 0.3, max: 0.8, step: 0.01, def: 0.75, show: v => v.toFixed(2) }],
+    calc: s => M.harvest(s),
+    outputs: [{ k: 'W', show: o => eng(o.W, 'W'), main: true }, { k: 'p', show: o => sig(o.p) }, { k: 'match', show: o => pct(o.match) }, { k: 'Rb', show: o => eng(o.Rb, 'Ω') }, { k: 'V', show: o => eng(o.V, 'V') }, { k: 'Oc', show: o => sig(o.Oc) }],
+    plots: [{ k: 'a', data: (s, o) => { const ke2 = M.kE2(s.k33), best = range(0.5, 2.5, 300, x => M.harvestP(x, M.ropt(x, s.zeta, ke2), s.zeta, ke2));
+      return { x: { min: 0.5, max: 2.5 }, y: { min: 0, max: Math.max(2.5, top(best)) }, series: [{ k: 'best', c: 0, name: t.harvest.plots.a.best, pts: best }, { k: 'now', c: 1, name: t.harvest.plots.a.now, pts: range(0.5, 2.5, 300, x => M.harvestP(x, o.r, s.zeta, ke2)) }], dot: [s.Om, o.p] }; } }],
+  },
+];
+
+function top(pts) { return Math.max(...pts.map(p => p[1])) * 1.05; }
+function dropPct(r, at) { return 100 * (1 - (M.beamModes({ ends: 'cf', mass: { m: r, at }, perSeg: 6 })[0].Omega / M.bareOmega('cf')) ** 2); }
+function flip(p) { const m = p.reduce((a, q) => Math.abs(q[1]) > Math.abs(a) ? q[1] : a, 0); return m < 0 ? p.map(q => [q[0], -q[1]]) : p; }
+
+
+return { PROBLEMS, FIGS };
+})();
+const m_live = (() => {
+// The page in the browser: controls, results, plots and questions.
+const { T } = m_text_en;
+const { PROBLEMS, FIGS } = m_lesson;
+const { WIDTH, HEIGHT } = m_figs;
+const { plateHtml } = m_kit_iso_kit;
+const { sig } = m_fmt;
+
+const $ = (q, r = document) => r.querySelector(q);
+const plain = h => String(h).replace(/<[^>]+>/g, '');
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const U = T.ui, S = T.sections;
+let uid = 0;
+
+function question(q, name, buttonText) {
+  const id = `q${++uid}`, box = el('div', 'prose q');
+  box.innerHTML = `<h4>${name}</h4><fieldset><legend>${q.q}</legend>${q.opts.map((o, i) => `<label class="opt"><input type="radio" name="${id}" value="${i}"><span>${o}</span></label>`).join('')}</fieldset><button type="button">${buttonText}</button><p class="fb" role="status"></p>`;
+  $('button', box).onclick = () => {
+    const c = $('input:checked', box), fb = $('.fb', box);
+    if (!c) { fb.textContent = U.pick; return; }
+    const i = +c.value, ok = i === q.right;
+    fb.innerHTML = `<b class="${ok ? 'r' : 'w'}">${ok ? U.right : U.wrong}</b> ${q.why[i]}`;
+  };
+  for (const r of box.querySelectorAll('input')) r.onchange = () => { $('.fb', box).textContent = ''; };
+  return box;
+}
+
+// ---------- plots ----------
+const ticks = (a, b, n) => { const raw = (b - a) / n, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw * 0.999), out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + st * 1e-6; v += st) out.push(Math.abs(v) < st * 1e-9 ? 0 : v); return { out, dec: Math.max(0, -Math.floor(Math.log10(st) + 1e-9) + (Math.abs(st / p - 2.5) < 1e-6 ? 1 : 0)) }; };
+const logTicks = (a, b, n) => { const lo = Math.ceil(Math.log10(a) - 1e-9), hi = Math.floor(Math.log10(b) + 1e-9), st = Math.max(1, Math.ceil((hi - lo) / n)), out = []; for (let e = lo; e <= hi; e += st) out.push(10 ** e); return out; };
+const at = (pts, x) => { if (x < pts[0][0] || x > pts.at(-1)[0]) return null; let i = pts.findIndex(p => p[0] >= x); if (i < 1) i = 1; const [a, b] = [pts[i - 1], pts[i]]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+
+function makePlot(label) {
+  const fig = el('figure', 'plot');
+  fig.innerHTML = `<figcaption>${label.title}</figcaption><div class="leg"></div><p class="ax">${label.y}</p><svg height="240" tabindex="0" role="img"></svg><p class="ax x">${label.x}</p><p class="tip" role="status"></p><details><summary>${U.table}</summary><div></div></details>`;
+  const svg = $('svg', fig), tip = $('.tip', fig), det = $('details', fig);
+  let g = null, w = 0, cur = null, X, Y, box;
+  const inv = px => { const f = (px - box.l) / (box.r - box.l); return g.x.log ? g.x.min * (g.x.max / g.x.min) ** f : g.x.min + f * (g.x.max - g.x.min); };
+  const fx = v => plain(g.x.show ? g.x.show(v) : sig(v)), fy = v => plain(g.y.show ? g.y.show(v) : sig(v));
+  const read = () => {
+    $('.cross', svg)?.remove();
+    if (cur == null) { tip.textContent = ''; return; }
+    svg.insertAdjacentHTML('beforeend', `<line class="vl cross" x1="${X(cur)}" x2="${X(cur)}" y1="${box.t}" y2="${box.b}"/>`);
+    tip.textContent = `${fx(cur)}: ` + g.series.map(s => { const v = at(s.pts, cur); return v == null ? null : (s.name ? `${s.name} ` : '') + fy(v); }).filter(Boolean).join(', ');
+  };
+  const table = () => { if (!det.open || !g) return; const xs = Array.from({ length: 11 }, (_, i) => inv(box.l + (box.r - box.l) * i / 10));
+    det.lastElementChild.innerHTML = `<table><thead><tr><th scope="col">${label.x}</th>${g.series.map(s => `<th scope="col">${s.name || label.y}</th>`).join('')}</tr></thead><tbody>${xs.map(x => `<tr><th scope="row">${fx(x)}</th>${g.series.map(s => { const v = at(s.pts, x); return `<td>${v == null ? '' : fy(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`; };
+  function draw() {
+    if (!g || !w) return;
+    const xt = g.x.log ? { out: logTicks(g.x.min, g.x.max, w < 420 ? 4 : 6) } : ticks(g.x.min, g.x.max, w < 420 ? 4 : 6), yt = g.y.log ? { out: logTicks(g.y.min, g.y.max, 5) } : ticks(g.y.min, g.y.max, 5);
+    const name = (a, t) => v => a.log ? plain(a.show ? a.show(v) : sig(v)) : v.toFixed(t.dec).replace('-', '−'), nx = name(g.x, xt), ny = name(g.y, yt);
+    box = { l: 12 + 7.4 * Math.max(...yt.out.map(v => ny(v).length)), r: w - 14, t: 10, b: 214 };
+    const pos = (a, p, q) => v => { const f = a.log ? Math.log(v / a.min) / Math.log(a.max / a.min) : (v - a.min) / (a.max - a.min); return p + (q - p) * f; };
+    X = pos(g.x, box.l, box.r); const Yr = pos(g.y, box.b, box.t); Y = v => Math.min(box.b + 400, Math.max(-400, Yr(g.y.log ? Math.max(v, g.y.min / 1e3) : v)));
+    const id = `c${++uid}`; let h = `<clipPath id="${id}"><rect x="${box.l}" y="${box.t - 3}" width="${box.r - box.l}" height="${box.b - box.t + 4}"/></clipPath>`;
+    for (const v of yt.out) h += `<line class="grid" x1="${box.l}" x2="${box.r}" y1="${Yr(v)}" y2="${Yr(v)}"/><text x="${box.l - 6}" y="${Yr(v) + 4}" text-anchor="end">${ny(v)}</text>`;
+    for (const v of xt.out) { const px = X(v), a = px > w - 26 ? 'end' : 'middle'; h += `<line class="axis" x1="${px}" x2="${px}" y1="${box.b}" y2="${box.b + 4}"/><text x="${a === 'end' ? box.r + 6 : px}" y="${box.b + 19}" text-anchor="${a}">${nx(v)}</text>`; }
+    h += `<line class="axis" x1="${box.l}" x2="${box.r}" y1="${box.b}" y2="${box.b}"/>`;
+    if (g.vline) { const px = X(g.vline.x), left = px > w / 2; h += `<line class="vl" x1="${px}" x2="${px}" y1="${box.t}" y2="${box.b}"/>`; if (g.vline.name) h += `<text x="${px + (left ? -5 : 5)}" y="${box.t + 12}" text-anchor="${left ? 'end' : 'start'}">${g.vline.name}</text>`; }
+    for (const s of g.series) h += `<path class="ln c${s.c}" clip-path="url(#${id})" d="M${s.pts.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}"/>`;
+    if (g.dot && Number.isFinite(g.dot[1])) h += `<circle class="dot" cx="${X(g.dot[0])}" cy="${Math.min(box.b, Math.max(box.t, Y(g.dot[1])))}" r="6"/>`;
+    svg.setAttribute('viewBox', `0 0 ${w} 240`); svg.innerHTML = h;
+    $('.leg', fig).innerHTML = g.series.length > 1 ? g.series.map(s => `<span><svg viewBox="0 0 26 10" aria-hidden="true"><path class="ln c${s.c}" d="M0 5H26"/></svg>${s.name}</span>`).join('') : '';
+    svg.setAttribute('aria-label', `${label.title}. ${plain(label.y)} / ${plain(label.x)}.` + (g.dot ? ` ${U.now}: ${fx(g.dot[0])}, ${fy(g.dot[1])}.` : ''));
+    read(); table();
+  }
+  svg.onpointermove = e => { if (!g) return; const r = svg.getBoundingClientRect(); cur = inv(Math.min(box.r, Math.max(box.l, (e.clientX - r.left) * w / r.width))); read(); };
+  svg.onpointerleave = () => { if (document.activeElement !== svg) { cur = null; read(); } };
+  svg.onblur = () => { cur = null; read(); };
+  svg.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const p = cur == null ? (box.l + box.r) / 2 : X(cur) + d * (box.r - box.l) / 40; cur = inv(Math.min(box.r, Math.max(box.l, p))); read(); };
+  det.ontoggle = table;
+  new ResizeObserver(() => { const n = Math.round(svg.clientWidth); if (n && n !== w) { w = n; draw(); } }).observe(svg);
+  return { fig, set: d => { g = d; draw(); } };
+}
+
+// ---------- machines ----------
+const still = matchMedia('(prefers-reduced-motion: reduce)'), light = matchMedia('(prefers-color-scheme: light)'), machines = [];
+let paused = still.matches;
+function setPaused(v) { paused = v; for (const m of machines) { m.button.textContent = v ? U.play : U.pause; m.run(); } }
+still.addEventListener('change', () => setPaused(still.matches));
+light.addEventListener('change', () => { for (const m of machines) m.box.dataset.theme = light.matches ? 'light' : 'dark'; });
+function makeMachine(p, n, state, out) {
+  const f = FIGS[p.id], t = T.p[p.id].fig, box = el('div', 'iso fig'), main = p.outputs.find(o => o.main); box.dataset.theme = light.matches ? 'light' : 'dark';
+  box.innerHTML = plateHtml({ fig: `${U.fig} ${n}`, title: t.title, hint: U.figHint, keys: [{ mark: 'lit', label: t.keys[0] }, { mark: 'raised', label: t.keys[1] }, { mark: 'dim', label: U.figBook }], caption: t.caption,
+    body: `<div class="iso-stage"><svg class="iso-svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${t.alt}"><g></g><g></g><g></g></svg></div>` });
+  const button = el('button', 'motion', paused ? U.play : U.pause); button.type = 'button'; button.onclick = () => setPaused(!paused); box.append(button);
+  const [back, mid, front] = box.querySelectorAll('.iso-stage svg > g'), say = $('[data-readout]', box);
+  const book = f.pose(state, out); let now = book, goal = book, phase = 1.1, frame = 0, last = 0, visible = false, moving = false;
+  const scene = () => { const s = f.scene(now, book); back.innerHTML = s.back; front.innerHTML = s.front; }, live = () => { mid.innerHTML = f.live(now, phase); };
+  function tick(time) {
+    const dt = last ? Math.min((time - last) / 1000, 1 / 30) : 1 / 60; last = time;
+    if (moving) {
+      const next = { ...goal }, u = 1 - Math.exp(-dt / 0.13); moving = false;
+      for (const key in goal) if (typeof goal[key] === 'number' && Math.abs(goal[key] - now[key]) > 1e-3 * (1 + Math.abs(goal[key]))) { next[key] = now[key] + (goal[key] - now[key]) * u; moving = true; }
+      now = next; scene();
+    }
+    if (!paused) phase += dt * 3.2 * now.rate;
+    live(); frame = visible && (moving || !paused) ? requestAnimationFrame(tick) : 0;
+  }
+  const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
+  new IntersectionObserver(es => { visible = es.at(-1).isIntersecting; run(); }, { rootMargin: '120px 0px' }).observe(box);
+  const m = { box, button, run, set(s, o) { goal = f.pose(s, o); say.textContent = plain(main.show(o, s)); if (still.matches) { now = goal; scene(); live(); } else { moving = true; run(); } } };
+  scene(); live(); machines.push(m); return m;
+}
+
+// ---------- one problem ----------
+function build(p, n) {
+  const t = T.p[p.id], sec = el('section', 'prob'); sec.id = p.id; sec.setAttribute('aria-labelledby', `${p.id}-h`);
+  const def = Object.fromEntries(p.controls.map(c => [c.k, c.def])), bookOut = p.calc(def);
+  let state = { ...def }, before = null, lastKey = null, lastOut = bookOut;
+
+  const head = el('div', 'prose', `<h3 id="${p.id}-h">${n}. ${t.title}</h3><p class="idea">${t.idea}</p><p>${t.situation}</p><p class="ref">${U.ref}: ${t.ref}.</p>`);
+  const lab = el('div', 'lab'), left = el('div'), right = el('div'), inputs = {};
+  for (const c of p.controls) {
+    const box = el('div', 'ctl'), id = `${p.id}-${c.k}`, sym = t.sym[c.k] ? ` <i class="v">${t.sym[c.k]}</i>` : '';
+    if (c.options) {
+      const names = t.opts[c.k];
+      if (c.options.length > 3) { box.innerHTML = `<label for="${id}">${t.controls[c.k]}${sym}</label><select id="${id}">${c.options.map(o => `<option value="${o}">${names[o]}</option>`).join('')}</select>`; const s = $('select', box); s.onchange = () => change(c.k, s.value, true); inputs[c.k] = v => { s.value = v; }; }
+      else { box.innerHTML = `<fieldset><legend>${t.controls[c.k]}${sym}</legend><div class="seg">${c.options.map(o => `<label class="opt"><input type="radio" name="${id}" value="${o}"><span>${names[o]}</span></label>`).join('')}</div></fieldset>`; const rs = [...box.querySelectorAll('input')]; for (const r of rs) r.onchange = () => change(c.k, r.value, true); inputs[c.k] = v => { for (const r of rs) r.checked = r.value === v; }; }
+    } else {
+      const lg = c.log, to = v => lg ? 1000 * Math.log(v / c.min) / Math.log(c.max / c.min) : v, from = x => lg ? (x <= 0 ? c.min : x >= 1000 ? c.max : c.min * (c.max / c.min) ** (x / 1000)) : x;
+      box.innerHTML = `<div class="top"><label for="${id}">${t.controls[c.k]}${sym}</label><output for="${id}"></output></div><input type="range" id="${id}" min="${lg ? 0 : c.min}" max="${lg ? 1000 : c.max}" step="${lg ? 1 : c.step}">`;
+      const r = $('input', box), out = $('output', box);
+      r.oninput = () => change(c.k, from(+r.value)); r.onchange = () => { lastKey = null; };
+      inputs[c.k] = (v, drag) => { if (!drag) r.value = to(v); out.innerHTML = c.show(v); r.setAttribute('aria-valuetext', plain(c.show(v))); };
+    }
+    left.append(box);
+  }
+  const reset = el('button', '', U.reset); reset.type = 'button'; left.append(reset);
+  const why = el('p', 'why'); why.setAttribute('role', 'status'); left.append(why);
+  const warn = el('p', 'warn'); warn.hidden = true; left.append(warn);
+  const tab = el('table', '', `<caption class="note" style="text-align:left">${U.values}</caption><thead><tr><th scope="col">${U.result}</th><th scope="col">${U.now}</th><th scope="col">${U.book}</th></tr></thead><tbody>${p.outputs.map(o => `<tr${o.main ? ' class="main"' : ''}><th scope="row">${t.outs[o.k]}</th><td></td><td>${o.show(bookOut, def)}</td></tr>`).join('')}</tbody>`);
+  left.append(tab); const cells = [...tab.querySelectorAll('tbody tr td:nth-child(2)')];
+  const machine = makeMachine(p, n, def, bookOut); right.append(machine.box);
+  const plots = p.plots.map(d => { const m = makePlot(t.plots[d.k]); right.append(m.fig); return { d, m }; });
+  lab.append(left, right);
+  const theory = el('div', 'prose', `<h4>${S.theory}</h4>${t.theory}<dl>${t.symbols.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`);
+  const steps = el('div', 'prose', `<h4>${S.steps}</h4><ol class="steps"></ol>`), limits = el('div', 'prose', `<h4>${S.limits}</h4><p>${t.limits}</p>`);
+  sec.append(head, question(t.predict, S.predict, U.check), el('h4', '', S.interact), lab, theory, steps, limits, question(t.check, S.check, U.check));
+
+  // One line of cause and effect, comparing with the state before this control was moved.
+  function explain(key, a, oa, b, ob) {
+    const c = p.controls.find(q => q.k === key), name = t.controls[key].replace(/ \(added\)$/, '');
+    if (a[key] === b[key]) return '';
+    const cause = c.options ? `${name} ${U.to} “${t.opts[key][b[key]]}”` : `${name} ${b[key] > a[key] ? U.up : U.down}`, moved = [], still = [];
+    for (const q of p.outputs) {
+      const sa = q.show(oa, a), sb = q.show(ob, b), label = t.outs[q.k], lead = label;
+      if (sa === sb) { still.push(lead); continue; }
+      const va = q.val ? q.val(oa) : num(sa), vb = q.val ? q.val(ob) : num(sb);
+      moved.push(typeof va === 'number' && typeof vb === 'number' && Number.isFinite(va) && Number.isFinite(vb) && va !== vb ? `${lead} ${vb > va ? U.up : U.down}` : `${lead} ${U.becomes} ${sb}`);
+    }
+    return `<b>${cause}</b>${moved.length ? `, ${U.then}: ${moved.join('; ')}.` : '.'}${still.length ? ` ${U.noChange}: ${still.join('; ')}.` : ''}`;
+  }
+  function render(drag) {
+    const out = p.calc(state);
+    for (const c of p.controls) inputs[c.k](state[c.k], drag === c.k);
+    p.outputs.forEach((o, i) => { cells[i].innerHTML = o.show(out, state); });
+    const w = p.warn?.(out); warn.hidden = !w; warn.textContent = w || '';
+    $('.steps', steps).innerHTML = t.steps(state, out, p.extra?.(state)).map(s => `<li>${s}</li>`).join('');
+    for (const { d, m } of plots) m.set(d.data(state, out));
+    machine.set(state, out);
+    lastOut = out; return out;
+  }
+  let queued = false;
+  function change(k, v, once) {
+    if (k !== lastKey || once) { before = { s: { ...state }, o: lastOut }; lastKey = k; }
+    state = { ...state, [k]: v };
+    if (queued) return; queued = true;
+    requestAnimationFrame(() => { queued = false; const o = render(k); why.innerHTML = p.controls.every(c => state[c.k] === def[c.k]) ? U.same : explain(k, before.s, before.o, state, o); });
+  }
+  reset.onclick = () => { state = { ...def }; lastKey = null; render(); why.textContent = U.same; };
+  why.textContent = U.same; render();
+  return sec;
+}
+// Reads a displayed value back as a number so the arrow follows what the reader sees.
+function num(h) {
+  const m = String(h).replace(/−/g, '-').replace(/,/g, '').match(/^(-?[\d.]+)(?: × 10<sup>(-?\d+)<\/sup>)?(?: ([GMkmµnpf])?(?:Hz|m|s|Pa|g|W|V|Ω)\b)?/u);
+  if (!m) return NaN;
+  const e = { G: 9, M: 6, k: 3, m: -3, 'µ': -6, n: -9, p: -12, f: -15 }[m[3]] ?? 0;
+  return +m[1] * 10 ** (+(m[2] || 0) + e);
+}
+
+// ---------- page ----------
+const main = $('main'), nav = $('nav > div');
+let n = 0;
+T.groups.forEach((g, gi) => {
+  const box = el('div', 'group', `<h2>${g.title}</h2>`); nav.append(el('p', '', g.title)); const ol = el('ol'); nav.append(ol);
+  for (const p of PROBLEMS.filter(q => q.group === gi)) { n++; box.append(build(p, n)); ol.append(el('li', '', `<a href="#${p.id}">${n}. ${T.p[p.id].title}</a>`)); }
+  box.append(el('div', 'recap', `<p>${g.recap}</p>${g.next ? `<p>${g.next}</p>` : ''}`)); main.append(box);
+});
+const links = [...nav.querySelectorAll('a')], seen = new Set();
+const spy = new IntersectionObserver(es => {
+  for (const e of es) e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id);
+  const cur = PROBLEMS.find(p => seen.has(p.id))?.id;
+  for (const a of links) a.hash === `#${cur}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}, { rootMargin: '-20% 0px -60% 0px' });
+for (const p of PROBLEMS) spy.observe(document.getElementById(p.id));
+
+return {  };
+})();
+</script>
+</body>
+</html>
