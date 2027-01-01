@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrication engineering</title>
+<style>
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+:root{--bg:#fff;--ink:#191919;--soft:#666;--line:#ddd;--grid:#e7e7e7;--s1:#257de0;--s2:#c2551b;--panel:#f6f6f6}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--soft:#a6a6a6;--line:#444;--grid:#303030;--s1:#4b97ec;--s2:#d9703a;--panel:#232323}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:68rem;padding:1rem 1.25rem 3rem;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,"Segoe UI",sans-serif}
+h1{font-size:1.9rem;line-height:1.2}h2{font-size:1.4rem;margin:3rem 0 .25rem;border-top:1px solid var(--line);padding-top:1.5rem}h3{font-size:1.05rem;margin:1.5rem 0 .4rem}
+p,li{max-width:44rem}.source,.tip,footer{color:var(--soft);font-size:.9rem}a{color:inherit}
+nav ol{columns:3 14rem;padding-left:1.4rem}.safety,.note,.cause{border-left:3px solid var(--line);padding-left:.75rem}
+fieldset{border:0;padding:0;margin:0 0 .75rem}legend{padding:0;margin-bottom:.3rem}fieldset label{display:block;padding:.4rem 0;min-height:2.4rem}
+.pick label{display:inline-block;margin-right:1rem}
+.lab{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:2rem;margin-top:1rem}
+.row{display:grid;grid-template-columns:1fr auto;gap:0 .75rem;margin-bottom:.7rem}.row input{grid-column:1/-1;width:100%;height:2rem;accent-color:var(--s1)}output{font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;padding:.5rem 1rem;border:1px solid var(--soft);border-radius:4px;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.figure .iso-figure{margin:0 0 1rem}.figure .iso-plate{padding:40px 8px 44px;box-shadow:0 0 0 1px var(--line)}.figure .iso-legend{font-size:.9rem;color:var(--soft)}
+.iso{--dope:#1f5fd6;--heat:#e8590c;--water:#1f6fd6;--cavity:#c9c9c4;--melt:#efefec}.iso[data-theme="dark"]{--dope:#4d8dff;--heat:#ff8a3d;--water:#5aa2ff;--cavity:#050505;--melt:#262626}
+.dope{fill:var(--dope)}.dim{fill:#000}.heat{fill:var(--heat)}.glass{fill:var(--anatomy-mid)}.cavity{fill:var(--cavity)}.melt{fill:var(--melt)}.level{fill:var(--anatomy-mid)}.level2{fill:var(--anatomy-lit)}
+.book{fill:none;stroke:var(--heat);stroke-width:2;stroke-linecap:round}.joint{fill:none;stroke:var(--dope);stroke-width:1.6}.old{fill:none;stroke:var(--anatomy-lit);stroke-width:1;stroke-dasharray:4 3}
+.water circle{fill:var(--water)}.warm circle{fill:var(--heat)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.4rem .5rem .4rem 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}thead th{color:var(--soft);font-size:.9rem}.moved{font-weight:650}
+.eq{white-space:pre-wrap;font-family:Cambria,Georgia,serif;font-size:1.15rem;overflow-wrap:anywhere}
+.plot svg{display:block;max-width:100%;height:auto;touch-action:pan-y}.plot text{fill:var(--soft);font-size:12px}.plot path{fill:none;stroke-width:2}.grid{stroke:var(--grid)}.hair{stroke:var(--soft)}.s1{stroke:var(--s1)}.s2{stroke:var(--s2);stroke-dasharray:6 4}.mark{fill:var(--s1);stroke:var(--bg);stroke-width:2}
+.tip{min-height:1.5em;margin:1rem 0 .25rem}.key{display:flex;gap:1.25rem;font-size:.9rem;margin:.25rem 0}.key i{display:inline-block;width:1.4rem;border-top:2px solid var(--s1);margin-right:.4rem;vertical-align:middle}.key .k2{border-top:2px dashed var(--s2)}
+@media(max-width:46rem){.lab{grid-template-columns:minmax(0,1fr);gap:1rem}h1{font-size:1.5rem}}
+sub,sup{line-height:0}
+</style>
+</head>
+<body class="iso">
+<script type="module">
+const k = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml, ISO_CSS };
+})();
+const { plateHtml, figureSvg } = k;
+const m = (() => {
+// Pure models: inputs in, all outputs out. No drawing code. Units are in the names or comments.
+// Page numbers are the printed ones in Campbell, "Fabrication Engineering at the Micro- and Nanoscale".
+const KEV = 8.617e-5;       // eV/K, Appendix III
+const KB = 1.3806e-23, AMU = 1.6605e-27, TORR = 133.322;
+const N_SI = 5e22;          // silicon atoms per cm3, as rounded in Example 2.4
+const K = (C) => C + 273.15;
+const arr = (D0, Ea, C) => D0 * Math.exp(-Ea / (KEV * K(C)));
+
+// 1. Czochralski boule. Eq 2.13 and 2.14, Table 2.1 (pp. 27-28)
+const SEG = { B: 0.8, P: 0.35, As: 0.3, Sb: 0.023, Al: 0.002 };
+function boule({ dopant, C0, X, film }) {      // C0 ppm in melt, X fraction frozen, film = Vb/D
+  const k = SEG[dopant];
+  const ke = k / (k + (1 - k) * Math.exp(-film));
+  const at = (x) => ke * C0 * Math.pow(1 - x, ke - 1); // ppm in solid
+  const top = at(0), here = at(X);
+  const melt = here / ke;
+  const xMelt = 1 - Math.pow(ke, 1 / (1 - ke));        // where the solid reaches C0
+  return { k, ke, top, here, hereCm3: here * 1e-6 * N_SI, topCm3: top * 1e-6 * N_SI, melt, ratio: here / top, xMelt, at };
+}
+
+// 2. Predeposition then drive-in of arsenic. Eq 3.15-3.21, Table 3.2 (pp. 47-52)
+const dAs = (C) => arr(0.066, 3.44, C) + arr(12, 4.05, C); // cm2/s, intrinsic (n = ni)
+function drive({ Cs, T1, t1, T2, t2, CB }) {   // cm-3, C, min, C, h, cm-3
+  const D1 = dAs(T1), D2 = dAs(T2);
+  const L1 = Math.sqrt(D1 * t1 * 60), L2 = Math.sqrt(D2 * t2 * 3600);   // cm
+  const Q = (2 / Math.sqrt(Math.PI)) * Cs * L1;
+  const surf = Q / (Math.sqrt(Math.PI) * L2);
+  const xj = surf > CB ? 2 * L2 * Math.sqrt(Math.log(surf / CB)) : null;
+  return { D1, D2, L1um: L1 * 1e4, L2um: L2 * 1e4, Q, surf, xjUm: xj === null ? null : xj * 1e4,
+    ok: L2 >= 4 * L1, at: (um) => surf * Math.exp(-Math.pow(um / (2 * L2 * 1e4), 2)) };
+}
+
+// 3. Deal-Grove steam oxidation. Eq 4.11-4.12, Table 4.1 (pp. 76-81)
+const WET = [[920, 0.5, 0.203], [1000, 0.226, 0.287], [1100, 0.11, 0.51], [1200, 0.05, 0.72]];
+function wetAB(C) {                             // straight line in log value against 1/T between table rows
+  let i = 0; while (i < WET.length - 2 && C > WET[i + 1][0]) i++;
+  const [a, b] = [WET[i], WET[i + 1]];
+  const f = (1 / K(C) - 1 / K(a[0])) / (1 / K(b[0]) - 1 / K(a[0]));
+  const mix = (p, q) => Math.exp(Math.log(p) + f * (Math.log(q) - Math.log(p)));
+  return { A: mix(a[1], b[1]), B: mix(a[2], b[2]) };   // um, um2/h
+}
+function oxide({ T, t, t0 }) {                  // C, min, um already there
+  const { A, B } = wetAB(T);
+  const tau = (t0 * t0 + A * t0) / B;                  // h
+  const at = (min) => (-A + Math.sqrt(A * A + 4 * B * (min / 60 + tau))) / 2;
+  const tox = at(t), rate = B / (2 * tox + A);         // um/h now
+  const bare = (-A + Math.sqrt(A * A + (4 * B * t) / 60)) / 2;
+  return { A, B, tau, tox, rate, grown: tox - t0, wrongSum: t0 + bare, start: B / (2 * t0 + A), at };
+}
+
+// 4. Implant. Eq 5.14 (p. 115), ranges read off Figure 5.9 (p. 118) by eye, good to about 5%
+const RANGE = { // keV: [projected range, straggle] in angstrom
+  B: { 25: [870, 338], 50: [1710, 494], 75: [2555, 614], 100: [3230, 717], 150: [4520, 868], 200: [5555, 990] },
+  P: { 25: [310, 103], 50: [625, 194], 100: [1250, 353], 150: [1875, 486], 200: [2490, 600] },
+  As: { 25: [190, 41], 50: [325, 69], 100: [580, 120], 150: [833, 169], 200: [1090, 217] } };
+function range(ion, E) {
+  const t = Object.entries(RANGE[ion]).map(([e, v]) => [+e, ...v]);
+  let i = 0; while (i < t.length - 2 && E > t[i + 1][0]) i++;
+  const f = (E - t[i][0]) / (t[i + 1][0] - t[i][0]);
+  return { Rp: t[i][1] + f * (t[i + 1][1] - t[i][1]), dRp: t[i][2] + f * (t[i + 1][2] - t[i][2]) };
+}
+function implant({ ion, E, dose, CB }) {        // keV, cm-2, cm-3
+  const { Rp, dRp } = range(ion, E);
+  const peak = dose / (Math.sqrt(2 * Math.PI) * dRp * 1e-8);
+  const at = (A) => peak * Math.exp(-Math.pow((A - Rp) / dRp, 2) / 2);
+  const half = peak > CB ? dRp * Math.sqrt(2 * Math.log(peak / CB)) : null;
+  const deep = half === null ? null : Rp + half;
+  const shallow = half === null || Rp - half <= 0 ? null : Rp - half;
+  return { Rp, dRp, peak, deep, shallow, surface: at(0), at };
+}
+
+// 5. Annealing a very shallow boron layer. Eq 3.18-3.21, Table 3.2 (pp. 47, 51), Problem 3.7 (p. 70)
+const dB = (C) => arr(0.037, 3.46, C) + arr(0.41, 3.46, C);
+function anneal({ T, t, dose, CB }) {           // C, s, cm-2, cm-3
+  const D = dB(T), L = Math.sqrt(D * t);
+  const surf = dose / (Math.sqrt(Math.PI) * L);
+  const xj = surf > CB ? 2 * L * Math.sqrt(Math.log(surf / CB)) : null;
+  return { D, Lnm: L * 1e7, surf, xjNm: xj === null ? null : xj * 1e7, crowded: surf > 1e20,
+    at: (nm) => surf * Math.exp(-Math.pow(nm / (2 * L * 1e7), 2)) };
+}
+
+// 6. Rapid thermal processing. Eq 6.4 (p. 142), Example 6.1, Problem 6.5 (p. 158), Appendix II
+const SIGMA = 5.6697e-12, CP = 0.7, RHO = 2.33;  // W/cm2K4, J/gK, g/cm3
+function rtp({ T, eps, D, h, ramp, faces }) {    // C, -, mm, um, C/s, 1 or 2
+  const area = Math.PI * Math.pow(D / 20, 2);           // cm2, one face
+  const lossPer = eps * SIGMA * Math.pow(K(T), 4);      // W/cm2
+  const hold = lossPer * area * faces;
+  const heatCap = CP * RHO * h * 1e-4 * area;           // J/C
+  const extra = heatCap * ramp;
+  return { area, lossPer, hold, heatCap, extra, total: hold + extra, cool: hold / heatCap };
+}
+const convect = ({ hc, Tg, Tw, cp, mm }) => (hc * (Tg - Tw)) / (cp * RHO * mm / 10); // C/s, Example 6.1
+
+// 7. Plasma etch loading. Eq 11.8 (p. 298)
+function etch({ R0, kA, n, film }) {             // A/min, per wafer, wafers, A
+  const at = (m) => R0 / (1 + m * kA);
+  const rate = at(n), clear = film / rate, planned = film / at(1);
+  return { rate, clear, planned, left: Math.max(0, film - rate * planned), removed: n * rate, at };
+}
+const fitLoading = (R1, R2) => { const r = R1 / R2, kA = (r - 1) / (2 - r); return { kA, R0: R1 * (1 + kA) }; };
+
+// 8. Evaporating aluminium. Eq 12.2, 12.8 (pp. 325-328). Vapour pressure: line in log P against 1/T
+// through the two values printed in the text: 1e-3 torr at 1100 C (p. 328), 1e-2 torr at 1250 C (p. 325).
+const VB = Math.LN10 / (1 / K(1100) - 1 / K(1250));
+const pAl = (C) => 1e-3 * Math.exp(-VB * (1 / K(C) - 1 / K(1100)));
+const hit = (Ptorr, TK, M) => (Ptorr * TORR) / Math.sqrt(2 * Math.PI * KB * TK * M * AMU); // per m2 s
+function evap({ T, r, d, pw }) {                 // C, cm, cm, torr of water
+  const P = pAl(T), rho = 2700, M = 27;
+  const A = Math.PI * Math.pow(d / 200, 2);             // m2
+  const leave = hit(P, K(T), M);
+  const al = (leave * A) / (4 * Math.PI * Math.pow(r / 100, 2));
+  const rate = (al * M * AMU) / rho;                    // m/s
+  const water = hit(pw, 300, 18);
+  return { P, leave, al, water, ratio: al / water, rateA: rate * 1e10 * 60, share: water / (al + water) };
+}
+
+// 9. CVD: reaction and gas supply in series. Problem 13.5 (p. 385), section 13.4 (p. 366)
+function cvd({ T, Ea, supply }) {                // C, eV, A/min ceiling set by the gas flow
+  const reactAt = (C) => 1000 * Math.exp((-Ea / KEV) * (1 / K(C) - 1 / K(700)));
+  const at = (C) => { const a = reactAt(C); return (a * supply) / (a + supply); };
+  const react = reactAt(T), rate = at(T);
+  const sens = (100 * (at(T + 1) - rate)) / rate;       // % per degree
+  return { react, rate, sens, limit: react < supply / 3 ? "reaction" : react > supply * 3 ? "supply" : "both", reactAt, at };
+}
+
+return { boule, drive, oxide, implant, anneal, rtp, etch, evap, cvd };
+})();
+// What each problem lets the learner change, what it reports and what it plots. No words (text.en.mjs) and no figures (figs.mjs).
+
+const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const sci = (v, d = 1) => { let [a, e] = v.toExponential(d).split("e"); return `${a} × 10${[...String(+e)].map((c) => SUP[c]).join("")}`; };
+const sig = (v, d = 3) => {
+  if (v === 0) return "0";
+  if (v >= 1e6 || v < 1e-3) return sci(v, d - 1);
+  const dec = Math.max(0, d - 1 - Math.floor(Math.log10(v)));
+  return (+v.toFixed(dec)).toLocaleString("en-US", { maximumFractionDigits: dec, minimumFractionDigits: Math.min(dec, 1) && v < 100 ? Math.min(dec, 2) : 0 });
+};
+const pts = (f, a, b, n = 120) => Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [x, f(x)]; });
+const lin = (id, min, max, step, book, show) => ({ id, min, max, step, book, show });
+const pow = (id, min, max, book) => ({ id, min, max, step: 0.05, book, show: (v) => sci(10 ** v) }); // slider holds log10
+const pick = (id, options, book) => ({ id, options, book });
+const u = (unit, d) => (v) => `${d === undefined ? v : v.toFixed(d)}${unit}`;
+
+// track: the numbers followed in the cause-and-effect line. Keys match T.problems[id].results.
+const problems = [
+  { id: "boule", controls: [pick("dopant", ["B", "P", "As", "Sb"], "B"), lin("C0", 0.1, 10, 0.1, 1, u(" ppm", 1)), lin("X", 0, 0.95, 0.01, 0, u("", 2)), lin("film", 0, 3, 0.1, 0, u("", 1))],
+    model: m.boule,
+    track: (r) => ({ top: r.top, here: r.here, melt: r.melt, xMelt: r.xMelt }),
+    view: (s, r) => ({ k: r.k, ke: sig(r.ke), C0: s.C0.toFixed(1), X: s.X.toFixed(2), film: s.film.toFixed(1), top: `${sig(r.top)} ppm`, here: `${sig(r.here)} ppm`, hereCm3: `${sig(r.hereCm3)} cm⁻³`, melt: `${sig(r.melt)} ppm`, xMelt: sig(r.xMelt), ratio: sig(r.ratio), pow: (r.ke - 1).toFixed(3).replace("-", "−") }),
+    plot: (s, r) => ({ log: true, x: [0, 0.95], series: [["solid", pts(r.at, 0, 0.95)], ["melt", pts((x) => r.at(x) / r.ke, 0, 0.95)]], mark: [s.X, r.here] }) },
+
+  { id: "drive", controls: [lin("T1", 950, 1150, 10, 1100, u(" °C")), lin("t1", 1, 60, 1, 5, u(" min")), lin("T2", 1000, 1200, 10, 1200, u(" °C")), lin("t2", 0.5, 24, 0.5, 6, u(" h", 1)), pow("CB", 14, 18, 15)],
+    model: (s) => m.drive({ ...s, Cs: 2e21, CB: 10 ** s.CB }),
+    track: (r) => ({ Q: r.Q, surf: r.surf, xj: r.xjUm ?? 0 }),
+    view: (s, r, W) => ({ ...s, CB: `${sci(10 ** s.CB)} cm⁻³`, D1: sci(r.D1), D2: sci(r.D2), L1: `${sig(r.L1um)} µm`, L2: `${sig(r.L2um)} µm`, Q: `${sci(r.Q)} cm⁻²`, surf: `${sci(r.surf)} cm⁻³`, xj: r.xjUm === null ? W.noJunction : `${sig(r.xjUm)} µm`, ok: r.ok }),
+    plot: (s, r) => { const w = r.xjUm ? r.xjUm * 1.25 : r.L2um * 5; return { log: true, floor: 10 ** s.CB / 10, x: [0, w], series: [["dopant", pts(r.at, 0, w)], ["background", [[0, 10 ** s.CB], [w, 10 ** s.CB]]]], mark: r.xjUm && [r.xjUm, 10 ** s.CB] }; } },
+
+  { id: "oxide", controls: [lin("T", 920, 1200, 10, 920, u(" °C")), lin("t", 0, 480, 10, 120, u(" min")), lin("t0", 0, 1, 0.01, 0.1, u(" µm", 2))],
+    model: m.oxide,
+    track: (r) => ({ tox: r.tox, grown: r.grown, rate: r.rate, tau: r.tau }),
+    view: (s, r) => ({ T: s.T, t: s.t, th: sig(s.t / 60), t0: s.t0.toFixed(2), A: sig(r.A), B: sig(r.B), tau: `${sig(r.tau)} h`, tox: `${sig(r.tox)} µm`, grown: `${sig(r.grown)} µm`, rate: `${sig(r.rate * 1000)} nm/h`, wrong: `${sig(r.wrongSum)} µm`, total: sig(s.t / 60 + r.tau) }),
+    plot: (s, r) => ({ x: [0, 480], series: [["oxide", pts(r.at, 0, 480)]], mark: [s.t, r.tox] }) },
+
+  { id: "implant", controls: [pick("ion", ["B", "P", "As"], "P"), lin("E", 25, 200, 5, 150, u(" keV")), pow("dose", 11, 16, 15), pow("CB", 14, 18, 16)],
+    model: (s) => m.implant({ ...s, dose: 10 ** s.dose, CB: 10 ** s.CB }),
+    track: (r) => ({ Rp: r.Rp, dRp: r.dRp, peak: r.peak, deep: r.deep ?? 0 }),
+    view: (s, r, W) => ({ E: s.E, dose: sci(10 ** s.dose), CB: sci(10 ** s.CB), Rp: `${sig(r.Rp / 10)} nm`, dRp: `${sig(r.dRp / 10)} nm`, peak: `${sci(r.peak)} cm⁻³`, deep: r.deep === null ? W.noJunction : `${sig(r.deep / 10)} nm`, shallow: r.deep === null ? W.noJunction : r.shallow === null ? W.reachesSurface : `${sig(r.shallow / 10)} nm`, two: r.shallow !== null, any: r.deep !== null }),
+    plot: (s, r) => { const w = (r.Rp + 6 * r.dRp) / 10; return { log: true, floor: 10 ** s.CB / 10, x: [0, w], series: [["dopant", pts((x) => r.at(x * 10), 0, w)], ["background", [[0, 10 ** s.CB], [w, 10 ** s.CB]]]], mark: r.deep && [r.deep / 10, 10 ** s.CB] }; } },
+
+  { id: "anneal", controls: [lin("T", 850, 1100, 10, 1000, u(" °C")), pow("t", 0, 2.5, 1), pow("dose", 13, 16, 15), pow("CB", 15, 18, 17)].map((c) => (c.id === "t" ? { ...c, show: (v) => `${sig(10 ** v, 2)} s` } : c)),
+    model: (s) => m.anneal({ T: s.T, t: 10 ** s.t, dose: 10 ** s.dose, CB: 10 ** s.CB }),
+    track: (r) => ({ xj: r.xjNm ?? 0, surf: r.surf, L: r.Lnm }),
+    view: (s, r, W) => ({ T: s.T, t: sig(10 ** s.t, 2), dose: sci(10 ** s.dose), CB: sci(10 ** s.CB), D: sci(r.D), L: `${sig(r.Lnm)} nm`, surf: `${sci(r.surf)} cm⁻³`, xj: r.xjNm === null ? W.noJunction : `${sig(r.xjNm)} nm`, crowded: r.crowded }),
+    plot: (s, r) => { const w = r.xjNm ? r.xjNm * 1.25 : r.Lnm * 5; return { log: true, floor: 10 ** s.CB / 10, x: [0, w], series: [["dopant", pts(r.at, 0, w)], ["background", [[0, 10 ** s.CB], [w, 10 ** s.CB]]]], mark: r.xjNm && [r.xjNm, 10 ** s.CB] }; } },
+
+  { id: "rtp", controls: [lin("T", 400, 1200, 10, 950, u(" °C")), lin("eps", 0.3, 1, 0.05, 0.7, u("", 2)), lin("ramp", 0, 300, 10, 100, u(" °C/s")), lin("D", 100, 300, 50, 200, u(" mm")), pick("faces", [1, 2], 1)],
+    model: (s) => m.rtp({ ...s, h: 700 }),
+    track: (r) => ({ hold: r.hold, extra: r.extra, total: r.total, cool: r.cool }),
+    view: (s, r) => ({ T: s.T, K: Math.round(s.T + 273), eps: s.eps.toFixed(2), ramp: s.ramp, D: s.D, faces: s.faces, area: sig(r.area), loss: sig(r.lossPer), cap: sig(r.heatCap), hold: `${sig(r.hold / 1000)} kW`, extra: `${sig(r.extra / 1000)} kW`, total: `${sig(r.total / 1000)} kW`, cool: `${sig(r.cool)} °C/s` }),
+    plot: (s, r) => { const f = (T) => m.rtp({ ...s, T, h: 700 }); return { x: [400, 1200], series: [["hold", pts((T) => f(T).hold / 1000, 400, 1200)], ["total", pts((T) => f(T).total / 1000, 400, 1200)]], mark: [s.T, r.total / 1000] }; } },
+
+  { id: "etch", controls: [lin("n", 1, 6, 1, 2, u("")), lin("R0", 100, 800, 10, 400, u(" Å/min")), lin("kA", 0, 1, 0.01, 0.33, u("", 2)), lin("film", 1000, 10000, 500, 5000, u(" Å"))],
+    model: (s) => m.etch({ ...s, kA: s.kA === 0.33 ? 1 / 3 : s.kA }),
+    track: (r) => ({ rate: r.rate, clear: r.clear, left: r.left, removed: r.removed }),
+    view: (s, r) => ({ n: s.n, R0: s.R0, kA: s.kA.toFixed(2), film: s.film.toLocaleString("en-US"), denom: (s.R0 / r.rate).toFixed(2), rate: `${sig(r.rate)} Å/min`, clear: `${sig(r.clear)} min`, planned: `${sig(r.planned)} min`, left: `${sig(r.left)} Å`, removed: `${sig(r.removed)} Å/min`, stuck: r.left > 1 }),
+    plot: (s, r) => ({ x: [1, 6], y0: true, series: [["rate", pts(r.at, 1, 6, 50)]], mark: [s.n, r.rate] }) },
+
+  { id: "evap", controls: [lin("T", 1000, 1300, 10, 1100, u(" °C")), lin("r", 20, 80, 5, 40, u(" cm")), lin("d", 1, 10, 0.5, 5, u(" cm", 1)), pow("pw", -9, -5, -6)],
+    model: (s) => m.evap({ ...s, pw: 10 ** s.pw }),
+    track: (r) => ({ rate: r.rateA, al: r.al, water: r.water, ratio: r.ratio }),
+    view: (s, r) => ({ T: s.T, r: s.r, d: s.d.toFixed(1), pw: sci(10 ** s.pw), P: `${sci(r.P)} torr`, leave: sci(r.leave), geo: sci((Math.PI * (s.d / 2) ** 2) / (4 * Math.PI * s.r ** 2)), al: sci(r.al), water: sci(r.water), rate: `${sig(r.rateA)} Å/min`, ratio: sig(r.ratio), dirty: r.ratio < 100 }),
+    plot: (s, r) => ({ log: true, x: [1000, 1300], series: [["al", pts((T) => m.evap({ ...s, T, pw: 10 ** s.pw }).al, 1000, 1300)], ["water", [[1000, r.water], [1300, r.water]]]], mark: [s.T, r.al] }) },
+
+  { id: "cvd", controls: [lin("T", 550, 950, 10, 700, u(" °C")), lin("Ea", 0.5, 3, 0.1, 2, u(" eV", 1)), pow("supply", 3, 7, 7)].map((c) => (c.id === "supply" ? { ...c, show: (v) => `${sci(10 ** v)} Å/min` } : c)),
+    model: (s) => m.cvd({ ...s, supply: 10 ** s.supply }),
+    track: (r) => ({ rate: r.rate, react: r.react, sens: r.sens }),
+    view: (s, r) => ({ T: s.T, K: Math.round(s.T + 273), Ea: s.Ea.toFixed(1), supply: sci(10 ** s.supply), react: `${sig(r.react)} Å/min`, rate: `${sig(r.rate)} Å/min`, sens: `${sig(r.sens)}%`, limit: r.limit }),
+    plot: (s, r) => ({ log: true, x: [550, 950], series: [["rate", pts(r.at, 550, 950)], ["react", pts(r.reactAt, 550, 950)]], mark: [s.T, r.rate] }) },
+];
+
+const start = (p) => Object.fromEntries(p.controls.map((c) => [c.id, c.book]));
+function read(p, T, s) { // everything the page prints for one state
+  const t = T.problems[p.id], r = p.model(s), v = p.view(s, r, T.words);
+  return { r, results: Object.entries(t.results).map(([k, label]) => ({ k, label, value: String(v[k]) })), steps: t.steps(v), note: t.note(v) };
+}
+
+const { figure, SIZE } = (() => {
+// The nine machines. Each layer draws from the settings s and the results r of the problem's own model, so a part can
+// only move when the model does. Layers: "still" is drawn once, "state" when a value changes, "clock" on every frame.
+
+const SIZE = [600, 390];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const span = (v, a, b) => clamp((v - a) / (b - a));
+const logs = (v, a, b) => span(Math.log10(Math.max(v, 1e-30)), a, b); // position of v on a log scale from 10^a to 10^b
+const frac = (v) => v - Math.floor(v);
+const noise = (i, j = 0) => frac(Math.sin(i * 127.1 + j * 311.7) * 43758.5453);
+
+function bench(PL, tops) { // a projection fitted to one machine, and its parts vocabulary
+  const P = k.fitProjection([...k.boxCorners(PL, -17, 0), ...tops], ...SIZE, { pad: 20, azimuth: 45 });
+  const at = (p) => k.iso(p, P), S = k.solidSvg, L = k.lineSvg;
+  const D = (pts, o) => k.dotsSvg(pts.map(at), o);
+  const box = (x, y, w, d, z, h, tone = "mid", o = {}) => S(k.slabOf({ x, y, w, d, r: o.r ?? 1 }, z, h, P, o.r > 3 ? 7 : 3, o.bevel ?? 0), { tone, crease: o.crease ?? "faint", lit: o.lit, inner: o.inner ?? "" });
+  const cyl = (x, y, r, z, h, tone = "mid", o = {}) => S(k.cylinder(x, y, r, z, h, P, o.steps ?? (r > 12 ? 60 : 26), o.bevel ?? 0), { tone, crease: o.crease ?? "faint", lit: o.lit, inner: o.inner ?? "" });
+  const poly = (pts, cls, alpha) => `<path class="${cls}" fill-opacity="${alpha.toFixed(3)}" d="${k.pathOf(pts.map(at), true)}"/>`;
+  const front = (cx, cy, r, z, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const a = (-45 + (180 * i) / n) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a), z]; });
+  const skin = (cx, cy, r, z0, z1, cls, alpha) => poly([...front(cx, cy, r, z1), ...front(cx, cy, r, z0).reverse()], cls, alpha); // tint the visible side of a round part
+  const lid = (cx, cy, r, z, cls, alpha) => poly(k.circleRing(cx, cy, r, 48).map(([x, y]) => [x, y, z]), cls, alpha);
+  const mix = (a) => `style="fill:color-mix(in oklab,var(--dope) ${(100 * a).toFixed(1)}%,var(--anatomy-shade-3))"`;
+  const flat = (pts, a) => `<path ${mix(a)} d="${k.pathOf(pts.map(at), true)}"/>`;
+  const near = (pts) => [...pts].sort((a, b) => a[0] + a[1] - b[0] - b[1]);
+  const h = { P, at, S, L, D, box, cyl, poly, skin, lid, near };
+
+  h.base = () => {
+    const out = [`<path class="iso-halo" d="${k.haloOf(PL, -17, 12, P)}"/>`];
+    for (const [x, y] of near(k.corners(PL, 20))) out.push(cyl(x, y, 7, -17, 1.6, "lo"), cyl(x, y, 5.4, -15.4, 3.4));
+    out.push(S(k.slabOf(PL, -12, 12, P, 8, 1.4), { tone: "mid", inner: L(k.sideSeam(PL, -4, P, 8), { tone: "faint" }) }), L(k.planOutline(k.insetPlan(PL, 4), 0, P), { tone: "lo" }));
+    const sc = k.corners(PL, 9); out.push(L(sc.map(([x, y]) => k.ring(x, y, 2.2, 0, P, 16)).join("")), D(sc.map(([x, y]) => [x, y, 0])));
+    const st = { x: PL.x + 18, y: PL.y + PL.d - 13, w: PL.w - 36, d: 6, r: 1 }; // ruler strip
+    out.push(box(st.x, st.y, st.w, st.d, 0, 0.6, "lo", { crease: "none" }));
+    const t = k.topTicks(st.x + 4, st.x + st.w - 4, 4, 5, st.y + 0.6, 0.6, [2, 3.6], P); out.push(L(t.minor), L(t.major, { tone: "mid" }));
+    return out.join("");
+  };
+  h.plate = (x, y) => box(x, y, 26, 14, 0, 0.8, "lo") + L([20, 15, 18].map((w, i) => k.lineOnTop([x + 3, y + 3.5 + i * 3.5], [x + 3 + w, y + 3.5 + i * 3.5], 0.8, P)).join(""), { free: true }) + D([[x + 24, y + 2, 0.8], [x + 24, y + 12, 0.8]], { size: 0.4 });
+  h.strip = (x, y) => box(x, y, 42, 9, 0, 3, "mid", { bevel: 0.4 }) + [0, 1, 2, 3, 4].map((i) => cyl(x + 5 + i * 8, y + 4.5, 2.4, 3, 2.6, "mid", { steps: 6 }) + cyl(x + 5 + i * 8, y + 4.5, 1, 5.6, 1.6, "mid", { steps: 12, crease: "none" })).join(""); // earth terminals
+  h.post = (x, y, z0, z1, r = 2.6) => cyl(x, y, r + 2, z0, 3) + cyl(x, y, r, z0 + 3, z1 - z0 - 3, "mid", { crease: "none", inner: L([0.33, 0.66].map((f) => k.sideArc(x, y, r, z0 + f * (z1 - z0), P, 14)).join(""), { tone: "faint" }) });
+
+  // console with one knob per slider; a knob's pointer turns 270 degrees over its slider's range
+  h.desk = (x, y, n) => box(x, y, 17, n * 14 + 6, 0, 3, "lo") + box(x + 1, y + 1, 15, n * 14 + 4, 3, 13, "mid", { bevel: 0.6, inner: L(k.sideSeam({ x: x + 1, y: y + 1, w: 15, d: n * 14 + 4, r: 1 }, 7, P, 3), { tone: "faint" }) })
+    + Array.from({ length: n }, (_, i) => { const cy = y + 10 + i * 14, cx = x + 8.5; return L(k.ring(cx, cy, 6.2, 16, P, 28), { tone: "faint" }) + cyl(cx, cy, 4.6, 16, 4) + L(k.knurl(cx, cy, 4.6, 16, 20, 26, P)); }).join("");
+  h.knobs = (x, y, turns) => turns.map((f, i) => { const a = (-135 + 270 * f) * Math.PI / 180, cx = x + 8.5, cy = y + 10 + i * 14; return L(k.lineOnTop([cx, cy], [cx + 4.6 * Math.sin(a), cy - 4.6 * Math.cos(a)], 20, P), { tone: "hi", free: "start" }); }).join("");
+
+  // dial on a post: needle for now, short outer mark for the book's value
+  const turn = (f) => (-140 + 280 * clamp(f)) * Math.PI / 180;
+  h.dial = (x, y, z, r = 15) => h.post(x, y, 0, z) + cyl(x, y, r, z, 7, "mid", { bevel: 0.7 }) + L(k.knurl(x, y, r, z + 3.6, z + 7, 60, P, 0.2)) + L(k.sideArc(x, y, r, z + 3.6, P, 40), { tone: "faint" }) + L(k.ring(x, y, r - 1.8, z + 7, P, 48))
+    + (() => { const t = k.radialTicks(x, y, r - 2.4, 29, 7, z + 7, [1.2, 2.4], P, turn(0), turn(1) - turn(0) + (turn(1) - turn(0)) / 28); return L(t.minor) + L(t.major, { tone: "mid" }); })() + L(k.ring(x, y, 1.5, z + 7, P, 14), { tone: "mid" });
+  h.needle = (x, y, z, r, f, fb, lit) => { const a = turn(f), b = turn(fb), q = (ang, d) => [x + Math.sin(ang) * d, y - Math.cos(ang) * d];
+    return `<path class="book" d="${k.lineOnTop(q(b, r - 1.8), q(b, r + 1.8), z + 7, P)}"/>` + `<path class="iso-line" data-tone="${lit ? "lit" : "hi"}" data-free="" style="stroke-width:1.1" d="${k.lineOnTop(q(a, -2.6), q(a, r - 3), z + 7.2, P)}"/>`; };
+
+  // upright scale beside a sample, with a sliding pointer and a book mark
+  h.scale = (x, y, z0, z1, n = 20) => box(x - 5, y - 3, 14, 14, 0, 3) + box(x, y, 3, 8, 3, z1 + 3, "mid", { r: 0.5 }) + L(k.segment([x + 3, y + 8, 3], [x + 3, y + 8, z1 + 6], P)) + L(Array.from({ length: n + 1 }, (_, i) => { const z = z0 + ((z1 - z0) * i) / n; return k.segment([x + 3, y + 8, z], [x + 3, y + (i % 5 ? 5.8 : 3.6), z], P); }).join(""), { tone: "mid" });
+  h.slide = (x, y, z, zb) => `<path class="book" d="${k.segment([x + 3, y + 8, zb], [x + 3, y, zb], P)}"/>` + box(x - 1.4, y - 1.4, 5.8, 10.8, z - 1.6, 3.2, "hi", { lit: true, r: 0.6 }) + D([[x + 4.4, y + 2, z], [x + 4.4, y + 7, z]], { size: 0.4 });
+
+  // block of silicon cut out of a wafer; tint(depth 0..1) colours its two cut faces and its top
+  h.block = (b, z0, z1, tint, seams = "") => {
+    const { x, y, w, d } = b, n = 48, out = [S(k.extrude([[x, y], [x + w, y], [x + w, y + d], [x, y + d]], z0, z1 - z0, P), { tone: "hi", crease: "lo" })];
+    for (let i = 0; i < n; i++) { const a = tint((i + 0.5) / n); const zt = z1 - ((z1 - z0) * i) / n, zb = z0;
+      out.push(flat([[x + w, y, zt], [x + w, y + d, zt], [x, y + d, zt], [x, y + d, zb], [x + w, y + d, zb], [x + w, y, zb]], a)); }
+    out.push(poly([[x + w, y, z0], [x + w, y + d, z0], [x + w, y + d, z1], [x + w, y, z1]], "dim", 0.08));
+    out.push(flat([[x, y, z1], [x + w, y, z1], [x + w, y + d, z1], [x, y + d, z1]], tint(0)));
+    return out.join("") + L(k.pathOf([[x, y + d, z1], [x + w, y + d, z1], [x + w, y, z1]].map(at)) + k.segment([x + w, y + d, z0], [x + w, y + d, z1], P), { tone: "mid" }) + L(k.pathOf([[x, y + d, z1], [x, y + d, z0], [x + w, y + d, z0], [x + w, y, z0], [x + w, y, z1]].map(at)) + k.pathOf([[x, y + d, z1], [x, y, z1], [x + w, y, z1]].map(at)), { tone: "hi" }) + seams;
+  };
+  h.wrap = (cx, cy, r, z0, z1, a) => flat([...front(cx, cy, r, z1), ...front(cx, cy, r, z0).reverse()], a);
+  h.cap = (cx, cy, r, z, a) => flat(k.circleRing(cx, cy, r, 48).map(([x, y]) => [x, y, z]), a);
+  h.level = (b, z, cls) => `<path class="${cls}" d="${k.pathOf([[b.x, b.y + b.d, z], [b.x + b.w, b.y + b.d, z], [b.x + b.w, b.y, z]].map(at))}"/>`;
+  h.stand = (b, z) => box(b.x - 8, b.y - 8, b.w + 16, b.d + 16, 0, z - 4, "mid", { r: 3, bevel: 0.8 }) + box(b.x - 4, b.y - 4, b.w + 8, b.d + 8, z - 4, 4, "mid", { r: 2 }) + D(k.corners({ x: b.x - 8, y: b.y - 8, w: b.w + 16, d: b.d + 16 }, 2.4).map(([x, y]) => [x, y, z - 4]));
+
+  // column meter: a case with a filled level and a book mark on its right-hand face
+  h.column = (x, y, H) => box(x - 2, y - 2, 16, 18, 0, 4) + box(x, y, 12, 14, 4, H + 6, "mid", { bevel: 0.5 }) + box(x + 1.5, y + 1.5, 9, 11, H + 10, 2.4)
+    + L(k.segment([x + 12, y + 14, 4], [x + 12, y + 14, H + 10], P)) + L(Array.from({ length: 11 }, (_, i) => k.segment([x + 12, y + 14, 7 + (H * i) / 10], [x + 12, y + (i % 5 ? 12.4 : 11.2), 7 + (H * i) / 10], P)).join(""), { tone: "mid" });
+  h.fill = (x, y, H, a, b, cls = "level") => { const z0 = 7 + H * clamp(a), z1 = 7 + H * clamp(b); return poly([[x + 12, y + 2, z0], [x + 12, y + 10, z0], [x + 12, y + 10, z1], [x + 12, y + 2, z1]], cls, 1); };
+  h.well = (x, y, H) => L(k.pathOf([[x + 12, y + 2, 7], [x + 12, y + 10, 7], [x + 12, y + 10, 7 + H], [x + 12, y + 2, 7 + H]].map(at), true));
+  h.mark = (x, y, H, f) => { const z = 7 + H * clamp(f); return `<path class="book" d="${k.segment([x + 12, y, z], [x + 12, y + 14, z], P)}"/>`; };
+  return h;
+}
+
+// A grey level for a concentration: nothing at the background, darkest near the top of the log scale.
+const shade = (c, lo, hi) => 0.88 * logs(c, lo, hi);
+const slider = (p) => (s) => p.controls.filter((c) => !c.options).map((c) => span(s[c.id], c.min, c.max));
+
+function boule() {
+  const h = bench({ x: -112, y: -84, w: 226, d: 168, r: 8 }, [[-76, 0, 176], [10, 0, 176]]), { P, S, L, D, box, cyl, poly, skin, lid, at } = h;
+  const RIM = 40, R = 38, B = 24, heater = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * 2 * Math.PI + 0.08; return [52 * Math.cos(a), 52 * Math.sin(a)]; });
+  const ell = (r, z) => k.circleRing(0, 0, r, 60).map(([x, y]) => at([x, y, z])), hole = ell(R, RIM), [cx, cy] = at([0, 0, RIM]);
+  const bars = (front) => h.near(heater.filter(([x, y]) => (x + y > 0) === front)).map(([x, y]) => cyl(x, y, 2.4, 6, 26, "mid", { steps: 12 })).join("");
+  const ppm = (v) => 0.12 + 0.72 * logs(v, -2, 1.6);
+  return { layers: [["still", () => h.base() + h.plate(-98, 48) + h.strip(34, 58)
+      + box(-96, -16, 32, 32, 0, 6, "mid", { r: 2 }) + box(-91, -11, 22, 22, 6, 150, "mid", { bevel: 0.8, r: 2 }) + L([50, 80, 110].map((z) => k.sideSeam({ x: -91, y: -11, w: 22, d: 22, r: 2 }, z, P, 3)).join(""), { tone: "faint" })
+      + cyl(0, 0, 60, 0, 6, "mid", { bevel: 0.8 }) + L(k.ring(0, 0, 47, 6, P, 60), { tone: "faint" }) + bars(false) + cyl(0, 0, 14, 6, 3)
+      + cyl(0, 0, 44, 9, RIM - 9, "mid", { inner: L([16, 34].map((z) => k.sideArc(0, 0, 44, z, P, 44)).join(""), { tone: "faint" }) })
+      + `<path class="cavity" d="${k.pathOf(hole, true)}"/>` + `<clipPath id="fab-hole"><path d="${k.pathOf(hole, true)}"/></clipPath><clipPath id="fab-pull"><path d="M0 -60H${SIZE[0]}V${cy.toFixed(1)}H0ZM${hole.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L")}Z"/></clipPath>` ],
+    ["state", (s, r) => { const z = 34 - 20 * s.X, len = 6 + 70 * s.X, n = 24, top = z + len; let g = cyl(0, 0, B, z, len, "hi", { lit: true });
+      for (let i = 0; i < n; i++) g += h.wrap(0, 0, B, z, top - (len * i) / n, ppm(r.at((s.X * (i + 0.5)) / n)));
+      g += L(k.sideArc(0, 0, B, z, P, 40), { tone: "lit" }) + h.cap(0, 0, B, top, ppm(r.top));
+      for (let i = 0; i < 13; i++) { const q = B * Math.sqrt(1 - ((i + 1) / 14) ** 1.5) * 0.98; g += h.wrap(0, 0, q, top + i, top + i + 1, ppm(r.top)) + h.cap(0, 0, q, top + i + 1, ppm(r.top)); }
+      g += L(k.sideArc(0, 0, B, top, P, 40), { tone: "mid" });
+      g += cyl(0, 0, 2, top + 13, 10, "hi") + cyl(0, 0, 4.6, top + 23, 7) + L(k.knurl(0, 0, 4.6, top + 23, top + 30, 20, P)) + cyl(0, 0, 1.6, top + 30, 156 - top - 30, "mid", { crease: "none" });
+      return `<g clip-path="url(#fab-hole)">${lid(0, 0, R, z, "melt", 1)}${lid(0, 0, R, z, "dope", ppm(r.melt))}${L(k.ring(0, 0, R, z, P, 60), { tone: "mid" })}${L([28, 32].map((q) => k.ring(0, 0, q, z, P, 60)).join(""), { tone: "faint" })}</g><g clip-path="url(#fab-pull)">${g}</g>`; }],
+    ["still", () => L(k.pathOf(hole, true), { tone: "mid" }) + bars(true)
+      + box(-94, -14, 110, 28, 156, 8, "mid", { r: 2, bevel: 0.8 }) + D([[-88, 8, 164], [-70, 8, 164], [10, 8, 164], [10, -8, 164]]) + box(-60, -8, 24, 16, 164, 11, "mid", { bevel: 0.6 }) + cyl(-24, 0, 7, 164, 9) + L(k.knurl(-24, 0, 7, 164, 173, 30, P)) + cyl(0, 0, 8, 164, 5) + L(k.ring(0, 0, 4, 169, P, 24))
+      + h.dial(76, -58, 30) + h.desk(88, -14, 3)],
+    ["state", (s, r, b) => h.needle(76, -58, 30, 15, logs(r.here, -2, 2), logs(b.here, -2, 2)) + h.knobs(88, -14, slider(boule.p)(s))]] };
+}
+
+function drive() {
+  const h = bench({ x: -122, y: -78, w: 246, d: 156, r: 8 }, [[-90, -60, 100], [20, -20, 100]]), { P, L, D, box, cyl, lid, skin } = h;
+  const b = { x: -8, y: -26, w: 62, d: 62 }, z0 = 16, z1 = 92, um = 12, z = (d) => z1 - (z1 - z0) * clamp(d / um);
+  const lo = (s) => s.CB - 0.3;
+  return { layers: [["still", () => h.base() + h.plate(-108, 40) + h.strip(10, 52)
+      + box(-112, -66, 74, 64, 0, 8, "mid", { r: 2 }) + box(-108, -62, 66, 56, 8, 74, "mid", { r: 3, bevel: 1, inner: L([20, 70].map((q) => k.sideSeam({ x: -108, y: -62, w: 66, d: 56, r: 3 }, q, P, 3)).join(""), { tone: "faint" }) }) + box(-100, -54, 50, 40, 82, 4) + cyl(-75, -34, 9, 86, 10) + L(k.ring(-75, -34, 6, 96, P, 30))
+      + [0, 1, 2, 3, 4, 5].map((i) => { const y = -6, zz = 26 + i * 7; return `<path class="cavity" d="${k.pathOf([[-98, y, zz], [-52, y, zz], [-52, y, zz + 3], [-98, y, zz + 3]].map(h.at), true)}"/>` + L(k.pathOf([[-98, y, zz], [-52, y, zz], [-52, y, zz + 3], [-98, y, zz + 3]].map(h.at), true)); }).join("")
+      + h.stand(b, z0)],
+    ["state", (s, r) => h.block(b, z0, z1, (f) => (r.at(f * um) > 10 ** s.CB ? 0.1 + shade(r.at(f * um), lo(s), 21) * 0.9 : 0)) + (r.xjUm ? h.level(b, z(r.xjUm), "joint") : "")],
+    ["still", () => h.scale(60, 26, z0, z1, 24)],
+    ["state", (s, r, q) => h.slide(60, 26, z(r.xjUm ?? 0), z(q.xjUm))],
+    ["still", () => h.dial(-70, 30, 20, 14) + box(-46, 46, 22, 14, 0, 9) + cyl(-35, 53, 4.4, 9, 12, "mid", { inner: L(k.sideArc(-35, 53, 4.4, 17, P, 16), { tone: "faint" }) }) + cyl(-35, 53, 3, 21, 4) + h.desk(92, -62, 5)],
+    ["state", (s, r, q) => h.needle(-70, 30, 20, 14, logs(r.Q, 14, 17), logs(q.Q, 14, 17)) + h.knobs(92, -62, slider(drive.p)(s))]] };
+}
+
+function oxide() {
+  const h = bench({ x: -120, y: -78, w: 242, d: 156, r: 8 }, [[-84, -40, 130], [20, 0, 130]]), { P, L, D, box, cyl } = h;
+  const b = { x: -4, y: -26, w: 62, d: 62 }, z0 = 16, zi = 40, per = 21, z = (um) => zi + per * um;
+  return { layers: [["still", () => h.base() + h.plate(-106, 42) + h.strip(0, 50)
+      + cyl(-78, -34, 32, 0, 7, "mid", { bevel: 0.7 }) + cyl(-78, -34, 27, 7, 50, "mid", { bevel: 0.8, inner: L([16, 32, 48].map((q) => k.sideArc(-78, -34, 27, q, P, 40)).join(""), { tone: "faint" }) }) + cyl(-78, -34, 29, 57, 4) + D(k.circleRing(-78, -34, 25, 14).map(([x, y]) => [x, y, 61])) + cyl(-78, -34, 10, 61, 56, "mid", { inner: L([80, 100].map((q) => k.sideArc(-78, -34, 10, q, P, 24)).join(""), { tone: "faint" }) }) + cyl(-78, -34, 13, 117, 10)
+      + h.post(-34, -34, 0, 108) + h.stand(b, z0)],
+    ["state", (s, r) => h.block(b, z0, zi, () => 0) + h.S(k.extrude([[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.d], [b.x, b.y + b.d]], zi, Math.max(0.05, per * r.tox), P), { tone: "hi", lit: true }) + h.poly([[b.x + b.w, b.y, z(r.tox)], [b.x + b.w, b.y + b.d, z(r.tox)], [b.x, b.y + b.d, z(r.tox)], [b.x, b.y + b.d, zi], [b.x + b.w, b.y + b.d, zi], [b.x + b.w, b.y, zi]], "glass", 0.35) + (s.t0 > 0.004 ? h.level(b, z(r.tox - s.t0), "old") : "")],
+    ["clock", (s, r, q, t) => { const n = 26, top = z(r.tox), sp = 0.12 + 0.9 * logs(r.rate, -2, 0.6); return D(Array.from({ length: n }, (_, i) => { const f = frac(t * sp * 0.35 + noise(i)), side = i % 2, u = 4 + 54 * noise(i, 2), zz = top + 26 - f * (top + 26 - zi); return zz > top ? [b.x + 6 + 50 * noise(i, 3), b.y + 6 + 50 * noise(i, 4), zz] : side ? [b.x + b.w, b.y + u, zz] : [b.x + u, b.y + b.d, zz]; }), { size: 1.1, tone: "hi" }); }],
+    ["still", () => box(-70, -42, 92, 16, 108, 12, "mid", { r: 1.5, bevel: 0.7 }) + D([[-60, -30, 120], [-30, -30, 120], [0, -30, 120]]) + box(2, -42, 50, 50, 106, 14, "mid", { r: 2, bevel: 0.8 }) + L(k.planOutline({ x: 7, y: -37, w: 40, d: 40, r: 1 }, 120, P, 3), { tone: "faint" }) + D(k.corners({ x: 2, y: -42, w: 50, d: 50 }, 3).map(([x, y]) => [x, y, 120])) + h.scale(64, 26, zi, z(2.6), 26)],
+    ["state", (s, r, q) => h.slide(64, 26, z(Math.min(r.tox, 2.7)), z(q.tox))],
+    ["still", () => h.dial(-60, 40, 20, 14) + h.desk(94, -48, 3)],
+    ["state", (s, r, q) => h.needle(-60, 40, 20, 14, logs(r.rate, -1.5, 1), logs(q.rate, -1.5, 1)) + h.knobs(94, -48, slider(oxide.p)(s))]] };
+}
+
+function implant() {
+  const h = bench({ x: -112, y: -80, w: 230, d: 160, r: 8 }, [[-70, -50, 176], [10, 0, 176]]), { P, L, D, box, cyl } = h;
+  const b = { x: -24, y: -28, w: 60, d: 60 }, z0 = 14, z1 = 78, nm = 1200, z = (d) => z1 - (z1 - z0) * clamp(d / nm), c = [6, 2];
+  return { layers: [["still", () => h.base() + h.plate(-98, 44) + h.strip(-6, 50)
+      + box(-104, -40, 42, 60, 0, 8, "mid", { r: 2 }) + box(-100, -36, 34, 52, 8, 138, "mid", { r: 2, bevel: 1, inner: L([35, 70, 105].map((q) => k.sideSeam({ x: -100, y: -36, w: 34, d: 52, r: 2 }, q, P, 3)).join(""), { tone: "faint" }) }) + L(k.planOutline({ x: -96, y: -32, w: 26, d: 44, r: 1 }, 146, P, 3), { tone: "faint" })
+      + h.stand(b, z0)],
+    ["state", (s, r) => h.block(b, z0, z1, (f) => (r.at(f * nm * 10) > 10 ** s.CB ? 0.08 + 0.85 * logs(r.at(f * nm * 10), s.CB - 0.2, Math.max(s.CB + 1, 21)) : 0)) + (r.deep ? h.level(b, z(r.deep / 10), "joint") : "") + (r.shallow ? h.level(b, z(r.shallow / 10), "joint") : "")],
+    ["clock", (s, r, q, t) => { const n = 22, st = []; for (let i = 0; i < n; i++) { const f = frac(t * (0.35 + s.E / 260) + noise(i)); st.push([c[0] - 14 + 28 * noise(i, 1), c[1] - 14 + 28 * noise(i, 5), 112 - f * (112 - z1)]); }
+      return D(st, { size: 1.2, tone: "hi" }) + D(Array.from({ length: 60 }, (_, i) => { const g = Math.sqrt(-2 * Math.log(noise(i, 7) + 1e-4)) * Math.cos(6.283 * noise(i, 8)), d = Math.max(0, r.Rp + g * r.dRp) / 10, u = 2 + 56 * noise(i, 9); return i % 2 ? [b.x + b.w, b.y + u, z(d)] : [b.x + u, b.y + b.d, z(d)]; }), { size: 0.9, tone: "hi" }); }],
+    ["still", () => box(-92, -10, 82, 24, 146, 8, "mid", { r: 1.5 }) + [0, 1, 2, 3].map((i) => cyl(c[0], c[1], 19, 112 + i * 9, 3.4, "mid", { bevel: 0.4 }) + cyl(c[0], c[1], 9, 115.4 + i * 9, 5.6, "mid", { crease: "none" })).join("") + cyl(c[0], c[1], 23, 148, 9, "mid", { bevel: 0.7 }) + L(k.knurl(c[0], c[1], 23, 148, 157, 70, P)) + cyl(c[0], c[1], 12, 157, 12) + D(k.circleRing(c[0], c[1], 18, 10).map(([x, y]) => [x, y, 157])) + L(k.ring(c[0], c[1], 7, 169, P, 30))
+      + h.scale(42, 22, z0, z1, 24)],
+    ["state", (s, r, q) => h.slide(42, 22, z((r.deep ?? 0) / 10), z(q.deep / 10))],
+    ["still", () => h.dial(-62, 44, 18, 14) + h.desk(90, -44, 3)],
+    ["state", (s, r, q) => h.needle(-62, 44, 18, 14, logs(r.peak, 15, 22), logs(q.peak, 15, 22)) + h.knobs(90, -44, slider(implant.p)(s))]] };
+}
+
+function anneal() {
+  const h = bench({ x: -114, y: -80, w: 232, d: 160, r: 8 }, [[-80, -40, 150], [10, 0, 140]]), { P, L, D, box, cyl, poly } = h;
+  const b = { x: -22, y: -28, w: 60, d: 60 }, z0 = 14, z1 = 78, nm = 100, z = (d) => z1 - (z1 - z0) * clamp(d / nm), hot = (T) => span(T, 750, 1150);
+  return { layers: [["still", () => h.base() + h.plate(-100, 44) + h.strip(-6, 50) + box(-98, -28, 30, 40, 0, 7, "mid", { r: 2 }) + box(-92, -20, 18, 24, 7, 118, "mid", { r: 2, bevel: 0.8, inner: L([40, 75, 110].map((q) => k.sideSeam({ x: -92, y: -20, w: 18, d: 24, r: 2 }, q, P, 3)).join(""), { tone: "faint" }) }) + h.stand(b, z0)],
+    ["state", (s, r) => h.block(b, z0, z1, (f) => (r.at(f * nm) > 10 ** s.CB ? 0.08 + 0.85 * logs(r.at(f * nm), s.CB - 0.2, 22) : 0)) + (r.xjNm && r.xjNm < nm ? h.level(b, z(r.xjNm), "joint") : "")],
+    ["clock", (s, r, q, t) => D(Array.from({ length: 40 }, (_, i) => { const f = frac(t * 0.5 + noise(i)); return [b.x + 60 * noise(i, 2), b.y + 60 * noise(i, 3), 112 - f * (112 - z1)]; }), { size: 0.9, tone: "mid" })],
+    ["still", () => box(-74, -16, 118, 14, 126, 8, "mid", { r: 1.5, bevel: 0.6 }) + box(b.x - 2, b.y - 2, 64, 64, 112, 6, "mid", { r: 2 })],
+    ["state", (s) => { let g = ""; for (let i = 0; i < 6; i++) { const y = b.y + 2 + i * 10.4; g += box(b.x + 2, y, 56, 6, 118, 5, "hi", { r: 2.4 }) + poly(k.ringOf({ x: b.x + 2, y, w: 56, d: 6, r: 2.4 }, 4).map(([x, yy]) => [x, yy, 123]), "heat", 0.9 * hot(s.T)); } return g; }],
+    ["still", () => box(b.x - 6, b.y - 6, 6, 72, 118, 12, "mid") + box(b.x + 60, b.y - 6, 6, 72, 118, 12, "mid") + D([-20, 0, 20].map((y) => [b.x + 63, y, 130])) + h.scale(44, 22, z0, z1, 20)],
+    ["state", (s, r, q) => h.slide(44, 22, z(r.xjNm ?? 0), z(q.xjNm))],
+    ["still", () => h.dial(-60, 38, 22, 19) + cyl(-60, 38, 3, 29, 0.6, "mid") + h.desk(92, -60, 4)],
+    ["state", (s, r, q) => h.needle(-60, 38, 22, 19, s.t / 2.5, 1 / 2.5) + h.knobs(92, -60, slider(anneal.p)(s))]] };
+}
+
+function rtp() {
+  const h = bench({ x: -114, y: -84, w: 234, d: 168, r: 8 }, [[-60, -60, 150], [0, 0, 150]]), { P, L, D, box, cyl, lid, skin, poly } = h;
+  const c = [-14, -8], zw = 40, glow = (T) => 0.9 * span(T, 450, 1200), pins = [0.6, 2.7, 4.8], H = 62, X = [56, 78], Y = [40, 18], kw = (v) => logs(v, 1, 5);
+  return { layers: [["still", () => h.base() + h.plate(-100, 50) + h.strip(0, 60) + cyl(c[0], c[1], 66, 0, 8, "mid", { bevel: 0.9 }) + cyl(c[0], c[1], 60, 8, 5, "mid", { inner: "" }) + L(k.ring(c[0], c[1], 54, 13, P, 64), { tone: "faint" }) + D(k.circleRing(c[0], c[1], 63, 18).map(([x, y]) => [x, y, 8])) + [15, 30].map((q) => L(k.ring(c[0], c[1], q, 13, P, 50), { tone: "faint" })).join("")
+      + h.post(c[0] - 46, c[1] - 46, 13, 112) + h.post(c[0] + 46, c[1] - 46, 13, 112)],
+    ["state", (s, r) => { const R = s.D / 6, g = glow(s.T); return h.near(pins.map((a) => [c[0] + R * 0.75 * Math.cos(a), c[1] + R * 0.75 * Math.sin(a)])).map(([x, y]) => cyl(x, y, 1.3, 13, zw - 13, "mid", { crease: "none" })).join("") + cyl(c[0], c[1], R, zw, 3, "hi", { lit: true }) + skin(c[0], c[1], R, zw, zw + 3, "heat", g) + lid(c[0], c[1], R, zw + 3, "heat", g) + L(k.ring(c[0], c[1], R * 0.94, zw + 3, P, 60), { tone: "faint" }); }],
+    ["clock", (s, r, q, t) => { const R = s.D / 6, up = 8 + Math.round(26 * logs(r.lossPer, -1.3, 1.6)), dn = r.total > 0 ? Math.round(30 * clamp(r.total / 14000) + 6) : 0, out = [];
+      for (let i = 0; i < up; i++) { const a = 6.283 * noise(i, 3), f = frac(t * 0.6 + noise(i)); out.push([c[0] + R * Math.sqrt(noise(i, 1)) * Math.cos(a), c[1] + R * Math.sqrt(noise(i, 1)) * Math.sin(a), zw + 4 + 40 * f, 1 - f]); }
+      const pts = out.map(([x, y, z, al]) => [...h.at([x, y, z]), al]); const lamp = Array.from({ length: dn }, (_, i) => { const f = frac(t * 0.8 + noise(i, 6)); return [c[0] - 40 + 80 * noise(i, 4), c[1] - 40 + 80 * noise(i, 5), 104 - f * 40]; });
+      return `<g class="warm">${k.dotsSvg(pts, { size: 1.2, tone: "hi" })}</g>` + D(lamp, { size: 0.9, tone: "hi" }); }],
+    ["still", () => h.post(c[0] - 46, c[1] + 46, 13, 112) + box(c[0] - 52, c[1] - 52, 104, 104, 108, 6, "mid", { r: 3 })],
+    ["state", (s, r) => { let g = ""; for (let i = 0; i < 8; i++) { const y = c[1] - 46 + i * 11.8; g += box(c[0] - 45, y, 90, 7, 114, 6, "hi", { r: 3 }) + poly(k.ringOf({ x: c[0] - 45, y, w: 90, d: 7, r: 3 }, 4).map(([x, yy]) => [x, yy, 120]), "heat", 0.85 * Math.sqrt(clamp(r.total / 16000))); } return g; }],
+    ["still", () => box(c[0] - 52, c[1] - 50, 6, 100, 114, 10, "mid") + box(c[0] + 46, c[1] - 50, 6, 100, 114, 10, "mid") + D([-40, -14, 14, 40].map((y) => [c[0] + 49, c[1] + y, 124])) + [0, 1].map((i) => h.column(X[1 - i], Y[1 - i], H) + h.well(X[1 - i], Y[1 - i], H)).join("")],
+    ["state", (s, r, q) => h.fill(X[0], Y[0], H, 0, kw(r.hold)) + h.fill(X[1], Y[1], H, 0, kw(r.extra)) + h.mark(X[0], Y[0], H, kw(q.hold)) + h.mark(X[1], Y[1], H, kw(q.extra))],
+    ["still", () => h.desk(94, -66, 4)], ["state", (s) => h.knobs(94, -66, slider(rtp.p)(s))]] };
+}
+
+function etch() {
+  const h = bench({ x: -106, y: -88, w: 222, d: 176, r: 8 }, [[-50, -50, 146], [0, 0, 146]]), { P, L, D, box, cyl, lid } = h;
+  const c = [-14, 0], zt = 24, seats = Array.from({ length: 6 }, (_, i) => { const a = (i / 6) * 2 * Math.PI + Math.PI / 4; return [c[0] + 41 * Math.cos(a), c[1] + 41 * Math.sin(a), i]; });
+  const order = [0, 3, 1, 4, 2, 5];
+  return { layers: [["still", () => h.base() + h.plate(-94, 58) + h.strip(22, 62) + cyl(c[0], c[1], 40, 0, 10, "mid") + cyl(c[0], c[1], 66, 10, 14, "mid", { bevel: 1, inner: L([14, 20].map((q) => k.sideArc(c[0], c[1], 66, q, P, 60)).join(""), { tone: "faint" }) }) + L(k.ring(c[0], c[1], 63, zt, P, 64), { tone: "faint" }) + cyl(c[0], c[1], 8, zt, 2) + D([[c[0], c[1], zt + 2]])
+      + seats.map(([x, y]) => L(k.ring(x, y, 19, zt, P, 44)) + L(k.ring(x, y, 17, zt, P, 44), { tone: "faint" })).join("") + [[-62, -8], [-8, -62]].map(([x, y]) => h.post(c[0] + x, c[1] + y, zt, 122)).join("")],
+    ["state", (s, r) => { const film = 8 * clamp(r.left / s.film); return seats.map((q) => [...q]).sort((a, b) => a[0] + a[1] - b[0] - b[1]).map(([x, y, i]) => { const on = clamp(s.n - order.indexOf(i)); if (on < 0.02) return ""; const lift = 30 * (1 - on);
+      return `<g opacity="${on.toFixed(2)}">` + cyl(x, y, 17, zt + lift, 2.4, "hi") + (film > 0.05 ? cyl(x, y, 15.6, zt + 2.4 + lift, film, "hi", { lit: true }) + h.skin(x, y, 15.6, zt + 2.4 + lift, zt + 2.4 + film + lift, "glass", 0.45) : "") + [5, 10].map((g) => L(k.ring(x, y, g, zt + 2.4 + film + lift, P, 30), { tone: "faint" })).join("") + "</g>"; }).join(""); }],
+    ["clock", (s, r, q, t) => { const n = 90, live = 1 / (1 + s.n * r_kA(s)); return D(Array.from({ length: n }, (_, i) => { const a = 6.283 * noise(i, 1), rr = 56 * Math.sqrt(noise(i, 2)), f = frac(t * 0.35 + noise(i, 3)), z = 112 - f * 84; return i / n > live && f > 0.55 ? null : [c[0] + rr * Math.cos(a), c[1] + rr * Math.sin(a), z]; }).filter(Boolean), { size: 1.1, tone: "hi" }); }],
+    ["still", () => cyl(c[0], c[1], 64, 118, 9, "mid", { bevel: 0.9, inner: L(k.sideArc(c[0], c[1], 64, 122, P, 60), { tone: "faint" }) }) + D(k.circleRing(c[0], c[1], 58, 20).map(([x, y]) => [x, y, 127])) + cyl(c[0], c[1], 30, 127, 6) + L(k.ring(c[0], c[1], 24, 133, P, 50), { tone: "faint" }) + cyl(c[0], c[1], 8, 133, 12) + L(k.knurl(c[0], c[1], 8, 133, 145, 28, P)) + cyl(c[0], c[1], 5, 145, 3)
+      + h.dial(84, -62, 30) + h.desk(90, -24, 4)],
+    ["state", (s, r, q) => h.needle(84, -62, 30, 15, r.rate / 800, q.rate / 800, true) + h.knobs(90, -24, slider(etch.p)(s))]] };
+}
+const r_kA = (s) => (s.kA === 0.33 ? 1 / 3 : s.kA);
+
+function evap() {
+  const h = bench({ x: -110, y: -86, w: 226, d: 172, r: 8 }, [[0, 0, 168], [-50, -50, 168]]), { P, L, D, box, cyl, lid, skin } = h;
+  const c = [-12, 0], zc = 26, top = (r) => zc + 34 + 1.05 * r, ringR = 38, seats = Array.from({ length: 6 }, (_, i) => { const a = (i / 6) * 2 * Math.PI + 0.2; return [c[0] + ringR * Math.cos(a), c[1] + ringR * Math.sin(a)]; });
+  return { layers: [["still", () => h.base() + h.plate(-96, 54) + cyl(c[0], c[1], 72, 0, 7, "mid", { bevel: 1 }) + L(k.ring(c[0], c[1], 68, 7, P, 64)) + L(k.ring(c[0], c[1], 65, 7, P, 64), { tone: "faint" }) + D(k.circleRing(c[0], c[1], 70, 24).map(([x, y]) => [x, y, 7]), { size: 0.4 })
+      + [[-52, -14], [-14, -52]].map(([x, y]) => h.post(c[0] + x, c[1] + y, 7, 164)).join("") + box(c[0] - 22, c[1] - 22, 44, 44, 7, 6, "mid", { r: 3 }) + [[-17, 17], [17, -17], [17, 17]].map(([x, y]) => cyl(c[0] + x, c[1] + y, 2, 13, 6)).join("")],
+    ["state", (s) => { const R = 3 + s.d * 1.5; return cyl(c[0], c[1], R + 3, 13, zc - 13, "mid", { inner: L(k.sideArc(c[0], c[1], R + 3, 19, P, 30), { tone: "faint" }) }) + L(k.knurl(c[0], c[1], R + 3, 13, 19, 30, P)) + lid(c[0], c[1], R, zc, "cavity", 1) + lid(c[0], c[1], R, zc, "heat", 0.25 + 0.7 * span(s.T, 950, 1300)) + L(k.ring(c[0], c[1], R, zc, P, 40), { tone: "mid" }); }],
+    ["clock", (s, r, q, t) => { const n = 90, al = Math.round(n * (1 - r.share)), z = top(s.r) - 2, A = [], B = [];
+      for (let i = 0; i < n; i++) { const f = frac(t * 0.5 + noise(i)), a = 6.283 * noise(i, 1), rr = (ringR + 8) * Math.sqrt(noise(i, 2)); if (i < al) A.push([c[0] + rr * f * Math.cos(a), c[1] + rr * f * Math.sin(a), zc + 1 + f * (z - zc)]); else { const g = 6.283 * noise(i, 4), e = 62 * (1 - f); B.push([c[0] + rr * Math.cos(a) + e * Math.cos(g), c[1] + rr * Math.sin(a) + e * Math.sin(g), z - (1 - f) * 34 * noise(i, 5) - 1]); } }
+      return `<g class="water">${D(B, { size: 1.2, tone: "hi" })}</g>` + D(A, { size: 1.2, tone: "hi" }); }],
+    ["state", (s) => { const z = top(s.r); return L(k.ring(c[0], c[1], ringR + 13, z, P, 60), { tone: "lo" }) + [[-52, -14], [-14, -52]].map(([x, y]) => cyl(c[0] + x, c[1] + y, 4.6, z - 2, 8)).join("") + cyl(c[0], c[1], ringR + 13, z, 3, "mid", { bevel: 0.6 })
+      + h.near(seats).map(([x, y]) => cyl(x, y, 13, z + 3, 2, "hi", { steps: 40 }) + L(k.ring(x, y, 11, z + 5, P, 36), { tone: "faint" }) + D([[x - 12, y, z + 5], [x + 12, y, z + 5]], { size: 0.4 })).join("") + cyl(c[0], c[1], 10, z + 3, 7) + L(k.knurl(c[0], c[1], 10, z + 3, z + 10, 30, P)) + cyl(c[0], c[1], 3, z + 10, 6); }],
+    ["still", () => h.dial(80, -60, 34) + h.desk(88, -22, 4) + cyl(70, 60, 10, 0, 5) + cyl(70, 60, 6, 5, 16, "mid", { inner: L([10, 16].map((q) => k.sideArc(70, 60, 6, q, P, 20)).join(""), { tone: "faint" }) }) + cyl(70, 60, 8, 21, 4)],
+    ["state", (s, r, q) => h.needle(80, -60, 34, 15, logs(r.rateA, -1, 4), logs(q.rateA, -1, 4), true) + h.knobs(88, -22, slider(evap.p)(s))]] };
+}
+
+function cvd() {
+  const h = bench({ x: -122, y: -84, w: 246, d: 168, r: 8 }, [[-90, -50, 116], [0, -50, 116]]), { P, L, D, box, cyl, lid, skin, poly } = h;
+  const c = [-2, -30], zw = 34, H = 46, cols = [[46, 54], [64, 36], [82, 18]], f = (v) => logs(v, 0, 7.2);
+  const vz = [-84, -8];
+  return { layers: [["still", () => h.base() + h.plate(-110, 48) + h.strip(-34, 56)
+      + box(-114, -34, 56, 52, 0, 8, "mid", { r: 2 }) + box(-110, -30, 48, 44, 8, 66, "mid", { r: 3, bevel: 1, inner: L([24, 50].map((q) => k.sideSeam({ x: -110, y: -30, w: 48, d: 44, r: 3 }, q, P, 3)).join(""), { tone: "faint" }) }) + cyl(vz[0], vz[1], 17, 74, 5, "mid", { bevel: 0.5 }) + cyl(vz[0], vz[1], 13, 79, 9, "mid") + L(k.knurl(vz[0], vz[1], 13, 79, 88, 44, P)) + D(k.circleRing(vz[0], vz[1], 15, 8).map(([x, y]) => [x, y, 79]))
+      + cyl(c[0], c[1], 46, 0, 7, "mid", { bevel: 0.8 }) + D(k.circleRing(c[0], c[1], 43, 16).map(([x, y]) => [x, y, 7])) + cyl(c[0], c[1], 16, 7, 15, "mid", { inner: L(k.sideArc(c[0], c[1], 16, 14, P, 30), { tone: "faint" }) })],
+    ["state", (s, r, q) => { const g = 0.9 * span(s.T, 450, 1000), film = 0.6 + 11 * f(r.rate), z = zw + 2; return `<path class="iso-line" data-tone="lit" data-free="" style="stroke-width:1.1" d="${(() => { const a = (-135 + 270 * span(s.supply, 3, 7)) * Math.PI / 180; return k.lineOnTop([vz[0], vz[1]], [vz[0] + 12 * Math.sin(a), vz[1] - 12 * Math.cos(a)], 88, P); })()}"/>`
+      + cyl(c[0], c[1], 38, 22, 10, "mid", { bevel: 0.6 }) + skin(c[0], c[1], 38, 22, 32, "heat", g) + lid(c[0], c[1], 38, 32, "heat", g) + cyl(c[0], c[1], 32, 32, 3, "hi") + cyl(c[0], c[1], 30, 35, film, "hi", { lit: true }) + skin(c[0], c[1], 30, 35, 35 + film, "glass", 0.45) + L([10, 20].map((v) => k.ring(c[0], c[1], v, 35 + film, P, 40)).join(""), { tone: "faint" }); }],
+    ["clock", (s, r, q, t) => { const n = 12 + Math.round(48 * span(s.supply, 3, 7)), used = clamp(r.rate / 10 ** s.supply), top = 36 + 11 * f(r.rate); return D(Array.from({ length: n }, (_, i) => { const u = frac(t * 0.3 + noise(i)), y = -26 + 36 * noise(i, 2), x = -58 + 110 * u, stick = noise(i, 4) < used, z = 56 + 9 * noise(i, 3), xs = c[0] - 20 + 40 * noise(i, 5); return stick ? (x < xs ? [x, y, z - (z - top) * Math.pow(span(x, -58, xs), 3)] : null) : [x, y, z]; }).filter(Boolean), { size: 1.2, tone: "hi" }); }],
+    ["still", () => box(-62, -28, 8, 40, 46, 22, "mid", { r: 1.5, bevel: 0.5 }) + D([[-58, -24, 68], [-58, 8, 68]]) + [cols[0], cols[1], cols[2]].map(([x, y]) => h.column(x, y, H) + h.well(x, y, H)).join("")],
+    ["state", (s, r, q) => h.fill(...cols[0], H, 0, f(r.react)) + h.fill(...cols[1], H, 0, s.supply / 7.2) + h.fill(...cols[2], H, 0, f(r.rate), "level2") + h.mark(...cols[0], H, f(q.react)) + h.mark(...cols[1], H, 7 / 7.2) + h.mark(...cols[2], H, f(q.rate))],
+    ["still", () => h.desk(96, -56, 3)], ["state", (s) => h.knobs(96, -56, slider(cvd.p)(s))]] };
+}
+
+const makers = { boule, drive, oxide, implant, anneal, rtp, etch, evap, cvd };
+function figure(p) { const f = makers[p.id]; f.p = p; return f(); }
+
+return { figure, SIZE };
+})();
+// Every word on the page. For another language, copy this file, translate the strings and keep the keys.
+// steps() and note() receive values that are already formatted.
+const en = {
+  title: "Fabrication engineering: nine steps to a chip",
+  lead: "A chip starts as a crystal pulled from a melt. It is then heated, oxidized, bombarded, etched and coated. Work through nine steps, change the settings and see what each one does.",
+  how: "Each problem uses the book's own numbers. The nine problems follow the order of a process, but the wafer and dopant change from one to the next, as they do in the book.",
+  safety: "For learning only. Do not use these simple models to set a real process. Furnaces, implanters, plasma tools and process gases need trained staff and site safety rules.",
+  source: "Source: Stephen A. Campbell, Fabrication Engineering at the Micro- and Nanoscale. Page numbers are the printed ones.",
+  ui: { problems: "Problems", predict: "Predict first", controls: "Change it", results: "Results", reset: "Book values", book: "At book settings", now: "Now", theory: "The idea behind it", steps: "Work it through", check: "Check yourself", limits: "Where this model stops", next: "Next", figure: "Figure", hint: "Move the sliders", right: "Right.", wrong: "Not quite.", atBook: "These are the book's values.", up: "up", down: "down", same: "Unchanged", changed: "Compared with the book's values", bookSays: "Book's answer", recap: "What to remember", plot: "Plot" },
+  words: { noJunction: "none", reachesSurface: "none, the layer reaches the surface" },
+  recap: ["Diffusion speeds up exponentially with temperature. For boron near 1000 °C, 100 degrees hotter moves it more than twice the time does.", "Dose sets how much dopant there is. Temperature and time set where it ends up.", "The slowest step sets the rate. In thick oxide that is diffusion. In CVD it is the reaction when cold and the gas supply when hot.", "A vacuum chamber is never empty. In the evaporation example, more water than aluminium reaches the wafer."],
+  problems: {
+    boule: {
+      name: "Pulling the crystal", source: "Example 2.4, p. 28 (Eq. 2.13 and 2.14, Table 2.1, pp. 27–28)",
+      figure: { title: "Crystal puller", label: "A crystal puller. A single crystal hangs from a rod under an arm and grows out of a round crucible of melt ringed by heater rods.", keys: [["lit", "Crystal, growing from the melt"], ["blue", "Darker blue: more dopant, on a log scale"]], caption: "The top of the crystal froze first. As X grows, the crystal lengthens, the melt level drops, and both hold more dopant. The dial shows dopant at X. The orange mark is the book value.", readout: ((v) => `X ${v.X} · ${v.here}`) },
+      problem: "A silicon crystal is pulled from a melt that holds 1 part per million (ppm) of boron. How much boron is in the top of the crystal, and how far down does the solid itself reach 1 ppm?",
+      predict: { q: "Boron would rather stay in the liquid. As more of the melt freezes, what happens to the boron in the new solid?", options: ["It rises", "It stays the same", "It falls"], answer: 0, why: "The solid takes less than its share, so the shrinking melt gets richer, and so does the solid that freezes from it." },
+      controls: { dopant: "Dopant", C0: "C₀, dopant in the starting melt", X: "X, fraction of the melt frozen", film: "Vb/D, pull speed against melt mixing" },
+      options: { dopant: { B: "Boron", P: "Phosphorus", As: "Arsenic", Sb: "Antimony" } },
+      results: { top: "Dopant at the top", here: "Dopant at X", hereCm3: "The same, per volume", melt: "Dopant left in the melt", xMelt: "X where solid = C₀" },
+      theory: { eq: "Cₛ = k C₀ (1 − X)ᵏ⁻¹", text: "k is the segregation coefficient: dopant in the new solid divided by dopant in the melt beside it. Below 1, the solid rejects dopant into the melt. When the crystal is pulled fast, the rejected dopant piles up in a thin still layer of thickness b, and an effective value kₑ, closer to 1, replaces k. V is the pull speed and D the dopant's diffusivity in the melt." },
+      steps: (v) => [`Effective coefficient: kₑ = k / (k + (1 − k) e^(−${v.film})) = ${v.ke}, with k = ${v.k}`, `Top of the crystal: ${v.ke} × ${v.C0} ppm = ${v.top}`, `At X = ${v.X}: ${v.top} × (1 − ${v.X})^(${v.pow}) = ${v.here}`, `Times 5 × 10²² silicon atoms per cm³ = ${v.hereCm3}`],
+      note: (v) => `At X = ${v.X} the solid holds ${v.ratio} times as much dopant as the top. ${+v.film > 0 ? "Pulling faster evens out the crystal." : "The melt is taken as perfectly mixed."}`,
+      book: "0.8 ppm (4 × 10¹⁶ cm⁻³) at the top, and 1 ppm at X = 0.67.",
+      limits: "Perfect mixing is a rough guide: the book notes that heat makes the melt circulate unevenly. The last 5% is left out because the formula runs to infinity there. The Vb/D slider is added here; the example uses 0.",
+      check: { q: "Arsenic has k = 0.3 and boron 0.8. Which crystal gives more wafers inside a narrow doping window?", options: ["Boron", "Arsenic", "Both the same"], answer: 0, why: ["Yes. The closer k is to 1, the flatter the doping along the crystal.", "The exponent k − 1 is −0.7 for arsenic and only −0.2 for boron, so arsenic climbs much faster.", "The slope depends on k, so they differ."] },
+      plot: { x: "Fraction frozen, X", y: "Dopant (ppm)", solid: "Solid", melt: "Melt" } },
+
+    drive: {
+      name: "Diffusing a dopant in", source: "Example 3.2, p. 52 (Eq. 3.15–3.21, Table 3.2, pp. 47–52)",
+      figure: { title: "Diffusion furnace", label: "A diffusion furnace beside an enlarged block cut from a wafer. The cut faces show how deep the arsenic has gone, next to a depth scale with a sliding pointer.", keys: [["blue", "Arsenic above the background, on a log scale"], ["lit", "Pointer at the junction"]], caption: "The block is a 12 µm deep cut, hugely enlarged. The dial shows the dose. The orange marks are the book settings.", readout: ((v) => `junction ${v.xj}`) },
+      problem: "A wafer sits in an arsenic source at 1100 °C for 5 minutes. The source is removed, the surface sealed, and the wafer heated at 1200 °C for 6 hours. How much arsenic went in, and how deep is the junction if the wafer started with 10¹⁵ cm⁻³ of p-type dopant?",
+      predict: { q: "You make the second, sealed step longer. What happens at the surface?", options: ["The arsenic concentration falls", "It rises", "It stays the same"], answer: 0, why: "No arsenic is being added, so spreading deeper has to thin it out at the top." },
+      controls: { T1: "T₁, source step temperature", t1: "t₁, source step time", T2: "T₂, drive-in temperature", t2: "t₂, drive-in time", CB: "C_B, doping already in the wafer (cm⁻³)" },
+      results: { Q: "Dose that went in", surf: "Final surface concentration", xj: "Junction depth", L1: "Spread in the source step", L2: "Spread in the drive-in" },
+      theory: { eq: "Q = (2/√π) Cₛ √(D₁t₁)     C(z) = Q/√(πD₂t₂) · e^(−z²/4D₂t₂)", text: "D is the diffusivity, which rises exponentially with temperature. √(Dt) is how far atoms typically spread. In the source step the surface stays at Cₛ, the most arsenic that silicon can dissolve (2 × 10²¹ cm⁻³ here), so the dose Q grows as √t. In the drive-in the dose is fixed and only spreads. The junction is the depth where arsenic equals the background C_B." },
+      steps: (v) => [`Diffusivity: D₁ = ${v.D1} cm²/s at ${v.T1} °C, D₂ = ${v.D2} cm²/s at ${v.T2} °C`, `Spread: √(D₁t₁) = ${v.L1}, √(D₂t₂) = ${v.L2}`, `Dose: 1.13 × 2 × 10²¹ × ${v.L1} = ${v.Q}`, `Surface: Q / (√π × ${v.L2}) = ${v.surf}`, `Junction: 2 × ${v.L2} × √ln(${v.surf} / ${v.CB}) = ${v.xj}`],
+      note: (v) => v.ok ? "The drive-in spreads much further than the source step, so treating the dose as a thin sheet at the surface is fair." : "The two spreads are too close. The thin-sheet formula is no longer accurate here.",
+      book: "Dose 2.1 × 10¹⁶ cm⁻², surface 1.5 × 10²⁰ cm⁻³, junction 5.4 µm. The book prints 0.092 µm for the first spread, but its own D and time give 0.031 µm. With that corrected, all three answers are the ones shown here.",
+      limits: "Uses one fixed diffusivity. Near the surface the arsenic is far above the carrier level of hot silicon, where real arsenic diffuses faster (book pp. 48 and 53).",
+      check: { q: "You want twice the dose and leave the source temperature alone. How long should the source step be?", options: ["Four times as long", "Twice as long", "About 1.4 times as long"], answer: 0, why: ["Yes. Dose grows as the square root of time.", "Twice the time gives only 1.4 times the dose.", "That is the dose gain from doubling the time, not the time you need."] },
+      plot: { x: "Depth (µm)", y: "Concentration (cm⁻³)", dopant: "Arsenic", background: "Background" } },
+
+    oxide: {
+      name: "Growing oxide in steam", source: "Example 4.1, pp. 80–81 (Eq. 4.11 and 4.12, Table 4.1, pp. 76–78)",
+      figure: { title: "Steam oxidation", label: "A boiler feeds steam through a duct to a hood above an enlarged silicon block. The oxide on the block grows beside an upright scale.", keys: [["lit", "Oxide"], ["dashed", "Bottom of the oxide that was there at the start"], ["raised", "Water moving down to the silicon"]], caption: "New oxide forms at the bottom, where water meets silicon, so the old oxide rides up on top. The silicon that is used up is not drawn. The dial shows the growth rate. Moving dots are not to scale.", readout: ((v) => `oxide ${v.tox}`) },
+      problem: "A wafer already carries 0.1 µm (1000 Å) of oxide. It spends 120 minutes in steam at 920 °C. How thick is the oxide at the end?",
+      predict: { q: "Two wafers get the same steam step. One starts bare, the other with thick oxide. Which gains more new oxide?", options: ["The bare one", "The thick one", "Both gain the same"], answer: 0, why: "Water has to diffuse through the oxide to reach the silicon. The thicker the oxide, the slower it arrives." },
+      controls: { T: "T, furnace temperature", t: "t, time in steam", t0: "t₀, oxide at the start" },
+      results: { tox: "Final oxide", grown: "Added in this step", rate: "Growth rate at the end", tau: "Head start, τ", wrong: "Simply adding a bare-wafer growth" },
+      theory: { eq: "x² + A x = B (t + τ)     τ = (t₀² + A t₀)/B", text: "x is the oxide thickness. While the oxide is thin, the reaction at the silicon sets the pace and x grows steadily at B/A. Once it is thick, diffusion through the oxide sets the pace and x grows as √(Bt). τ is the time it would have taken to grow the starting oxide under the same conditions." },
+      steps: (v) => [`At ${v.T} °C: A = ${v.A} µm, B = ${v.B} µm²/h`, `Head start: τ = (${v.t0}² + ${v.A} × ${v.t0}) / ${v.B} = ${v.tau}`, `Effective time: ${v.th} + τ = ${v.total} h`, `x = ½(−A + √(A² + 4B × ${v.total})) = ${v.tox}`],
+      note: (v) => `Growing on a bare wafer and adding the starting oxide would give ${v.wrong}. The oxide already there slows the new growth, so the real figure is ${v.tox}.`,
+      book: "τ = 0.295 h and 0.48 µm of oxide.",
+      limits: "A and B come from the book's table for steam at 640 torr. Between its rows (920, 1000, 1100 and 1200 °C) the lesson interpolates, which is added here. It does not cover the fast early growth seen in dry oxygen.",
+      check: { q: "An oxide is thick enough that diffusion controls the growth. How much longer do you need for twice the thickness?", options: ["About four times", "Twice", "About 1.4 times"], answer: 0, why: ["Yes. In the thick limit x² = Bt.", "That holds only for thin oxide, where growth is steady.", "Time grows faster than thickness here, not slower."] },
+      plot: { x: "Time in steam (min)", y: "Oxide (µm)", oxide: "Oxide thickness" } },
+
+    implant: {
+      name: "Firing ions in", source: "Problem 5.3, p. 134 (Eq. 5.14, p. 115; Figure 5.9, p. 118)",
+      figure: { title: "Ion implanter", label: "An ion implanter. Ions come down through a stack of accelerating rings into an enlarged silicon block whose cut faces show where they stop.", keys: [["blue", "Dopant above the background, on a log scale"], ["raised", "Ions, falling and at rest"], ["lit", "Pointer at the deep junction"]], caption: "The block is a 1.2 µm deep cut. Blue lines mark each junction. The dial shows the peak concentration. The orange marks are the book settings.", readout: ((v) => `peak at ${v.Rp} · junction ${v.deep}`) },
+      problem: "Phosphorus ions hit a silicon wafer at 150 keV, with a dose of 10¹⁵ cm⁻². The wafer already holds 10¹⁶ cm⁻³ of boron. Where is the phosphorus peak, how high is it, and at what depth does phosphorus equal boron?",
+      predict: { q: "You raise the energy and keep the dose. What happens to the peak concentration?", options: ["It falls", "It rises", "It stays the same"], answer: 0, why: "Faster ions go deeper and also stop over a wider band. The same number of ions in a wider band means a lower peak." },
+      controls: { ion: "Ion", E: "E, ion energy", dose: "Φ, dose (cm⁻²)", CB: "C_B, doping already in the wafer (cm⁻³)" },
+      options: { ion: { B: "Boron", P: "Phosphorus", As: "Arsenic" } },
+      results: { Rp: "Average depth, Rp", dRp: "Spread, ΔRp", peak: "Peak concentration", deep: "Deep junction", shallow: "Shallow junction" },
+      theory: { eq: "N(x) = Φ / (√(2π) ΔRp) · e^(−(x − Rp)² / 2ΔRp²)", text: "Each ion loses energy in a random series of collisions, so ions stop at a range of depths. Rp is the average depth and ΔRp its standard deviation. Light ions such as boron go far. Heavy ones such as arsenic stop early." },
+      steps: (v) => [`From Figure 5.9 at ${v.E} keV: Rp = ${v.Rp}, ΔRp = ${v.dRp}`, `Peak: ${v.dose} / (2.51 × ${v.dRp}) = ${v.peak}`, `Set N(x) = ${v.CB} cm⁻³ and solve: x = Rp ± ΔRp √(2 ln(peak / C_B))`, `Deep side: ${v.deep}. Shallow side: ${v.shallow}`],
+      note: (v) => !v.any ? "The peak is below the background, so no junction forms." : v.two ? "The layer is buried: it has a junction above it and one below." : "The implanted layer reaches the surface, so there is only one junction.",
+      book: "The book prints no answer. The lesson's values were checked by adding up the whole profile and recovering the dose.",
+      limits: "Rp and ΔRp were read by eye from the book's graph, good to about 5%. A real profile is lopsided, especially for boron, and ions that line up with rows of atoms can go much deeper (book pp. 117–121).",
+      check: { q: "You need a very shallow n-type layer. Which ion helps at the same energy?", options: ["Arsenic", "Phosphorus", "Neither, only dose matters"], answer: 0, why: ["Yes. It is heavier and stops sooner, with less spread.", "Phosphorus goes about twice as deep as arsenic at 100 keV.", "Dose changes the height of the profile. Energy and ion mass set the depth."] },
+      plot: { x: "Depth (nm)", y: "Concentration (cm⁻³)", dopant: "Implanted ions", background: "Background" } },
+
+    anneal: {
+      name: "Heating without spreading", source: "Problem 3.7, p. 70 (Eq. 3.18–3.21, Table 3.2, pp. 47–51)",
+      figure: { title: "Lamp anneal", label: "A bank of lamps over an enlarged silicon block with a thin layer of boron at the top, a depth scale and a large timer dial.", keys: [["blue", "Boron above the background, on a log scale"], ["red", "Lamps, brighter when hotter"], ["lit", "Pointer at the junction"]], caption: "The block is only 100 nm deep. If the junction goes deeper, the pointer rests at the bottom. The dial shows time on a log scale, from 1 to 316 seconds.", readout: ((v) => `junction ${v.xj} · ${v.t} s`) },
+      problem: "A boron dose of 10¹⁵ cm⁻² sits right at the surface of a wafer doped to 10¹⁷ cm⁻³. The surface is sealed and the wafer is held at 1000 °C for 10 seconds. How deep is the junction, and what is the surface concentration?",
+      predict: { q: "Which spreads the boron more?", options: ["100 °C hotter for the same time", "Twice the time at the same temperature", "About the same"], answer: 0, why: "Going from 1000 to 1100 °C raises the diffusivity roughly tenfold. Twice the time only doubles D × t." },
+      controls: { T: "T, anneal temperature", t: "t, time", dose: "Φ, boron dose (cm⁻²)", CB: "C_B, doping already in the wafer (cm⁻³)" },
+      results: { xj: "Junction depth", surf: "Surface concentration", L: "Spread, √(Dt)" },
+      theory: { eq: "xⱼ = √(4Dt ln(Φ / (C_B √(πDt))))     D = D₀ e^(−Eₐ/kT)", text: "Implanting damages the crystal, and heat is needed to repair it and make the boron active. The same heat moves the boron. Eₐ is the energy an atom needs to hop, 3.46 eV for boron, and k is Boltzmann's constant. Because D depends so strongly on temperature, even seconds at the peak matter. Rapid heating keeps that time short." },
+      steps: (v) => [`At ${v.T} °C: D = 0.447 × e^(−3.46/kT) = ${v.D} cm²/s`, `Spread: √(D × ${v.t} s) = ${v.L}`, `Surface: ${v.dose} / (√π × ${v.L}) = ${v.surf}`, `Junction, where boron falls to ${v.CB} cm⁻³: ${v.xj}`],
+      note: (v) => v.crowded ? "The surface value is above 10²⁰ cm⁻³. The book says not all boron fits into the crystal there, so treat it as an upper limit." : "The surface value is low enough for boron to sit in the crystal normally.",
+      book: "The book prints no answer. The lesson's values were checked by adding up the profile and recovering the dose.",
+      limits: "Follows the problem in using one fixed diffusivity. Just after an implant, damage can make boron diffuse up to 1000 times faster for a short time (book p. 152), so real junctions are deeper.",
+      check: { q: "Repairing the damage needs a set temperature. How do you keep the junction shallow?", options: ["Heat and cool fast, with a short hold", "Heat slowly so the wafer stays even", "Raise the dose"], answer: 0, why: ["Yes. Less time hot means less spreading. The next problem looks at the power this takes.", "Slow ramps add minutes at temperatures where boron already moves.", "A higher dose pushes the junction deeper."] },
+      plot: { x: "Depth (nm)", y: "Concentration (cm⁻³)", dopant: "Boron", background: "Background" } },
+
+    rtp: {
+      name: "Heating a wafer in seconds", source: "Problem 6.5, p. 158 (Eq. 6.4, p. 142; Appendix II, p. 626)",
+      figure: { title: "Rapid thermal processor", label: "A rapid thermal processor. A thin wafer rests on three pins under a bank of eight lamps, beside two column meters that show lamp power.", keys: [["red", "Heat: lamps, wafer and light leaving it"], ["raised", "Left column: power to hold. Right column: extra power to ramp"]], caption: "The wafer glows more as it heats and sends more light back out. Both columns use a log scale from 10 W to 100 kW. The orange marks are the book settings.", readout: ((v) => `hold ${v.hold} · ramp ${v.extra}`) },
+      problem: "Lamps hold a 200 mm wafer at 950 °C. Its emissivity is 0.7 and it is 700 µm thick. How much power does that take, and how much more is needed to heat it at 100 °C per second?",
+      predict: { q: "You go from 950 to 1100 °C. By how much does the power to hold the wafer rise?", options: ["About 60%", "About 16%", "It doubles or more"], answer: 0, why: "Radiation goes as absolute temperature to the fourth power: (1373/1223)⁴ is about 1.6." },
+      controls: { T: "T, wafer temperature", eps: "ε, emissivity", ramp: "Heating rate", D: "Wafer diameter", faces: "Faces that lose heat" },
+      options: { faces: { 1: "One", 2: "Both" } },
+      results: { hold: "Power to hold", extra: "Extra power to ramp", total: "Total", cool: "Cooling rate with lamps off" },
+      theory: { eq: "P = ε σ T⁴ A + ρ c h A · dT/dt", text: "The first term is heat radiated away: ε is the emissivity (1 for a perfect emitter), σ the Stefan–Boltzmann constant, T the absolute temperature and A the area. The second term is heat stored in the wafer: ρ is density, c specific heat and h thickness. The wafer is thin, so it stores little heat and can change temperature in seconds." },
+      steps: (v) => [`Absolute temperature: ${v.T} + 273 = ${v.K} K. Area of one face: ${v.area} cm²`, `Radiated: ${v.eps} × 5.67 × 10⁻¹² × ${v.K}⁴ = ${v.loss} W/cm²`, `Hold: ${v.loss} × ${v.area} × ${v.faces} = ${v.hold}`, `Heat stored per degree: 2.33 × 0.7 × 0.07 × ${v.area} = ${v.cap} J/°C`, `Ramp: ${v.cap} × ${v.ramp} = ${v.extra}. Total: ${v.total}`],
+      note: (v) => `Switch the lamps off at ${v.T} °C and the wafer starts to cool at ${v.cool}, by radiation alone.`,
+      book: "The book prints no answer and does not say whether one or both faces count. Start with one, then switch.",
+      limits: "The cooling rate and the choice of faces are added here. Nothing is reflected back to the wafer, so real chambers need less power. Specific heat is the room-temperature value, as the problem allows. It is higher when hot, so ramps need more power than shown.",
+      check: { q: "The wafer is twice as thick. Which power changes?", options: ["Only the ramp power", "Only the holding power", "Both"], answer: 0, why: ["Yes. Thickness adds stored heat. Radiation depends on the surface.", "Radiation leaves from the surface, and the surface has not changed.", "The holding power depends on area, not on thickness."] },
+      plot: { x: "Wafer temperature (°C)", y: "Power (kW)", hold: "Hold", total: "Hold and ramp" } },
+
+    etch: {
+      name: "Etching several wafers at once", source: "Example 11.2, p. 298 (Eq. 11.8)",
+      figure: { title: "Plasma etcher", label: "A plasma etcher with six wafer seats on its lower plate. Gas falls from the round shower plate above.", keys: [["lit", "Film still on each wafer after a one-wafer recipe"], ["raised", "Reactive gas"]], caption: "Each wafer uses up some gas, so fewer dots reach the bottom as wafers are added. The dial shows the rate on each wafer. The orange mark is the rate with two wafers.", readout: ((v) => `${v.n} in · ${v.rate}`) },
+      problem: "A plasma etcher removes 300 Å of film per minute with one wafer inside, and 240 Å per minute with two. What rate do you expect with three wafers, and with four?",
+      predict: { q: "Each added wafer slows the etch. Does the reactor as a whole remove more film per minute, or less?", options: ["More", "Less", "The same"], answer: 0, why: "Every wafer etches more slowly, but there are more of them. The total still rises, by less each time." },
+      controls: { n: "Wafers in the chamber", R0: "R₀, rate in an empty chamber", kA: "kA₀, loading per wafer", film: "Film thickness" },
+      results: { rate: "Etch rate", clear: "Time to clear the film", left: "Film left if timed for one wafer", removed: "Total removal, rate × wafers" },
+      theory: { eq: "R = R₀ / (1 + k n A₀)", text: "The etch uses up reactive gas. More exposed film, n wafers of area A₀, means less gas for each spot. R₀ is the rate with nothing to etch, and k says how strongly the film drains the gas. This is called the loading effect." },
+      steps: (v) => [`From the two measured rates: 300/240 = (1 + 2kA₀)/(1 + kA₀), so kA₀ = 1/3 and R₀ = 400 Å/min`, `With ${v.n} wafers: R = ${v.R0} / (1 + ${v.n} × ${v.kA}) = ${v.R0} / ${v.denom} = ${v.rate}`, `Time to clear: ${v.film} Å / ${v.rate} = ${v.clear}`],
+      note: (v) => v.stuck ? `A recipe timed for one wafer (${v.planned}) would leave ${v.left} behind.` : "A recipe timed for one wafer clears this load.",
+      book: "kA₀ = 1/3, R₀ = 400 Å/min, then 200 Å/min for three wafers and 171 Å/min for four.",
+      limits: "The film thickness and the timing result are added here. The model covers wafers of equal exposed area and does not include the slower etching of narrow features.",
+      check: { q: "How could you make the etch rate depend less on the load?", options: ["Flow more etch gas at the same pressure", "Use a thinner film", "Etch for longer"], answer: 0, why: ["Yes. More supply lowers k, up to the limit of the pumps.", "Thickness changes the time, not the rate.", "Time does not change the rate either."] },
+      plot: { x: "Wafers in the chamber", y: "Etch rate (Å/min)", rate: "Rate per wafer" } },
+
+    evap: {
+      name: "Evaporating aluminium", source: "Example 12.2, p. 328 (Eq. 12.2, p. 325; Eq. 12.8, p. 327)",
+      figure: { title: "Evaporator", label: "An evaporator. Atoms rise from a small hot crucible to a round holder carrying six wafers on two posts.", keys: [["raised", "Aluminium atoms"], ["blue", "Water molecules"], ["red", "Hot metal in the crucible"]], caption: "The dots reaching the holder are split in the true ratio of aluminium to water. The film lands on the underside of the wafers, out of sight. The dial shows the growth rate on a log scale.", readout: ((v) => `${v.rate} · Al to water ${v.ratio}`) },
+      problem: "Aluminium at 1100 °C evaporates from a crucible 5 cm across. Wafers sit on a sphere of radius 40 cm. The chamber still holds 10⁻⁶ torr of water vapour. How fast does the film grow, and does more aluminium or more water reach the wafer?",
+      predict: { q: "At the book's settings, what hits the wafer more often?", options: ["Water molecules", "Aluminium atoms", "About equal numbers"], answer: 0, why: "Even at a billionth of an atmosphere, water arrives almost three times as often as aluminium." },
+      controls: { T: "T, crucible temperature", r: "r, radius of the wafer sphere", d: "Crucible diameter", pw: "Water vapour pressure (torr)" },
+      results: { rate: "Film growth rate", P: "Aluminium vapour pressure", al: "Aluminium arriving (per m² s)", water: "Water arriving (per m² s)", ratio: "Aluminium atoms per water molecule" },
+      theory: { eq: "J = P / √(2πmkT)     rate = (m/ρ) · J · A / 4πr²", text: "J is how many atoms leave each unit of hot surface per second. P is the vapour pressure, m the atomic mass and ρ the film density. In high vacuum the atoms fly straight, so geometry sets the share that lands: crucible area A against the whole sphere 4πr². Water follows the same law for J, using its own pressure and temperature." },
+      steps: (v) => [`Vapour pressure at ${v.T} °C: ${v.P}`, `Atoms leaving the crucible: ${v.leave} per m² s`, `Share of the sphere: crucible area / 4πr² = ${v.geo}`, `Aluminium arriving: ${v.al} per m² s, which builds ${v.rate}`, `Water arriving at ${v.pw} torr: ${v.water} per m² s. Ratio: ${v.ratio}`],
+      note: (v) => v.dirty ? "More than one water molecule arrives for every 100 aluminium atoms. Heat the crucible or improve the vacuum for a cleaner film." : "Fewer than one water molecule arrives for every 100 aluminium atoms.",
+      book: "17.8 Å per minute, 1.78 × 10¹⁸ aluminium atoms and 4.8 × 10¹⁸ water molecules per m² s.",
+      limits: "The vapour pressure curve is a line through the two values in the book's text: 10⁻³ torr at 1100 °C and 10⁻² torr at 1250 °C. The 1-in-100 mark is added here. Very fast evaporation makes the vapour collide near the crucible and spoils the even coating (book p. 327).",
+      check: { q: "You double the radius of the wafer sphere. What happens to the growth rate?", options: ["It drops to a quarter", "It halves", "It stays the same"], answer: 0, why: ["Yes. The same atoms spread over four times the area.", "Area grows as the radius squared.", "The crucible emits the same, but over a larger sphere."] },
+      plot: { x: "Crucible temperature (°C)", y: "Arrivals (per m² s)", al: "Aluminium", water: "Water" } },
+
+    cvd: {
+      name: "Growing a film from gas", source: "Problem 13.5, p. 385 (section 13.4, p. 366)",
+      figure: { title: "CVD reactor", label: "A CVD reactor. Gas flows from a cabinet with a valve across a hot wafer on a pedestal. Three column meters stand in front.", keys: [["red", "Heated pedestal"], ["lit", "Film, and the third column: actual rate"], ["raised", "First column: reaction alone. Second: gas supply"]], caption: "The third column can never rise above the lower of the other two. All three use a log scale, and so does the film height. Dots that turn down react at the wafer. The rest leave unused.", readout: ((v) => `${v.rate}`) },
+      problem: "In a CVD process, gas reacts on the hot wafer to leave a film. At 700 °C the reaction sets the pace, the activation energy is 2 eV and the film grows at 1000 Å per minute. What rate do you expect at 800 °C? If you measure far less, what does that tell you?",
+      predict: { q: "With plenty of gas, how much faster is the film at 800 °C than at 700 °C?", options: ["About 9 times", "About 14% faster", "About twice"], answer: 0, why: "The rate follows an exponential in 1/T. With 2 eV, 100 degrees is worth a factor of about 9." },
+      controls: { T: "T, wafer temperature", Ea: "Eₐ, activation energy", supply: "Fastest rate the gas supply allows" },
+      results: { rate: "Film growth rate", react: "What the reaction could do", sens: "Change in rate per extra °C" },
+      theory: { eq: "reaction rate = R₇₀₀ · e^(−(Eₐ/k)(1/T − 1/973 K))     1/rate = 1/reaction + 1/supply", text: "Two things happen in turn: gas reaches the wafer, then it reacts. The slower one sets the pace. When cold, the reaction is slow, so temperature matters most. When hot, every arriving molecule reacts at once, so gas flow matters most. Eₐ is the energy barrier of the reaction and k is Boltzmann's constant." },
+      steps: (v) => [`Temperature: ${v.T} + 273 = ${v.K} K`, `Reaction alone: 1000 × e^(−(${v.Ea}/k)(1/${v.K} − 1/973)) = ${v.react}`, `Gas supply limit: ${v.supply} Å/min`, `Both in series: ${v.rate}`],
+      note: (v) => ({ reaction: "The reaction sets the pace. Keep the temperature even across every wafer.", supply: "The gas supply sets the pace. Keep the gas flow even across every wafer.", both: "Reaction and gas supply both matter here." })[v.limit],
+      book: "The book prints no answer. The exponential gives about 9,200 Å per minute at 800 °C. A much lower measurement points to a gas supply limit. Changing the gas flow would test it.",
+      limits: "The supply limit and the rule for combining the two are added here, to show the behaviour described in section 13.4. In a real reactor the supply limit also rises slowly with temperature.",
+      check: { q: "You raise the gas flow and the growth rate does not change. What limits the process?", options: ["The reaction", "The gas supply", "The film thickness"], answer: 0, why: ["Yes. More gas does not help when the surface cannot use what it has.", "If supply were the limit, more flow would speed it up.", "Thickness is the result here, not the limit."] },
+      plot: { x: "Wafer temperature (°C)", y: "Growth rate (Å/min)", rate: "Actual rate", react: "Reaction alone" } },
+  },
+};
+
+// Page behaviour. The physics is in model.mjs, the words in text.en.mjs.
+
+
+
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const rich = (e, text) => { text.split(/(\^\((?:[^()]|\([^()]*\))*\)|_B)/).forEach((x) => e.append(x === "_B" ? el("sub", "", "B") : x.startsWith("^(") ? el("sup", "", x.slice(2, -1)) : x)); return e; }; // ^(...) becomes a superscript, _B a subscript
+const T = en;
+const NS = "http://www.w3.org/2000/svg";
+const svg = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text !== undefined) e.textContent = text; return e; };
+const tickText = (v, log) => (log && (v >= 1e4 || v < 1e-2) ? sci(v, 0).replace("1 × ", "") : String(+v.toPrecision(3)));
+
+function ticks(a, b, n = 4) {
+  const raw = (b - a) / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw);
+  const out = []; for (let v = Math.ceil(a / step - 1e-9) * step; v <= b + step * 1e-6; v += step) out.push(+v.toPrecision(10)); return out;
+}
+
+function draw(box, p, s, r, t) {
+  const g = p.plot(s, r), W = Math.max(280, box.clientWidth || 480), H = 250, L = 64, R = 14, TP = 12, B = 44;
+  const all = g.series.flatMap(([, d]) => d.map((q) => q[1]));
+  let lo = g.log ? Math.max(g.floor ?? 0, Math.min(...all.filter((v) => v > 0))) : 0, hi = Math.max(...all);
+  if (g.log) { const top = Math.log10(hi), low = Math.log10(lo); lo = 10 ** Math.max(Math.floor(low), Math.floor(top) - 9); hi = 10 ** Math.ceil(top + 1e-9); } else hi *= 1.08;
+  const X = (v) => L + ((v - g.x[0]) / (g.x[1] - g.x[0])) * (W - L - R);
+  const Yv = (v) => (g.log ? (Math.log10(Math.max(v, lo)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo));
+  const Y = (v) => H - B - Yv(v) * (H - B - TP);
+  const c = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `${t.plot.y} / ${t.plot.x}` });
+  let ys; if (g.log) { const a = Math.round(Math.log10(lo)), b = Math.round(Math.log10(hi)), k = Math.max(1, Math.ceil((b - a) / 5)); ys = []; for (let e = a; e <= b; e += k) ys.push(10 ** e); } else ys = ticks(lo, hi);
+  for (const v of ys) { c.append(svg("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "grid" }), svg("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end" }, tickText(v, g.log))); }
+  for (const v of ticks(...g.x, W < 380 ? 3 : 5)) c.append(svg("text", { x: X(v), y: H - B + 18, "text-anchor": "middle" }, tickText(v)));
+  c.append(svg("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle" }, t.plot.x));
+  g.series.forEach(([, d], i) => { let path = "", pen = false;
+    for (const [x, y] of d) { if (g.log && y < lo) { pen = false; continue; } path += `${pen ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`; pen = true; }
+    c.append(svg("path", { d: path, class: `s${i + 1}` })); });
+  if (g.mark) c.append(svg("circle", { cx: X(g.mark[0]), cy: Y(g.mark[1]), r: 5, class: "mark" }));
+  const hair = svg("line", { y1: TP, y2: H - B, class: "hair", visibility: "hidden" }); c.append(hair);
+  const tip = el("p", "tip"); tip.textContent = t.plot.y;
+  c.addEventListener("pointermove", (e) => {
+    const q = c.getBoundingClientRect(), px = ((e.clientX - q.left) / q.width) * W, x = g.x[0] + ((px - L) / (W - L - R)) * (g.x[1] - g.x[0]);
+    if (x < g.x[0] || x > g.x[1]) return;
+    hair.setAttribute("x1", X(x)); hair.setAttribute("x2", X(x)); hair.setAttribute("visibility", "visible");
+    tip.textContent = `${t.plot.x}: ${sig(Math.max(x, 0))}.  ` + g.series.map(([k, d]) => { let i = 1; while (i < d.length - 1 && d[i][0] < x) i++; const [a, b] = [d[i - 1], d[i]], f = (x - a[0]) / (b[0] - a[0]); return `${t.plot[k]}: ${sig(a[1] + f * (b[1] - a[1]))}`; }).join(".  "); });
+  c.addEventListener("pointerleave", () => { hair.setAttribute("visibility", "hidden"); tip.textContent = t.plot.y; });
+  const key = el("p", "key");
+  g.series.forEach(([k], i) => { const sp = el("span"); sp.append(el("i", `k${i + 1}`), t.plot[k]); key.append(sp); });
+  box.replaceChildren(tip, c, ...(g.series.length > 1 ? [key] : []));
+}
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)"), light = matchMedia("(prefers-color-scheme: light)");
+const theme = () => { document.body.dataset.theme = light.matches ? "light" : "dark"; };
+light.addEventListener("change", theme); theme();
+
+// Builds one card. set(s) glides the machine to new settings: the numbers ease, and the model is run on them each frame.
+function mount(box, p, t, n) {
+  const f = figure(p), q = t.figure, book = start(p), base = p.model(book);
+  box.innerHTML = plateHtml({ fig: `${T.ui.figure} ${n}`, title: q.title, hint: n === 1 ? T.ui.hint : "", readout: "", keys: q.keys.map(([mark, label]) => ({ mark, label })), caption: q.caption,
+    body: figureSvg({ width: SIZE[0], height: SIZE[1], label: q.label, body: f.layers.map(() => "<g></g>").join("") }) });
+  const svgEl = box.querySelector(".iso-svg"), groups = [...svgEl.children].filter((x) => x.tagName === "g"), say = box.querySelector("[data-readout]");
+  let now = { ...book }, aim = { ...book }, moving = true, frame = 0, last = 0, clock = 3, seen = false;
+  const paint = (kinds) => { const r = p.model(now); f.layers.forEach(([kind, fn], i) => { if (kinds.includes(kind)) groups[i].innerHTML = fn(now, r, base, clock); }); };
+  const step = (dt) => { moving = false; for (const c of p.controls) { const d = aim[c.id] - now[c.id]; if (c.options || calm.matches || Math.abs(d) < (c.max - c.min) * 5e-4) now[c.id] = aim[c.id]; else { now[c.id] += d * (1 - Math.exp(-dt / 0.16)); moving = true; } } };
+  function tick(ms) { const dt = last ? Math.min((ms - last) / 1000, 1 / 30) : 1 / 60; last = ms; const was = moving; clock += dt; step(dt); paint(was || moving ? ["state", "clock"] : ["clock"]); frame = seen && !calm.matches ? requestAnimationFrame(tick) : 0; }
+  const run = () => { if (calm.matches) { step(1); paint(["state", "clock"]); } else if (seen && !frame) { last = 0; frame = requestAnimationFrame(tick); } };
+  paint(["still", "state", "clock"]);
+  new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) run(); }, { rootMargin: "120px 0px" }).observe(box);
+  return { set(s, text) { aim = { ...s }; moving = true; say.textContent = text; run(); } };
+}
+
+function question(q, id, shift) { // answers are stored first-is-right, so turn them by a fixed amount for display
+  const f = el("fieldset"), n = q.options.length, out = el("p", "feedback"); out.setAttribute("role", "status");
+  f.append(el("legend", "", q.q));
+  for (let i = 0; i < n; i++) { const j = (i + shift) % n, lab = el("label"), inp = el("input");
+    inp.type = "radio"; inp.name = id; inp.value = j;
+    inp.addEventListener("change", () => { const ok = j === q.answer; out.textContent = `${ok ? T.ui.right : T.ui.wrong} ${Array.isArray(q.why) ? q.why[j].replace(/^Yes\. /, "") : q.why}`; });
+    lab.append(inp, " " + q.options[j]); f.append(lab); }
+  f.append(out); return f;
+}
+
+function build(p, i) {
+  const t = T.problems[p.id], book = start(p), base = p.model(book), b0 = p.track(base); let s = { ...book };
+  const sec = el("section", "problem"); sec.id = p.id; const h = (txt) => el("h3", "", txt);
+  sec.append(el("h2", "", `${i + 1}. ${t.name}`), el("p", "source", t.source), el("p", "", t.problem));
+  sec.append(h(T.ui.predict), question(t.predict, p.id + "-predict", (i % 3) + 1));
+  const lab = el("div", "lab"), left = el("div", "side"), right = el("div", "main"), fig = el("div", "figure"), form = el("div", "controls");
+  const inputs = {};
+  for (const c of p.controls) {
+    const id = `${p.id}-${c.id}`;
+    if (c.options) { const f = el("fieldset", "pick"); f.append(el("legend", "", t.controls[c.id]));
+      c.options.forEach((o) => { const l = el("label"), inp = el("input"); inp.type = "radio"; inp.name = id; inp.value = o; inp.checked = o === c.book; inp.addEventListener("change", () => { s[c.id] = o; update(); }); l.append(inp, " " + (t.options?.[c.id]?.[o] ?? o)); f.append(l); });
+      inputs[c.id] = { set: (v) => f.querySelectorAll("input").forEach((x) => { x.checked = x.value === String(v); }) }; form.append(f);
+    } else { const row = el("div", "row"), l = rich(el("label"), t.controls[c.id]), out = el("output"), inp = el("input");
+      l.htmlFor = id; inp.id = id; inp.type = "range"; Object.assign(inp, { min: c.min, max: c.max, step: c.step }); inp.value = c.book; out.htmlFor = id;
+      const show = () => { out.textContent = c.show(+inp.value); inp.setAttribute("aria-valuetext", out.textContent); };
+      inp.addEventListener("input", () => { s[c.id] = +inp.value; show(); update(); }); show();
+      inputs[c.id] = { set: (v) => { inp.value = v; show(); } }; row.append(l, out, inp); form.append(row); }
+  }
+  const reset = el("button", "", T.ui.reset); reset.type = "button";
+  reset.addEventListener("click", () => { s = { ...book }; for (const c of p.controls) inputs[c.id].set(c.book); update(); });
+  left.append(h(T.ui.controls), form, reset);
+  const cause = el("p", "cause"); cause.setAttribute("aria-live", "polite");
+  const table = el("table"), body = el("tbody"), head = el("tr"); head.append(el("th", "", T.ui.results), el("th", "", T.ui.now), el("th", "", T.ui.book)); head.querySelectorAll("th").forEach((x) => { x.scope = "col"; });
+  const th = el("thead"); th.append(head); table.append(th, body);
+  const plot = el("div", "plot"), steps = el("ol", "steps"), note = el("p", "note");
+  right.append(fig, cause, table, plot); lab.append(left, right);
+  const machine = mount(fig, p, t, i + 1), first = read(p, T, book).results;
+  sec.append(lab, h(T.ui.theory), rich(el("p", "eq"), t.theory.eq), rich(el("p"), t.theory.text), h(T.ui.steps), steps, note, h(T.ui.bookSays), el("p", "", t.book), h(T.ui.limits), el("p", "", t.limits), h(T.ui.check), question(t.check, p.id + "-check", ((i + 1) % 3) + 1));
+  function update() {
+    const q = read(p, T, s), now = p.track(q.r), groups = { up: [], down: [], same: [] };
+    for (const k in b0) { const d = now[k] - b0[k]; groups[Math.abs(d) <= 1e-9 * Math.abs(b0[k]) ? "same" : d > 0 ? "up" : "down"].push(t.results[k]); }
+    const moved = groups.up.length + groups.down.length;
+    cause.textContent = !moved ? T.ui.atBook : `${T.ui.changed}: ${[...groups.up.map((x) => `${x} ${T.ui.up}`), ...groups.down.map((x) => `${x} ${T.ui.down}`)].join("; ")}.${groups.same.length ? ` ${T.ui.same}: ${groups.same.join("; ")}.` : ""}`;
+    body.replaceChildren(...q.results.map((x, j) => { const tr = el("tr"), a = el("th", "", x.label); a.scope = "row"; tr.append(a, el("td", x.value === first[j].value ? "" : "moved", x.value), el("td", "", first[j].value)); return tr; }));
+    steps.replaceChildren(...q.steps.map((x) => rich(el("li"), x))); note.textContent = q.note;
+    machine.set(s, t.figure.readout(p.view(s, q.r, T.words)));
+    draw(plot, p, s, q.r, t);
+  }
+  sec.redraw = update; return sec;
+}
+document.title = T.title;
+const top = el("header"); top.append(el("h1", "", T.title), el("p", "", T.lead), el("p", "", T.how), el("p", "safety", T.safety));
+const nav = el("nav"); nav.setAttribute("aria-label", T.ui.problems); const list = el("ol");
+problems.forEach((p) => { const li = el("li"), a = el("a", "", T.problems[p.id].name); a.href = "#" + p.id; li.append(a); list.append(li); }); nav.append(list);
+const main = el("main"), secs = problems.map(build); main.append(...secs);
+const end = el("section"); end.append(el("h2", "", T.ui.recap)); const ul = el("ul"); T.recap.forEach((x) => ul.append(el("li", "", x))); end.append(ul); main.append(end);
+document.body.append(top, nav, main, el("footer", "", T.source));
+const all = () => secs.forEach((x) => x.redraw()); all();
+let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; all(); } });
+
+</script>
+</body>
+</html>

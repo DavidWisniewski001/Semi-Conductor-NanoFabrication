@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUV lithography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+:root{--ink:#17191c;--soft:#5a6067;--line:#d4d8dc;--page:#fff;--tint:#eef3f5;--accent:#0b5f7a;--ok:#1d6b3a;--no:#a33a17;--warn:#fff1d6;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
+body{margin:0;font:400 17px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page)}
+h1,h2,h3{line-height:1.15;margin:0 0 .5rem;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)}h2{font-size:clamp(1.6rem,4vw,2.3rem)}h3{font-size:1.2rem}
+p{margin:0 0 .9rem}a{color:var(--accent)}
+#top,.prob>header,.two,.bench,#foot{padding-inline:max(1.25rem,calc((100vw - 72rem)/2))}
+#top{background:#12303b;color:#fff;padding-block:3.5rem 3rem}.lead{font-size:1.25rem;max-width:38rem;margin:0}
+#skip{position:absolute;left:-99rem}#skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
+#nav{position:sticky;top:0;background:var(--page);border-bottom:1px solid var(--ink);z-index:5;overflow-x:auto}
+#nav ol{display:flex;gap:.25rem;margin:0;padding:0 max(.6rem,calc((100vw - 72rem)/2 - .65rem));list-style:none}
+#nav a{display:block;padding:.7rem .65rem;white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:500}#nav a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 4rem;padding-block:2.25rem}.two>*{min-width:0}
+.prob{border-top:1px solid var(--ink)}.prob>header{padding-top:3rem}.prob>header+.two{padding-top:1rem}
+.ref{color:var(--soft);font-size:.95rem}
+.note{background:var(--tint);padding:1rem;margin-top:1rem;font-size:.98rem;align-self:start}
+.quiz{border:0;padding:0;margin:0}.quiz legend{font-weight:600;padding:0;margin-bottom:.7rem}
+button{font:inherit;font-weight:500;min-height:44px;padding:.5rem .9rem;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.quiz button{display:block;margin-bottom:.5rem}.quiz .ok{background:var(--ok);border-color:var(--ok);color:#fff}.quiz .no{background:var(--no);border-color:var(--no);color:#fff}
+.answer{margin:.6rem 0 0;min-height:3.1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bench{background:var(--tint);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem 3rem;padding-block:2rem}
+.fig figure{margin:0 0 1.5rem}.fig .iso{--anatomy-card:#fff;--anatomy-paper:#fff}
+.card{background:#fff;border:1px solid var(--line);padding:.6rem .9rem}.fighead,.figread{display:flex;justify-content:space-between;gap:1rem;margin:0;font-size:.9rem;color:var(--soft)}.figread{justify-content:flex-end;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fig figcaption{font-size:.9rem;color:var(--soft);margin-top:.6rem}.fig figcaption p{margin:0 0 .4rem}.keys{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;color:var(--ink)}.keys i{display:inline-block;width:14px;height:10px;margin-right:.4rem}
+.euv,.sw-euv,.euvbar{fill:#8a5cf0;background:#8a5cf0}.euv2,.sw-euv2,.euvbar2{fill:#2f8f8b;background:#2f8f8b}.laser,.sw-laser{fill:#d2452f;background:#d2452f}.heat,.sw-heat,.clash{fill:#d2452f;background:#d2452f}.dark,.sw-dark{fill:#4a4d55;background:#8a8d94}.hole,.sw-hole{fill:#a48bdc;background:#a48bdc}
+.glow{fill:url(#glow)}.core{fill:#fff}.inside{fill:#dfe1e6}.inside2{fill:#cfd2d9}.bore{fill:#3f424a}.moly{fill:#6f747e;opacity:.55}.railface{fill:#f4f4f1}.rimtop{fill:#fff}.film{fill:#9fb7c4;fill-opacity:.35;stroke:#6b8794;stroke-width:.7}
+.rayin,.rayout{fill:none;stroke:#8a5cf0;stroke-width:1.4}.raystop{fill:none;stroke:#8a8d94;stroke-width:1.2;stroke-dasharray:2 3}.stray{stroke:#2f8f8b;stroke-width:1}.axis{stroke:#26262a;stroke-width:.6}.slit{stroke:#5a2fd0;stroke-width:2.2}.done{fill:#8a5cf0;opacity:.45}
+.hits circle{fill:#5a2fd0}.keys .sw-dots{width:7px;height:7px;border-radius:50%;background:#5a2fd0}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 1rem;margin-bottom:.6rem}.ctl output{font-weight:600;font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1/-1;width:100%;height:32px;margin:0;background:none;appearance:none;cursor:pointer}
+.ctl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),#c3cbd0 var(--p))}
+.ctl input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+.ctl input::-moz-range-track{height:6px;border-radius:3px;background:#c3cbd0}.ctl input::-moz-range-progress{height:6px;border-radius:3px;background:var(--accent)}
+.ctl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+label i,.lab i{margin-right:.25em}.sw{grid-template-columns:1fr;gap:.35rem}.seg{display:flex;flex-wrap:wrap;gap:.4rem}.seg [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.effect{font-weight:600;margin:1rem 0;min-height:4.6em}.limits p{background:var(--warn);padding:.7rem .9rem;margin-bottom:.7rem}
+table{width:100%;border-collapse:collapse;font-size:.98rem;font-variant-numeric:tabular-nums}th,td{padding:.45rem 0 .45rem .8rem;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+th:first-child{text-align:left;padding-left:0}thead th{color:var(--soft)}td{white-space:nowrap}td:last-child{color:var(--soft)}tbody td:nth-child(2){font-weight:600}.moved td:nth-child(2){color:var(--accent)}
+.bench table{border-color:#c9d3d8}.reset{margin-top:1rem}
+.plot{margin:0}.plot figcaption{font-weight:600}.legend,.yl,.tip{font-size:.9rem;color:var(--soft);margin:0 0 .3rem}.tip{min-height:1.5em;color:var(--ink)}
+.k{display:inline-block;width:22px;border-top:2px solid var(--accent);vertical-align:middle;margin-right:.4rem}.k.was{border-top:2px dashed #7b8289;margin-left:1.1rem}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}.chart text{font:400 13px Barlow,"Segoe UI",sans-serif;fill:var(--soft)}
+.grid{stroke:#d3dbdf}.base{stroke:#8b949a}.cross{stroke:#8b949a}.now{fill:none;stroke:var(--accent);stroke-width:2.5}.was{fill:none;stroke:#7b8289;stroke-width:2;stroke-dasharray:5 4}.dot{fill:var(--accent);stroke:#fff;stroke-width:2}
+summary{cursor:pointer;padding:.5rem 0}
+.eq{font:400 1.35rem/1.5 "Cambria Math",Cambria,Georgia,serif;margin:1rem 0 1.2rem;overflow-wrap:anywhere}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}.fr>span:first-child{border-bottom:1px solid;padding:0 .3em}
+dl{display:grid;grid-template-columns:auto 1fr;margin:0;font-size:.98rem}dt,dd{margin:0;padding:.4rem 0;border-top:1px solid var(--line)}dt{font-weight:600;padding-right:1.2rem}
+.steps{padding-left:1.3rem;margin:0}.steps li{padding:.4rem 0;border-top:1px solid var(--line)}.steps b{color:var(--accent)}
+.next{align-self:end}.last{padding-bottom:3.5rem}#end{border-top:1px solid var(--ink)}#end ul{padding-left:1.1rem;margin:0}#end li{margin-bottom:.5rem}
+#foot{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--soft);font-size:.95rem}
+@media (max-width:800px){.two,.bench{grid-template-columns:minmax(0,1fr)}.bench .panel{order:-1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a id="skip" href="#problems"></a>
+<header id="top"></header>
+<nav id="nav"></nav>
+<main>
+<section id="why" class="two"></section>
+<div id="problems"></div>
+<section id="end" class="two"></section>
+</main>
+<footer id="foot"></footer>
+<script>(() => {
+const { k, G } = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = '';
+const ISO_CSS = '';
+
+const k = { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml, ISO_CSS };
+const G = (() => {
+
+
+const TAU = Math.PI * 2;
+const LIGHT_UP = 1.2;
+const BANDS = [0, 0.2, 0.42, 0.62];
+
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const len3 = (a) => Math.hypot(a[0], a[1], a[2]);
+const unit3 = (a) => {
+  const length = len3(a) || 1;
+  return [a[0] / length, a[1] / length, a[2] / length];
+};
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+function viewOf(P) {
+  const { sinA, cosA, sinE, cosE } = cameraOf(P);
+  return [cosA * cosE, sinA * cosE, sinE];
+}
+
+function lightOf(P) {
+  const { sinA, cosA } = cameraOf(P);
+  return unit3([-sinA, cosA, LIGHT_UP]);
+}
+
+const scaleOf = (P) => cameraOf(P).k;
+
+function bandOf(score) {
+  let tone = 0;
+  while (tone < BANDS.length && score >= BANDS[tone]) tone++;
+  return tone;
+}
+
+const toneOf = (normal, P) => bandOf(dot3(unit3(normal), lightOf(P)));
+
+function frameAlong(o, a) {
+  const axis = unit3(a);
+  const helper = Math.abs(axis[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
+  const u = unit3(cross3(helper, axis));
+  const v = cross3(axis, u);
+  return { o, a: axis, u, v };
+}
+
+const frameOf = (o, a, u, v) => ({ o, a, u, v });
+
+function pointOf(F, s, r, angle) {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [
+    F.o[0] + F.a[0] * s + r * (c * F.u[0] + n * F.v[0]),
+    F.o[1] + F.a[1] * s + r * (c * F.u[1] + n * F.v[1]),
+    F.o[2] + F.a[2] * s + r * (c * F.u[2] + n * F.v[2]),
+  ];
+}
+
+const radialOf = (F, angle) => {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [c * F.u[0] + n * F.v[0], c * F.u[1] + n * F.v[1], c * F.u[2] + n * F.v[2]];
+};
+
+const tangentOf = (F, angle) => {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [-n * F.u[0] + c * F.v[0], -n * F.u[1] + c * F.v[1], -n * F.u[2] + c * F.v[2]];
+};
+
+const angleToward = (F, direction) => Math.atan2(dot3(direction, F.v), dot3(direction, F.u));
+
+function hullTagged(points) {
+  const sorted = [...points].sort((a, b) => a.p[0] - b.p[0] || a.p[1] - b.p[1]);
+  if (sorted.length < 3) return sorted;
+  const cross = (o, a, b) => (a.p[0] - o.p[0]) * (b.p[1] - o.p[1]) - (a.p[1] - o.p[1]) * (b.p[0] - o.p[0]);
+  const lower = [];
+  for (const point of sorted) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 1e-9) lower.pop();
+    lower.push(point);
+  }
+  const upper = [];
+  for (let index = sorted.length - 1; index >= 0; index--) {
+    const point = sorted[index];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 1e-9) upper.pop();
+    upper.push(point);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
+const hullOf = (points) => hullTagged(points.map((p) => ({ p }))).map(({ p }) => p);
+
+function runsOf(flags) {
+  const count = flags.length;
+  const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+  if (start < 0) return flags[0] ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+  const runs = [];
+  let run = null;
+  for (let step = 0; step < count; step++) {
+    const index = (start + step) % count;
+    if (flags[index]) {
+      if (!run) run = [index];
+      run.push((index + 1) % count);
+    } else if (run) {
+      runs.push(run);
+      run = null;
+    }
+  }
+  if (run) runs.push(run);
+  return runs;
+}
+
+function groupsOf(keys) {
+  const count = keys.length;
+  const out = [];
+  const start = keys.findIndex((key, index) => key !== keys[(index + count - 1) % count]);
+  if (start < 0) {
+    if (keys[0] !== null) out.push({ key: keys[0], run: Array.from({ length: count + 1 }, (_, index) => index % count) });
+    return out;
+  }
+  let current = null;
+  for (let step = 0; step < count; step++) {
+    const index = (start + step) % count;
+    const key = keys[index];
+    if (current && current.key === key) {
+      current.run.push((index + 1) % count);
+      continue;
+    }
+    if (current && current.key !== null) out.push(current);
+    current = { key, run: [index, (index + 1) % count] };
+  }
+  if (current && current.key !== null) out.push(current);
+  return out;
+}
+
+const stepsFor = (radius, least = 16, most = 112, scale = 0) => Math.max(least, Math.min(most, scale ? Math.ceil((TAU * radius * scale) / 3) : Math.round((radius * 1.3) / 4) * 4));
+
+function chains(edges) {
+  const out = [];
+  let current = null;
+  for (const [a, b, keep] of edges) {
+    if (!keep) {
+      if (current) out.push(current);
+      current = null;
+      continue;
+    }
+    if (!current) current = [a];
+    current.push(b);
+  }
+  if (current) out.push(current);
+  if (out.length > 1 && edges[0][2] && edges[edges.length - 1][2]) {
+    const last = out.pop();
+    out[0] = [...last, ...out[0].slice(1)];
+  }
+  return out;
+}
+
+function labelledArcs(nr, na, view, light, gr = nr, ga = na) {
+  const cuts = [];
+  if (Math.abs(gr) > 1e-9) {
+    const visibleCut = -(ga * view.a) / (gr * view.flat);
+    if (visibleCut > -1 && visibleCut < 1) {
+      const d = Math.acos(visibleCut);
+      cuts.push(view.phi - d, view.phi + d);
+    }
+  }
+  if (Math.abs(nr) > 1e-9) {
+    for (const threshold of BANDS) {
+      const c = (threshold - na * light.a) / (nr * light.flat);
+      if (c > -1 && c < 1) {
+        const d = Math.acos(c);
+        cuts.push(light.phi - d, light.phi + d);
+      }
+    }
+  }
+  const wrap = (angle) => ((angle % TAU) + TAU) % TAU;
+  const sorted = [...new Set(cuts.map((angle) => Math.round(wrap(angle) * 1e9) / 1e9))].sort((a, b) => a - b);
+  const label = (angle) => {
+    const facing = gr * view.flat * Math.cos(angle - view.phi) + ga * view.a;
+    if (facing <= 1e-9) return -1;
+    return bandOf(nr * light.flat * Math.cos(angle - light.phi) + na * light.a);
+  };
+  if (!sorted.length) {
+    const tone = label(0);
+    return tone < 0 ? [] : [{ tone, from: 0, to: TAU, full: true }];
+  }
+  const arcs = sorted.map((from, index) => {
+    const to = index + 1 < sorted.length ? sorted[index + 1] : sorted[0] + TAU;
+    return { tone: label((from + to) / 2), from, to };
+  });
+  const merged = [];
+  for (const arc of arcs) {
+    const last = merged[merged.length - 1];
+    if (last && last.tone === arc.tone && Math.abs(last.to - arc.from) < 1e-9) last.to = arc.to;
+    else merged.push({ ...arc });
+  }
+  if (merged.length > 1 && merged[0].tone === merged[merged.length - 1].tone && Math.abs(merged[merged.length - 1].to - TAU - merged[0].from) < 1e-9) {
+    const last = merged.pop();
+    merged[0].from = last.from - TAU;
+  }
+  return merged.filter((arc) => arc.tone >= 0);
+}
+
+function hermiteSlopes(run) {
+  const n = run.length - 1;
+  const h = Array.from({ length: n }, (_, j) => run[j + 1][0] - run[j][0]);
+  const delta = h.map((value, j) => (run[j + 1][1] - run[j][1]) / value);
+  const d = new Array(n + 1).fill(0);
+  const end = (h0, h1, d0, d1) => {
+    let value = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1);
+    if (Math.sign(value) !== Math.sign(d0)) value = 0;
+    else if (Math.sign(d0) !== Math.sign(d1) && Math.abs(value) > Math.abs(3 * d0)) value = 3 * d0;
+    return value;
+  };
+  if (n === 1) d[0] = d[1] = delta[0];
+  else {
+    d[0] = end(h[0], h[1], delta[0], delta[1]);
+    d[n] = end(h[n - 1], h[n - 2], delta[n - 1], delta[n - 2]);
+  }
+  for (let k = 1; k < n; k++) {
+    if (delta[k - 1] * delta[k] <= 0) continue;
+    const w1 = 2 * h[k] + h[k - 1];
+    const w2 = h[k] + 2 * h[k - 1];
+    d[k] = (w1 + w2) / (w1 / delta[k - 1] + w2 / delta[k]);
+  }
+  return d;
+}
+
+function curveRuns(meridian) {
+  const m = meridian.length;
+  const segments = new Array(m - 1).fill(null);
+  let start = 0;
+  while (start < m - 1) {
+    let end = start + 1;
+    while (end < m - 1 && meridian[end][2] && Math.abs(meridian[end + 1][0] - meridian[end][0]) > 1e-9 && Math.abs(meridian[end][0] - meridian[end - 1][0]) > 1e-9) end++;
+    const run = meridian.slice(start, end + 1);
+    const n = run.length - 1;
+    if (n >= 2 && run.every((point, j) => j === 0 || Math.abs(point[0] - run[j - 1][0]) > 1e-9)) {
+      const d = hermiteSlopes(run);
+      for (let j = 0; j < n; j++) {
+        const [s0, r0] = run[j];
+        const [s1, r1] = run[j + 1];
+        const hj = s1 - s0;
+        const d0 = d[j];
+        const d1 = d[j + 1];
+        const radius = (s) => {
+          const t = (s - s0) / hj;
+          return (2 * t ** 3 - 3 * t ** 2 + 1) * r0 + (t ** 3 - 2 * t ** 2 + t) * hj * d0 + (-2 * t ** 3 + 3 * t ** 2) * r1 + (t ** 3 - t ** 2) * hj * d1;
+        };
+        const slope = (s) => {
+          const t = (s - s0) / hj;
+          return ((6 * t ** 2 - 6 * t) * r0 + (6 * t - 6 * t ** 2) * r1) / hj + (3 * t ** 2 - 4 * t + 1) * d0 + (3 * t ** 2 - 2 * t) * d1;
+        };
+        segments[start + j] = { radius, slope };
+      }
+    }
+    start = end;
+  }
+  return segments;
+}
+
+function curved(meridian, P, segments, { error = 0.2, depth = 6 } = {}) {
+  const k = scaleOf(P);
+  const out = [meridian[0]];
+  for (let i = 0; i < meridian.length - 1; i++) {
+    const curve = segments[i];
+    const [s0] = meridian[i];
+    const [s1] = meridian[i + 1];
+    if (curve) {
+      const split = (a, b, level) => {
+        const mid = (a + b) / 2;
+        const chord = (curve.radius(a) + curve.radius(b)) / 2;
+        if (level < depth && Math.abs(curve.radius(mid) - chord) * k > error) {
+          split(a, mid, level + 1);
+          out.push([mid, curve.radius(mid), 1]);
+          split(mid, b, level + 1);
+        }
+      };
+      split(s0, s1, 0);
+    }
+    out.push(meridian[i + 1]);
+  }
+  return out;
+}
+
+function smoothRows(meridian, F, P, { rows = 6, slope = null, radius = null, steps = 48, error = 0.35, depth: deepest = 8, fineness = 0.1 } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const view = { a: dot3(F.a, V), flat: Math.hypot(dot3(F.u, V), dot3(F.v, V)), phi: Math.atan2(dot3(F.v, V), dot3(F.u, V)) };
+  const light = { a: dot3(F.a, L), flat: Math.hypot(dot3(F.u, L), dot3(F.v, L)), phi: Math.atan2(dot3(F.v, L), dot3(F.u, L)) };
+  const m = meridian.length;
+  const faces = [];
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    const length = Math.hypot(ds, dr) || 1;
+    faces.push([ds / length, -dr / length]);
+  }
+  const splines = slope ? null : curveRuns(meridian);
+  const vertexNormal = (k, own) => {
+    if (k <= 0 || k >= m - 1 || !meridian[k][2]) return own;
+    const a = faces[k - 1];
+    const b = faces[k];
+    const x = a[0] + b[0];
+    const y = a[1] + b[1];
+    const length = Math.hypot(x, y) || 1;
+    return [x / length, y / length];
+  };
+  const normalAt = (i, u) => {
+    const [s0] = meridian[i];
+    const [s1] = meridian[i + 1];
+    const s = s0 + (s1 - s0) * u;
+    const sign = Math.sign(s1 - s0) || 1;
+    const g = slope ? slope(s) : splines[i] ? splines[i].slope(s) : null;
+    if (g !== null) {
+      const length = Math.hypot(1, g);
+      return [sign / length, (-sign * g) / length];
+    }
+    const a = vertexNormal(i, faces[i]);
+    const b = vertexNormal(i + 1, faces[i]);
+    const x = a[0] + (b[0] - a[0]) * u;
+    const y = a[1] + (b[1] - a[1]) * u;
+    const length = Math.hypot(x, y) || 1;
+    return [x / length, y / length];
+  };
+  const pointAt = (i, u, angle) => {
+    const [s0, r0] = meridian[i];
+    const [s1, r1] = meridian[i + 1];
+    const s = s0 + (s1 - s0) * u;
+    return iso(pointOf(F, s, radius ? radius(s) : splines && splines[i] ? splines[i].radius(s) : r0 + (r1 - r0) * u, angle), P);
+  };
+  const buckets = [[], [], [], [], []];
+  const fine = TAU / Math.max(24, Math.min(192, steps * 1.5));
+  const arcPoints = (i, u, from, to) => {
+    const count = Math.max(1, Math.ceil((to - from) / fine));
+    return Array.from({ length: count + 1 }, (_, index) => pointAt(i, u, from + ((to - from) * index) / count));
+  };
+  const centreOf = (arc, reference) => {
+    let mid = (arc.from + arc.to) / 2 - reference;
+    mid = ((mid % TAU) + TAU) % TAU;
+    return mid;
+  };
+  const levelOf = (i, u) => {
+    const [nr, na] = normalAt(i, u);
+    const groups = new Map();
+    for (const arc of labelledArcs(nr, na, view, light, faces[i][0], faces[i][1])) {
+      if (!groups.has(arc.tone)) groups.set(arc.tone, []);
+      groups.get(arc.tone).push(arc);
+    }
+    for (const list of groups.values()) list.sort((x, y) => centreOf(x, light.phi) - centreOf(y, light.phi));
+    return { i, u, groups };
+  };
+  const same = (x, y) => {
+    if (x.groups.size !== y.groups.size) return false;
+    for (const [tone, list] of x.groups) if ((y.groups.get(tone) ?? []).length !== list.length) return false;
+    return true;
+  };
+  const align = (reference, arc) => {
+    const out = { ...arc };
+    const centre = (reference.from + reference.to) / 2;
+    while ((out.from + out.to) / 2 - centre > Math.PI) {
+      out.from -= TAU;
+      out.to -= TAU;
+    }
+    while (centre - (out.from + out.to) / 2 > Math.PI) {
+      out.from += TAU;
+      out.to += TAU;
+    }
+    return out;
+  };
+  const strayOf = (i, a, mid, b) => {
+    let worst = 0;
+    for (const [tone, list] of mid.groups) {
+      list.forEach((arc, index) => {
+        const lo = align(arc, a.groups.get(tone)[index]);
+        const hi = align(arc, b.groups.get(tone)[index]);
+        for (const key of ["from", "to"]) {
+          const p = pointAt(i, mid.u, arc[key]);
+          const p0 = pointAt(i, a.u, lo[key]);
+          const p1 = pointAt(i, b.u, hi[key]);
+          worst = Math.max(worst, Math.hypot(p[0] - (p0[0] + p1[0]) / 2, p[1] - (p0[1] + p1[1]) / 2));
+        }
+      });
+    }
+    return worst;
+  };
+  const sheet = (tone, levels) => {
+    levels[0].groups.get(tone).forEach((arc, index) => {
+      const chain = [arc];
+      for (let k = 1; k < levels.length; k++) chain.push(align(chain[k - 1], levels[k].groups.get(tone)[index]));
+      const last = levels.length - 1;
+      const points = [...arcPoints(levels[0].i, levels[0].u, chain[0].from, chain[0].to)];
+      for (let k = 1; k < last; k++) points.push(pointAt(levels[k].i, levels[k].u, chain[k].to));
+      points.push(...arcPoints(levels[last].i, levels[last].u, chain[last].from, chain[last].to).reverse());
+      for (let k = last - 1; k >= 1; k--) points.push(pointAt(levels[k].i, levels[k].u, chain[k].from));
+      buckets[tone].push(pathOf(oriented(points), true));
+    });
+  };
+  const overlap = (x, y) => Math.min(x.to, y.to) - Math.max(x.from, y.from);
+  const strip = (tone, a, b) => {
+    const below = a.groups.get(tone) ?? [];
+    const above = (b.groups.get(tone) ?? []).map((arc) => ({ arc, used: false }));
+    const quad = (lo, hi) => {
+      const points = [...arcPoints(a.i, a.u, lo.from, lo.to), ...arcPoints(b.i, b.u, hi.from, hi.to).reverse()];
+      buckets[tone].push(pathOf(oriented(points), true));
+    };
+    for (const arc of below) {
+      let best = null;
+      let score = -Infinity;
+      for (const entry of above) {
+        if (entry.used) continue;
+        const aligned = align(arc, entry.arc);
+        const value = overlap(arc, aligned);
+        if (value > score) (score = value), (best = entry);
+      }
+      if (best && score > -0.05) {
+        best.used = true;
+        quad(arc, align(arc, best.arc));
+      } else {
+        const centre = (arc.from + arc.to) / 2;
+        quad(arc, { from: centre, to: centre });
+      }
+    }
+    for (const entry of above) {
+      if (entry.used) continue;
+      const centre = (entry.arc.from + entry.arc.to) / 2;
+      quad({ from: centre, to: centre }, entry.arc);
+    }
+  };
+  const k = scaleOf(P);
+  let run = [];
+  const flush = () => {
+    const tones = [...new Set(run.flatMap((level) => [...level.groups.keys()]))].sort((x, y) => x - y);
+    for (const tone of tones) {
+      const countOf = (level) => (level.groups.get(tone) ?? []).length;
+      let start = 0;
+      for (let at = 1; at <= run.length; at++) {
+        if (at < run.length && countOf(run[at - 1]) === countOf(run[at])) continue;
+        if (at - 1 > start && countOf(run[start])) sheet(tone, run.slice(start, at));
+        if (at < run.length) strip(tone, run[at - 1], run[at]);
+        start = at;
+      }
+    }
+    run = [];
+  };
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    if (Math.abs(ds) < 1e-9) {
+      flush();
+      continue;
+    }
+    const count = Math.max(1, rows);
+    const reach = (Math.hypot(ds, meridian[i + 1][1] - meridian[i][1]) * k) / count;
+    const limit = Math.max(1, Math.min(deepest, Math.ceil(Math.log2(Math.max(2, reach / fineness)))));
+    const coarse = Array.from({ length: count + 1 }, (_, index) => levelOf(i, index / count));
+    run.push(coarse[0]);
+    const refine = (a, b, depth) => {
+      const mid = levelOf(i, (a.u + b.u) / 2);
+      const split = depth < limit && (!same(a, b) || !same(a, mid) || (depth < 6 && strayOf(i, a, mid, b) > error));
+      if (!split) {
+        run.push(b);
+        return;
+      }
+      refine(a, mid, depth + 1);
+      refine(mid, b, depth + 1);
+    };
+    for (let index = 1; index <= count; index++) refine(coarse[index - 1], coarse[index], 0);
+  }
+  flush();
+  return buckets;
+}
+
+function sideOf(meridian) {
+  const m = meridian.length;
+  let first = 0;
+  let last = m - 1;
+  if (meridian[0][1] <= 1e-9) first = 1;
+  if (meridian[m - 1][1] <= 1e-9) last = m - 2;
+  const side = meridian.slice(first, last + 1);
+  for (let index = 1; index < side.length; index++) if (side[index][0] - side[index - 1][0] <= 1e-9) return null;
+  return side.length >= 3 ? side : null;
+}
+
+function surfaceOf(side, F, P, rims, { samples = 96, slope = null } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const facing = Math.atan2(dot3(F.v, V), dot3(F.u, V));
+  const [left, right] = silhouettePoints(side, F, P, { samples, slope });
+  if (left.length <= samples || right.length <= samples) return null;
+  const s0 = side[0][0];
+  const s1 = side[side.length - 1][0];
+  const angleOf = (point) => angleToward(F, sub3(point, add3(F.o, mul3(F.a, dot3(sub3(point, F.o), F.a)))));
+  const wrap = (angle) => ((angle % TAU) + TAU) % TAU;
+  const arc = (s, r, from, to, through) => {
+    let sweep = wrap(to - from);
+    if (wrap(through - from) > sweep) sweep -= TAU;
+    const count = Math.max(4, Math.ceil(Math.abs(sweep) / (TAU / 96)), Math.ceil((Math.abs(sweep) * r * scaleOf(P)) / 1.5));
+    return Array.from({ length: count + 1 }, (_, index) => iso(pointOf(F, s, r, from + (sweep * index) / count), P));
+  };
+  const r0 = side[0][1];
+  const r1 = side[side.length - 1][1];
+  const bottom = -aV > 0 ? facing + Math.PI : facing;
+  const top = aV > 0 ? facing + Math.PI : facing;
+  const L = left.map((point) => iso(point, P));
+  const R = right.map((point) => iso(point, P));
+  const topArc = arc(s1, r1, angleOf(left[left.length - 1]), angleOf(right[right.length - 1]), top);
+  const bottomArc = arc(s0, r0, angleOf(right[0]), angleOf(left[0]), bottom);
+  const keepFirst = rims === "all" || rims === "first" || rims === "ends";
+  const keepLast = rims === "all" || rims === "last" || rims === "ends";
+  const fill = pathOf([...L, ...topArc, ...[...R].reverse(), ...bottomArc], true);
+  const outline = [pathOf(L), pathOf(R), keepLast ? pathOf(topArc) : "", keepFirst ? pathOf(bottomArc) : ""].join("");
+  const hull = hullOf([...arc(s0, r0, 0, TAU - 1e-6, Math.PI), ...arc(s1, r1, 0, TAU - 1e-6, Math.PI), ...L, ...R]);
+  let gap = 0;
+  for (const p of [...L, ...R]) {
+    let best = Infinity;
+    for (let index = 0; index < hull.length; index++) {
+      const a = hull[index];
+      const b = hull[(index + 1) % hull.length];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      best = Math.min(best, Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t));
+    }
+    gap = Math.max(gap, best);
+  }
+  return { fill, outline, gap };
+}
+
+const softOf = (meridian) => meridian.some((point) => Boolean(point[2]));
+
+function lathe(meridian, F, P, { steps = stepsFor(Math.max(...meridian.map(([, r]) => r)), 32, 160, scaleOf(P)), fill = "auto", hole = null, bevel = 0, rims = "all", smooth: asked = "auto", waist = 0.5 } = {}) {
+  const smooth = asked === "auto" ? softOf(meridian) : asked;
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const aL = dot3(F.a, L);
+  const uL = dot3(F.u, L);
+  const vL = dot3(F.v, L);
+  const n = steps;
+  const m = meridian.length;
+  const rings = meridian.map(([s, r]) => Array.from({ length: n }, (_, j) => iso(pointOf(F, s, r, (j / n) * TAU), P)));
+  const midC = [];
+  const midS = [];
+  for (let j = 0; j < n; j++) {
+    const t = ((j + 0.5) / n) * TAU;
+    midC.push(Math.cos(t));
+    midS.push(Math.sin(t));
+  }
+  const seen = [];
+  const tones = [];
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    const length = Math.hypot(ds, dr);
+    const row = [];
+    const toneRow = [];
+    for (let j = 0; j < n; j++) {
+      if (length < 1e-9) {
+        row.push(false);
+        toneRow.push(0);
+        continue;
+      }
+      const facing = ds * (midC[j] * uV + midS[j] * vV) - dr * aV;
+      const lit = (ds * (midC[j] * uL + midS[j] * vL) - dr * aL) / length;
+      row.push(facing > 1e-6 * length);
+      toneRow.push(bandOf(lit));
+    }
+    seen.push(row);
+    tones.push(toneRow);
+  }
+  const buckets = [[], [], [], [], []];
+  const all = [];
+  const smoothed = smooth ? smoothRows(meridian, F, P, { steps, ...(smooth === true ? {} : smooth) }) : null;
+  if (smoothed) smoothed.forEach((list, tone) => list.forEach((d) => (buckets[tone].push(d), all.push(d))));
+  for (let i = 0; i < m - 1; i++) {
+    if (smoothed && Math.abs(meridian[i + 1][0] - meridian[i][0]) > 1e-9) continue;
+    const keys = seen[i].map((visible, j) => (visible ? tones[i][j] : null));
+    for (const { key, run } of groupsOf(keys)) {
+      const a = run.map((j) => rings[i][j]);
+      const b = run.map((j) => rings[i + 1][j]).reverse();
+      const d = pathOf(oriented([...a, ...b]), true);
+      buckets[key].push(d);
+      all.push(d);
+    }
+  }
+  const phi = Math.atan2(vV, uV);
+  const flatV = Math.hypot(uV, vV);
+  const rangeOf = (i) => {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    if (Math.hypot(ds, dr) < 1e-9) return null;
+    if (Math.abs(ds) < 1e-9 || flatV < 1e-9) return -dr * aV > 1e-9 ? [-1, 1] : null;
+    const c = (dr * aV) / (ds * flatV);
+    return ds > 0 ? [Math.max(-1, c), 1] : [-1, Math.min(1, c)];
+  };
+  const arcsOf = (ranges) => {
+    if (ranges.some((range) => !range)) return [];
+    const lo = Math.max(...ranges.map(([x]) => x));
+    const hi = Math.min(...ranges.map(([, x]) => x));
+    if (lo >= hi - 1e-9) return [];
+    const near = Math.acos(Math.min(1, hi));
+    const far = Math.acos(Math.max(-1, lo));
+    if (hi >= 1 && lo <= -1) return [[phi, phi + TAU]];
+    if (hi >= 1) return [[phi - far, phi + far]];
+    if (lo <= -1) return [[phi + near, phi + TAU - near]];
+    return [[phi + near, phi + far], [phi - far, phi - near]];
+  };
+  const along = (s, r, [from, to]) => {
+    const count = Math.max(2, Math.ceil(((to - from) * Math.max(r, 1e-6) * scaleOf(P)) / 1.5));
+    return Array.from({ length: count + 1 }, (_, j) => iso(pointOf(F, s, r, from + ((to - from) * j) / count), P));
+  };
+  const creases = [];
+  for (let i = 1; i < m - 1; i++) {
+    if (meridian[i][2] || meridian[i][1] <= 1e-9) continue;
+    for (const arc of arcsOf([rangeOf(i - 1), rangeOf(i)])) creases.push(pathOf(along(meridian[i][0], meridian[i][1], arc)));
+  }
+  let bevelPath = "";
+  if (bevel > 0 && m > 2) {
+    const ends = [];
+    if (meridian[0][1] <= 1e-9) ends.push([0, 1, 1]);
+    if (meridian[m - 1][1] <= 1e-9) ends.push([m - 2, m - 2, m - 3]);
+    for (const [cap, rim, side] of ends) {
+      const [s, r] = meridian[rim];
+      for (const arc of arcsOf([rangeOf(cap), rangeOf(side)])) {
+        const inset = along(s, Math.max(0, r - bevel), arc);
+        const edge = along(s, r, arc);
+        bevelPath += pathOf([edge[0], ...inset.slice(1, -1), edge[edge.length - 1]]);
+      }
+    }
+  }
+  const { fill: fillPath, outline } = outlineOf(meridian, F, P, { steps: n, fill, hole, rims, smooth, waist, all });
+  return {
+    fill: fillPath,
+    outline,
+    crease: creases.join(""),
+    top: buckets[4].join(""),
+    shades: buckets.slice(0, 4).map((list) => list.join("")),
+    bevel: bevelPath || undefined,
+    seamless: Boolean(smoothed),
+  };
+}
+
+function shapeOf(meridian, P, smooth) {
+  if (smooth && smooth.radius) {
+    const segments = meridian.slice(0, -1).map(([s0], index) => (Math.abs(meridian[index + 1][0] - s0) > 1e-9 ? { radius: smooth.radius, slope: smooth.slope } : null));
+    return curved(meridian, P, segments);
+  }
+  const curves = smooth && !smooth.slope ? curveRuns(meridian) : null;
+  return curves && curves.some(Boolean) ? curved(meridian, P, curves) : meridian;
+}
+
+function outlineOf(meridian, F, P, { steps = stepsFor(Math.max(...meridian.map(([, r]) => r)), 32, 160, scaleOf(P)), fill = "auto", hole = null, rims = "all", smooth: asked = "auto", waist = 0.5, all = null } = {}) {
+  const smooth = asked === "auto" ? softOf(meridian) : asked;
+  const n = steps;
+  let fillPath;
+  let outline;
+  const shape = shapeOf(meridian, P, smooth);
+  const side = fill === "auto" || fill === "surface" ? sideOf(shape) : null;
+  const surface = side && !hole ? surfaceOf(side, F, P, rims, { slope: smooth && smooth.slope ? smooth.slope : null }) : null;
+  if (surface && (fill === "surface" || surface.gap > waist)) {
+    fillPath = surface.fill;
+    outline = surface.outline;
+  } else if (fill === "hull" || fill === "auto" || fill === "surface") {
+    const most = Math.max(...shape.map(([, r]) => r));
+    const around = Math.min(320, Math.max(n, Math.ceil((TAU * most * scaleOf(P)) / 1.5)));
+    const tagged = [];
+    shape.forEach(([s, r], index) => {
+      for (let j = 0; j < around; j++) tagged.push({ p: iso(pointOf(F, s, r, (j / around) * TAU), P), ring: index });
+    });
+    const hull = hullTagged(tagged);
+    const holePath = hole ? pathOf(Array.from({ length: around }, (_, j) => iso(pointOf(F, hole[0], hole[1], (j / around) * TAU), P)), true) : "";
+    fillPath = pathOf(hull.map(({ p }) => p), true) + holePath;
+    if (rims === "all") {
+      outline = pathOf(hull.map(({ p }) => p), true) + holePath;
+    } else {
+      const keepFirst = rims === "first" || rims === "ends";
+      const keepLast = rims === "last" || rims === "ends";
+      const edges = hull.map((a, index) => {
+        const b = hull[(index + 1) % hull.length];
+        const same = a.ring === b.ring;
+        const keep = !same || (a.ring !== 0 && a.ring !== shape.length - 1) || (keepFirst && a.ring === 0) || (keepLast && a.ring === shape.length - 1);
+        return [a.p, b.p, keep];
+      });
+      outline = chains(edges).map((points) => pathOf(points)).join("") + holePath;
+    }
+  } else {
+    fillPath = all ? all.join("") : (({ shades, top }) => [...shades, top].join(""))(lathe(meridian, F, P, { steps: n, fill: "auto", hole, rims, smooth, waist }));
+    outline = "";
+  }
+  return { fill: fillPath, outline };
+}
+
+const signedArea = (points) => points.reduce((sum, [x, y], index) => {
+  const [nx, ny] = points[(index + 1) % points.length];
+  return sum + x * ny - nx * y;
+}, 0);
+
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+
+const saddleStart = (R, a, angle) => Math.sqrt(Math.max(0, R * R - a * a * Math.cos(angle) ** 2));
+
+function saddleOf(F, a, start, s1, P, { steps = stepsFor(a, 24) } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const n = steps;
+  const angle = (j) => (j / n) * TAU;
+  const from = typeof start === "function" ? start : (t) => saddleStart(start, a, t);
+  const low = Array.from({ length: n }, (_, j) => iso(pointOf(F, from(angle(j)), a, angle(j)), P));
+  const high = Array.from({ length: n }, (_, j) => iso(pointOf(F, s1, a, angle(j)), P));
+  const seen = [];
+  const tones = [];
+  for (let j = 0; j < n; j++) {
+    const normal = radialOf(F, angle(j + 0.5));
+    seen.push(dot3(normal, V) > 1e-6);
+    tones.push(bandOf(dot3(normal, L)));
+  }
+  const buckets = [[], [], [], [], []];
+  const fills = [];
+  const keys = seen.map((visible, j) => (visible ? tones[j] : null));
+  for (const { key, run } of groupsOf(keys)) {
+    const d = pathOf(oriented([...run.map((j) => low[j]), ...run.map((j) => high[j]).reverse()]), true);
+    buckets[key].push(d);
+    fills.push(d);
+  }
+  const capSeen = dot3(F.a, V) > 1e-6;
+  if (capSeen) {
+    const d = pathOf(oriented(high), true);
+    buckets[bandOf(dot3(F.a, L))].push(d);
+    fills.push(d);
+  }
+  const front = runsOf(seen);
+  const back = runsOf(seen.map((visible) => !visible));
+  const edges = [];
+  for (const run of front) {
+    edges.push(pathOf(run.map((j) => low[j])));
+    edges.push(pathOf([low[run[0]], high[run[0]]]), pathOf([low[run[run.length - 1]], high[run[run.length - 1]]]));
+  }
+  for (const run of capSeen ? back : front) edges.push(pathOf(run.map((j) => high[j])));
+  return {
+    fill: fills.join(""),
+    outline: edges.join(""),
+    crease: capSeen ? front.map((run) => pathOf(run.map((j) => high[j]))).join("") : "",
+    top: buckets[4].join(""),
+    shades: buckets.slice(0, 4).map((list) => list.join("")),
+    seamless: true,
+  };
+}
+
+function prismOf(F, polygon, s0, s1, P) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const ring = oriented(polygon.map(([x, y]) => [x, y]));
+  const n = ring.length;
+  const at = (s, [x, y]) => [F.o[0] + F.a[0] * s + F.u[0] * x + F.v[0] * y, F.o[1] + F.a[1] * s + F.u[1] * x + F.v[1] * y, F.o[2] + F.a[2] * s + F.u[2] * x + F.v[2] * y];
+  const low = ring.map((point) => iso(at(s0, point), P));
+  const high = ring.map((point) => iso(at(s1, point), P));
+  const buckets = [[], [], [], [], []];
+  const seen = [];
+  for (let j = 0; j < n; j++) {
+    const [x0, y0] = ring[j];
+    const [x1, y1] = ring[(j + 1) % n];
+    const normal = unit3(add3(mul3(F.u, y1 - y0), mul3(F.v, -(x1 - x0))));
+    const visible = dot3(normal, V) > 1e-6;
+    seen.push(visible);
+    if (visible) buckets[bandOf(dot3(normal, L))].push(pathOf([low[j], low[(j + 1) % n], high[(j + 1) % n], high[j]], true));
+  }
+  const ends = [[s0, low, mul3(F.a, -1)], [s1, high, F.a]];
+  const capSeen = ends.map(([, , normal]) => dot3(normal, V) > 1e-6);
+  ends.forEach(([, points, normal], index) => capSeen[index] && buckets[bandOf(dot3(normal, L))].push(pathOf(points, true)));
+  const hull = hullOf([...low, ...high]);
+  const creases = [];
+  for (let j = 0; j < n; j++) {
+    const prev = (j - 1 + n) % n;
+    const a = [ring[j][0] - ring[prev][0], ring[j][1] - ring[prev][1]];
+    const b = [ring[(j + 1) % n][0] - ring[j][0], ring[(j + 1) % n][1] - ring[j][1]];
+    const sharp = (a[0] * b[0] + a[1] * b[1]) / (Math.hypot(a[0], a[1]) * Math.hypot(b[0], b[1]) || 1) < Math.cos(0.35);
+    if (sharp && seen[j] && seen[prev]) creases.push(pathOf([low[j], high[j]]));
+    ends.forEach(([, points], index) => capSeen[index] && seen[j] && creases.push(pathOf([points[j], points[(j + 1) % n]])));
+  }
+  return { fill: pathOf(hull, true), outline: pathOf(hull, true), crease: creases.join(""), top: buckets[4].join(""), shades: buckets.slice(0, 4).map((list) => list.join("")) };
+}
+
+function stadium(r0, r1, offset, steps = 32) {
+  const circle = (cx, r) => Array.from({ length: steps }, (_, index) => [cx + r * Math.cos((index / steps) * TAU), r * Math.sin((index / steps) * TAU)]);
+  return hullOf([...circle(0, r0), ...circle(offset, r1)]);
+}
+
+function sphereOf(centre, r, P, { steps = 48 } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const F = frameAlong(centre, V);
+  const flat = (p) => iso(p, P);
+  const rim = Array.from({ length: steps }, (_, index) => pointOf(F, 0, r, (index / steps) * TAU));
+  const outline = pathOf(rim.map(flat), true);
+  const capOf = (threshold) => {
+    const points = rim.filter((p) => dot3(sub3(p, centre), L) / r >= threshold).map(flat);
+    const c = dot3(L, V);
+    const LF = frameAlong(add3(centre, mul3(L, r * threshold)), L);
+    const radius = r * Math.sqrt(Math.max(0, 1 - threshold * threshold));
+    for (let index = 0; index < steps; index++) {
+      const p = pointOf(LF, 0, radius, (index / steps) * TAU);
+      if (dot3(sub3(p, centre), V) >= -1e-9) points.push(flat(p));
+    }
+    if (c > threshold) points.push(flat(add3(centre, mul3(V, r))));
+    return points.length > 2 ? pathOf(hullOf(points), true) : "";
+  };
+  const shades = [outline, capOf(BANDS[1]), capOf(BANDS[2]), capOf(BANDS[3])];
+  return { fill: outline, outline, crease: "", top: "", shades, seamless: true };
+}
+
+const disc = (s0, s1, r, F, P, options = {}) =>
+  lathe(
+    [
+      [s0, 0],
+      [s0, r],
+      [s1, r],
+      [s1, 0],
+    ],
+    F,
+    P,
+    { steps: stepsFor(r, 32, 160, scaleOf(P)), ...options },
+  );
+
+const ringBand = (s0, s1, rIn, rOut, F, P, options = {}) =>
+  lathe(
+    [
+      [s0, rIn],
+      [s0, rOut],
+      [s1, rOut],
+      [s1, rIn],
+    ],
+    F,
+    P,
+    { steps: stepsFor(rOut, 32, 160, scaleOf(P)), hole: null, ...options },
+  );
+
+function solidOf(profile, F, P, options = {}) {
+  const first = profile[0];
+  const last = profile[profile.length - 1];
+  const meridian = [[first[0], 0], ...profile, [last[0], 0]];
+  const most = Math.max(...profile.map(([, r]) => r));
+  return lathe(meridian, F, P, { steps: stepsFor(most, 32, 160, scaleOf(P)), ...options });
+}
+
+function bandOfProfile(profile, F, P, options = {}) {
+  const most = Math.max(...profile.map(([, r]) => r));
+  return lathe(profile, F, P, { steps: stepsFor(most, 32, 160, scaleOf(P)), ...options });
+}
+
+function silhouettePoints(profile, F, P, { samples = 72, slope: given = null, radius = null } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const facing = Math.atan2(vV, uV);
+  const flat = Math.hypot(uV, vV) || 1e-9;
+  const s0 = profile[0][0];
+  const s1 = profile[profile.length - 1][0];
+  const radiusAt = radius ?? ((s) => {
+    let index = 1;
+    while (index < profile.length - 1 && profile[index][0] < s) index++;
+    const [sa, ra] = profile[index - 1];
+    const [sb, rb] = profile[index];
+    return ra + ((rb - ra) * (s - sa)) / (sb - sa || 1);
+  });
+  const side = (sign) => {
+    const points = [];
+    for (let step = 0; step <= samples; step++) {
+      const s = s0 + ((s1 - s0) * step) / samples;
+      const h = (s1 - s0) / samples / 2 || 0.01;
+      const slope = given ? given(s) : (radiusAt(Math.min(s1, s + h)) - radiusAt(Math.max(s0, s - h))) / (Math.min(s1, s + h) - Math.max(s0, s - h) || 1);
+      const c = (slope * aV) / flat;
+      if (Math.abs(c) > 1) continue;
+      points.push(pointOf(F, s, radiusAt(s), facing + sign * Math.acos(c)));
+    }
+    return points;
+  };
+  return [side(1), side(-1)];
+}
+
+const silhouetteOf = (profile, F, P, options = {}) =>
+  silhouettePoints(profile, F, P, options)
+    .map((points) => pathOf(points.map((point) => iso(point, P))))
+    .join("");
+
+function profileCurve(profile, { slope = null, radius = null } = {}) {
+  for (let index = 1; index < profile.length; index++) if (profile[index][0] - profile[index - 1][0] <= 1e-9) throw new Error(`profileCurve: s must rise along the profile (point ${index} at s = ${profile[index][0]})`);
+  const segments = curveRuns(profile);
+  const s0 = profile[0][0];
+  const s1 = profile[profile.length - 1][0];
+  const find = (s) => {
+    let lo = 0;
+    let hi = profile.length - 2;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (profile[mid][0] <= s) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo;
+  };
+  const linear = (index, s) => {
+    const [sa, ra] = profile[index];
+    const [sb, rb] = profile[index + 1];
+    return [ra + ((rb - ra) * (s - sa)) / (sb - sa), (rb - ra) / (sb - sa)];
+  };
+  const radiusAt = radius ?? ((s) => {
+    const at = Math.max(s0, Math.min(s1, s));
+    const index = find(at);
+    return segments[index] ? segments[index].radius(at) : linear(index, at)[0];
+  });
+  const slopeAt = slope ?? ((s) => {
+    const at = Math.max(s0, Math.min(s1, s));
+    const index = find(at);
+    return segments[index] ? segments[index].slope(at) : linear(index, at)[1];
+  });
+  return { s0, s1, radius: radiusAt, slope: slopeAt, analytic: Boolean(slope && radius) };
+}
+
+function bandsOf(profile, cuts, F, P, { slope = null, radius = null, steps, rows = 6, rims = "none", fill = "auto", samples = 72 } = {}) {
+  const curve = profileCurve(profile, { slope, radius });
+  const { s0, s1 } = curve;
+  const stops = [s0, ...[...new Set(cuts)].filter((s) => s > s0 + 1e-6 && s < s1 - 1e-6).sort((a, b) => a - b), s1];
+  const most = Math.max(...profile.map(([, r]) => r), ...stops.map((s) => curve.radius(s)));
+  const n = steps ?? stepsFor(most, 32, 160, scaleOf(P));
+  const knot = (s, soft) => (soft ? [s, curve.radius(s), 1] : [s, curve.radius(s)]);
+  const meridianOf = (a, b) => [knot(a), ...profile.filter(([s]) => s > a + 1e-9 && s < b - 1e-9).map(([s, , soft]) => knot(s, soft)), knot(b)];
+  const shading = { slope: curve.slope, radius: curve.radius, rows };
+  const bands = stops.slice(0, -1).map((a, index) => {
+    const b = stops[index + 1];
+    const meridian = meridianOf(a, b);
+    const paths = lathe(meridian, F, P, { steps: n, rims, fill, smooth: shading });
+    const seam = index < stops.length - 2 ? arcOf(F, b, curve.radius(b), P, { slope: curve.slope(b) }) : "";
+    return { s0: a, s1: b, profile: meridian, paths: { ...paths, outline: "" }, outline: paths.outline, seam };
+  });
+  const sidesOf = (from = s0, to = s1, { ends = false, count = samples } = {}) => {
+    const span = [Math.max(s0, from), Math.min(s1, to)];
+    const dense = Array.from({ length: count + 1 }, (_, index) => knot(span[0] + ((span[1] - span[0]) * index) / count, true));
+    const points = silhouettePoints(dense, F, P, { samples: count, slope: curve.slope, radius: curve.radius });
+    const rim = (s) => arcOf(F, s, curve.radius(s), P, { slope: curve.slope(s) });
+    const rimsAt = ends === true ? span : ends === "first" ? [span[0]] : ends === "last" ? [span[1]] : [];
+    return { d: points.map((list) => pathOf(list.map((point) => iso(point, P)))).join("") + rimsAt.map(rim).join(""), points };
+  };
+  return { bands, sidesOf, radius: curve.radius, slope: curve.slope, steps: n, s0, s1 };
+}
+
+function arcOf(F, s, r, P, { slope = 0, steps = 0, least = 0.02, inward = false, from = 0, to = TAU, trim = 0.3 } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const flat = Math.hypot(uV, vV);
+  const phi = Math.atan2(vV, uV);
+  const norm = Math.hypot(1, slope);
+  const full = Math.abs(to - from - TAU) < 1e-9;
+  let visible;
+  if (flat < 1e-9) visible = (inward ? slope * aV / norm > least : -slope * aV / norm > least) ? [[phi, phi + TAU]] : [];
+  else if (inward) {
+    const c = (slope * aV - least * norm) / flat;
+    visible = c <= -1 ? [] : c >= 1 ? [[phi, phi + TAU]] : [[phi + Math.acos(c), phi + TAU - Math.acos(c)]];
+  } else {
+    const c = (least * norm + slope * aV) / flat;
+    visible = c >= 1 ? [] : c <= -1 ? [[phi, phi + TAU]] : [[phi - Math.acos(c), phi + Math.acos(c)]];
+  }
+  const at = (t) => iso(pointOf(F, s, r, t), P);
+  const speed = (t) => {
+    const a = at(t - 1e-3);
+    const b = at(t + 1e-3);
+    return Math.hypot(b[0] - a[0], b[1] - a[1]) / 2e-3;
+  };
+  const count = (span) => Math.max(2, Math.ceil(((steps || stepsFor(r, 24, 112)) * span) / TAU), Math.ceil((span * r * scaleOf(P)) / 1.5));
+  const out = [];
+  for (const [a, b] of visible) {
+    if (b - a >= TAU - 1e-9 && full) {
+      const n = count(TAU);
+      out.push(pathOf(Array.from({ length: n }, (_, j) => at(from + (j / n) * TAU)), true));
+      continue;
+    }
+    const pieces = full ? [[a, b, true, true]] : [];
+    if (!full)
+      for (let turn = -2; turn <= 2; turn++) {
+        const lo = Math.max(a + turn * TAU, from);
+        const hi = Math.min(b + turn * TAU, to);
+        if (hi - lo > 1e-6) pieces.push([lo, hi, lo > from + 1e-9, hi < to - 1e-9]);
+      }
+    for (const [lo, hi, limb0, limb1] of pieces) {
+      const span = hi - lo;
+      const cut0 = limb0 && trim > 0 ? Math.min(span * 0.25, trim / (speed(lo) || 1)) : 0;
+      const cut1 = limb1 && trim > 0 ? Math.min(span * 0.25, trim / (speed(hi) || 1)) : 0;
+      const t0 = lo + cut0;
+      const t1 = hi - cut1;
+      const n = count(t1 - t0);
+      out.push(pathOf(Array.from({ length: n + 1 }, (_, j) => at(t0 + ((t1 - t0) * j) / n))));
+    }
+  }
+  return out.join("");
+}
+
+function circleOf(F, s, r, P, steps = 0) {
+  const count = steps || stepsFor(r, 24, 112);
+  return pathOf(
+    Array.from({ length: count }, (_, j) => iso(pointOf(F, s, r, (j / count) * TAU), P)),
+    true,
+  );
+}
+
+function spokesOf(F, s, r0, r1, count, P, { phase = 0, sweep = 0, from = 0, to = TAU } = {}) {
+  const lines = [];
+  for (let index = 0; index < count; index++) {
+    const t = phase + from + (index / count) * (to - from);
+    lines.push(pathOf([iso(pointOf(F, s, r0, t), P), iso(pointOf(F, s, r1, t + sweep), P)]));
+  }
+  return lines.join("");
+}
+
+const fadeOf = (value, [lo, hi]) => {
+  const t = Math.max(0, Math.min(1, (value - lo) / (hi - lo || 1e-9)));
+  return t * t * (3 - 2 * t);
+};
+
+function ribsOf(F, s0, s1, r, count, P, { phase = 0, twist = 0, least = 0.12, r1 = r, fade = null, seams = false } = {}) {
+  const V = viewOf(P);
+  const lines = [];
+  const slope = (r1 - r) / (s1 - s0 || 1);
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    const radial = radialOf(F, t + twist / 2);
+    const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+    const facing = dot3(normal, V);
+    const d = pathOf([iso(pointOf(F, s0, r, t), P), iso(pointOf(F, s1, r1, t + twist), P)]);
+    if (fade) {
+      const alpha = fadeOf(facing, fade);
+      if (alpha > 0.02) lines.push({ d, alpha });
+      continue;
+    }
+    if (facing < least) continue;
+    lines.push(d);
+  }
+  const ends = seams ? [seams === "last" ? "" : arcOf(F, s0, r, P, { slope }), seams === "first" ? "" : arcOf(F, s1, r1, P, { slope })].filter(Boolean) : [];
+  if (fade) return [...lines, ...ends.map((d) => ({ d, alpha: 1 }))];
+  return [...lines, ...ends].join("");
+}
+
+function rodOut(F, from, to, r, P, { stroke = 0, ...options } = {}) {
+  const pad = 0.35 / scaleOf(P);
+  const ring = (s) => Array.from({ length: 48 }, (_, index) => iso(pointOf(F, s, r + pad, (index / 48) * TAU), P));
+  return {
+    paths: disc(from - stroke, to, r, F, P, options),
+    clip: pathOf(hullOf([...ring(from), ...ring(to + stroke)]), true),
+    from,
+    to,
+    stroke,
+    reach: to + stroke,
+  };
+}
+
+function dotsOf(F, s, r, count, P, { phase = 0, slope = 0, least = 0.08, all = false, fade = null } = {}) {
+  const V = viewOf(P);
+  const out = [];
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    let alpha = 1;
+    if (!all) {
+      const radial = radialOf(F, t);
+      const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+      const facing = dot3(normal, V);
+      if (fade) alpha = fadeOf(facing, fade);
+      else if (facing < least) continue;
+      if (alpha <= 0.02) continue;
+    }
+    const [x, y] = iso(pointOf(F, s, r, t), P);
+    out.push(alpha < 1 ? [x, y, alpha] : [x, y]);
+  }
+  return out;
+}
+
+function facingOf(F, angle, P, slope = 0) {
+  const radial = radialOf(F, angle);
+  return dot3(unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]), viewOf(P));
+}
+
+function fillet(points, radius, perArc = 7, { P = null, tube = 0, margin = 1.3 } = {}) {
+  if (points.length < 3) return points.map((p) => [...p]);
+  const V = P && tube ? viewOf(P) : null;
+  const out = [[...points[0]]];
+  for (let index = 1; index < points.length - 1; index++) {
+    const prev = points[index - 1];
+    const here = points[index];
+    const next = points[index + 1];
+    const into = unit3(sub3(here, prev));
+    const outOf = unit3(sub3(next, here));
+    const cosTurn = Math.max(-1, Math.min(1, dot3(into, outOf)));
+    const turn = Math.acos(cosTurn);
+    if (turn < 1e-3) {
+      out.push([...here]);
+      continue;
+    }
+    const room = Math.min(len3(sub3(here, prev)), len3(sub3(next, here))) * 0.48;
+    const facing = V ? Math.abs(dot3(unit3(cross3(into, outOf)), V)) : 1;
+    const bend = V ? Math.max(radius, (margin * tube) / (0.7 * Math.max(0.05, facing) ** 2)) : radius;
+    const cut = Math.min(bend * Math.tan(turn / 2), room);
+    const a = sub3(here, mul3(into, cut));
+    const b = add3(here, mul3(outOf, cut));
+    const count = Math.max(2, Math.ceil((perArc * turn) / (Math.PI / 2)));
+    for (let step = 0; step <= count; step++) {
+      const t = step / count;
+      const p0 = lerp3(a, here, t);
+      const p1 = lerp3(here, b, t);
+      out.push(lerp3(p0, p1, t));
+    }
+  }
+  out.push([...points[points.length - 1]]);
+  return out;
+}
+
+function resample(points, spacing) {
+  const lengths = [0];
+  for (let index = 1; index < points.length; index++) lengths.push(lengths[index - 1] + len3(sub3(points[index], points[index - 1])));
+  const total = lengths[lengths.length - 1];
+  const count = Math.max(1, Math.round(total / spacing));
+  const out = [];
+  let segment = 1;
+  for (let step = 0; step <= count; step++) {
+    const at = (total * step) / count;
+    while (segment < points.length - 1 && lengths[segment] < at) segment++;
+    const a = points[segment - 1];
+    const b = points[segment];
+    const span = lengths[segment] - lengths[segment - 1] || 1;
+    out.push(lerp3(a, b, Math.min(1, Math.max(0, (at - lengths[segment - 1]) / span))));
+  }
+  return out;
+}
+
+function pathLength(points) {
+  let total = 0;
+  for (let index = 1; index < points.length; index++) total += len3(sub3(points[index], points[index - 1]));
+  return total;
+}
+
+function cut(points, from, to) {
+  const out = [];
+  let walked = 0;
+  for (let index = 1; index < points.length; index++) {
+    const a = points[index - 1];
+    const b = points[index];
+    const length = len3(sub3(b, a));
+    const start = walked;
+    const end = walked + length;
+    if (end >= from && start <= to) {
+      const t0 = Math.max(0, (from - start) / (length || 1));
+      const t1 = Math.min(1, (to - start) / (length || 1));
+      if (!out.length) out.push(lerp3(a, b, t0));
+      out.push(lerp3(a, b, t1));
+    }
+    walked = end;
+  }
+  return out;
+}
+
+const pointAlong = (points, at) => {
+  const piece = cut(points, at, at + 0.01);
+  return piece[0] ?? points[points.length - 1];
+};
+
+function tangentAlong(points, at) {
+  const total = pathLength(points);
+  const a = pointAlong(points, Math.max(0, at - 0.6));
+  const b = pointAlong(points, Math.min(total, at + 0.6));
+  return unit3(sub3(b, a));
+}
+
+function spiral(F, s, r0, r1, a0, a1, steps = 28) {
+  const out = [];
+  for (let index = 0; index <= steps; index++) {
+    const t = index / steps;
+    out.push(pointOf(F, s, r0 + (r1 - r0) * t, a0 + (a1 - a0) * t));
+  }
+  return out;
+}
+
+function arcPoints(F, s, r, a0, a1, steps = 24) {
+  return Array.from({ length: steps + 1 }, (_, index) => pointOf(F, s, r, a0 + ((a1 - a0) * index) / steps));
+}
+
+return { dot3, add3, sub3, mul3, len3, unit3, cross3, lerp3, viewOf, lightOf, scaleOf, bandOf, toneOf, frameAlong, frameOf, pointOf, radialOf, tangentOf, angleToward, hullOf, runsOf, stepsFor, curveRuns, softOf, lathe, outlineOf, saddleStart, saddleOf, prismOf, stadium, sphereOf, disc, ringBand, solidOf, bandOfProfile, silhouettePoints, silhouetteOf, profileCurve, bandsOf, arcOf, circleOf, spokesOf, fadeOf, ribsOf, rodOut, dotsOf, facingOf, fillet, resample, pathLength, cut, pointAlong, tangentAlong, spiral, arcPoints }; })();
+return { k, G }; })();
+// The physics. Inputs in, every output out. No drawing code here.
+// Page numbers are the printed pages of EUV Lithography, 2nd ed. (SPIE Press, 2018).
+
+const HC = 1239.842;          // eV nm
+const EV = 1.602177e-19;      // J
+const RAD = Math.PI / 180;
+
+/* 1. Making the light: eq. (3A.1), p. 120 */
+function source({ laser, ce, overhead, share, rate }) {
+  const plasma = laser * 1000 * ce / 100;            // W of 13.5 nm light at the plasma
+  const usable = plasma * (1 - overhead / 100);      // after the dose-control reserve
+  const atIF = usable * share / 100;                 // W at the intermediate focus
+  return {
+    plasma, usable, atIF,
+    pulse: laser * 1000 / (rate * 1000),             // J of laser energy per droplet
+    euvPulse: atIF / (rate * 1000) * 1000,           // mJ of delivered light per droplet
+    notEUV: laser * (1 - ce / 100),                  // kW that never becomes 13.5 nm light
+    gap: 80 / (rate * 1000) * 1000,                  // mm between droplets at 80 m/s
+  };
+}
+
+/* 2. One Mo/Si mirror: optical constants and stack from Fig. 5.59, p. 299 */
+const MO = [0.921, 6.4e-3], SI = [0.999, 1.7e-3];
+const cx = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1]], sub: (a, b) => [a[0] - b[0], a[1] - b[1]],
+  mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]],
+  div: (a, b) => { const q = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / q, (a[1] * b[0] - a[0] * b[1]) / q]; },
+  sqrt: a => { const r = Math.hypot(a[0], a[1]), s = Math.sqrt((r + a[0]) / 2), t = Math.sqrt((r - a[0]) / 2); return [s, a[1] < 0 ? -t : t]; },
+  exp: a => { const e = Math.exp(a[0]); return [e * Math.cos(a[1]), e * Math.sin(a[1])]; },
+};
+// Reflectance built from the bottom layer upward (Parratt recursion), averaged over both polarizations.
+function reflect(wave, aoi, pairs, period, gamma) {
+  const s2 = Math.sin(aoi * RAD) ** 2, k0 = 2 * Math.PI / wave;
+  const layer = n => { const e = cx.mul(n, n); return { e, q: cx.sqrt(cx.sub(e, [s2, 0])) }; };
+  const V = { e: [1, 0], q: [Math.cos(aoi * RAD), 0] }, M = layer(MO), S = layer(SI);
+  const phase = (L, d) => cx.exp(cx.mul([0, 2 * k0 * d], L.q));
+  const pM = phase(M, period * gamma), pS = phase(S, period * (1 - gamma));
+  let sum = 0;
+  for (const pol of ['s', 'p']) {
+    const y = L => pol === 's' ? L.q : cx.div(L.q, L.e);
+    const r = (a, b) => cx.div(cx.sub(y(a), y(b)), cx.add(y(a), y(b)));
+    const join = (f, below) => cx.div(cx.add(f, below), cx.add([1, 0], cx.mul(f, below)));
+    const rVS = r(V, S), rSM = r(S, M), rMS = r(M, S);
+    let x = [0, 0];                                  // silicon substrate, nothing returns from below
+    for (let i = 0; i < pairs; i++) {
+      x = cx.mul(join(rMS, x), pM);                  // molybdenum layer
+      x = cx.mul(join(rSM, x), pS);                  // silicon layer above it
+    }
+    const top = join(rVS, x);
+    sum += top[0] ** 2 + top[1] ** 2;
+  }
+  return sum / 2;
+}
+const GAMMA = 0.4;                            // added: the book gives no number for the Mo share
+// Light scattered out of the beam by roughness: eq. (5.54), p. 303
+const scatter = (rms, wave) => 1 - Math.exp(-((4 * Math.PI * rms / wave) ** 2));
+function mirror({ wave, aoi, pairs, period, rough }) {
+  const ideal = reflect(wave, aoi, pairs, period, GAMMA), lost = scatter(rough, wave);
+  let best = 0, at = 13;                             // where this stack reflects best
+  for (let w = 11.5; w <= 15.5; w += 0.02) { const r = reflect(w, aoi, pairs, period, GAMMA); if (r > best) { best = r; at = w; } }
+  return { ideal: ideal * 100, real: ideal * (1 - lost) * 100, lost: lost * 100, peakAt: at, peak: best * (1 - lost) * 100, depth: pairs * period };
+}
+
+/* 3. The mirror train: pp. 114-117 and 628 */
+const WAFER_J = 16;                           // J to expose one wafer at 20 mJ/cm2, p. 116
+function train({ power, count, refl, pellicle }) {
+  const optics = (refl / 100) ** count, film = pellicle ? 0.85 : 1;
+  const wafer = power * optics * film;
+  return { optics: optics * 100, total: optics * film * 100, wafer, lost: power - wafer, seconds: WAFER_J / wafer, first: power * (1 - refl / 100) };
+}
+const powerNeeded = (wph, duty) => WAFER_J * wph / 3600 / duty;   // W at the wafer
+
+/* 4. Light cones at the mask: eqs. (5.3) and (9.6), pp. 241 and 610 */
+function cones({ na, magx, magy, chief }) {
+  const s = na / magy, half = Math.asin(s) / RAD;
+  return {
+    naMask: s, half, low: chief - half, high: chief + half,
+    gap: 2 * (chief - half),
+    touch: half >= chief,
+    fieldX: 104 / magx, fieldY: 132 / magy, fields: magx * magy / 16,
+    maxNA: Math.min(1, magy * Math.sin(chief * RAD)),
+  };
+}
+
+/* 5. Absorber shadow: eqs. (7.7) and (7.8), p. 459 */
+function shadow({ height, angle, cd, mag }) {
+  const atMask = 2 * height * Math.tan(angle * RAD), bias = atMask / mag;
+  const raw = cd - bias;
+  return { atMask, bias, line: cd + bias, space: Math.max(0, raw), closed: raw <= 0, share: bias / cd * 100, maskCD: cd * mag };
+}
+
+/* 6. Resolution and depth of focus: eqs. (9.1) and (9.4), pp. 597 and 600 */
+function image({ wave, na, k1, wobble }) {
+  const cd = k1 * wave / na, dof = wave / (na * na);
+  return { cd, dof, spare: dof - wobble, pitch: 2 * cd, formed: k1 >= 0.25, fits: dof >= wobble };
+}
+
+/* 7. Light absorbed in the resist: eqs. (8.2)-(8.4), p. 501 */
+const photonsPerNm2 = (dose, wave = 13.5) => dose * 1e-3 / 1e14 / (HC / wave * EV);
+function resist({ alpha, thick, dose }) {
+  const at = alpha * thick / 1000, bottom = Math.exp(-at), inc = photonsPerNm2(dose);
+  return { at, bottom: bottom * 100, absorbed: (1 - bottom) * 100, inc, used: inc * (1 - bottom) };
+}
+
+/* 8. Shot noise in one contact hole: pp. 598-599 */
+function noise({ dia, dose, absorb, nils, wave }) {
+  const area = Math.PI * dia * dia / 4;
+  const arrive = photonsPerNm2(dose, wave) * area, taken = arrive * absorb / 100, edge = taken / 2;
+  const sigma = 100 / Math.sqrt(edge);
+  return { arrive, taken, edge, sigma, energy: HC / wave, size: sigma * 2 / nils };
+}
+// Eq. (5.5), p. 264: relative size error = (2 / NILS) x relative intensity error
+
+/* 9. Wafers per hour: eq. (9.7), p. 628, with constants read from Fig. 3A.7, p. 115 */
+const FIELD_CM2 = 2.6 * 3.3;
+const FIELDS = WAFER_J / 0.020 / FIELD_CM2;   // about 93 full fields per wafer
+const TOOLS = {
+  full: { trans: 0.00381, vmax: 237, len: 33, fields: FIELDS },
+  half: { trans: 0.00526, vmax: 386, len: 16.5, fields: FIELDS * 2 },
+};
+function scanner({ power, dose, over, tool, pellicle }) {
+  const t = TOOLS[tool], trans = t.trans * (pellicle ? 0.85 : 1);
+  const want = trans * power / (2.6 * dose * 1e-3) * 10;     // mm/s the light allows
+  const speed = Math.min(want, t.vmax);
+  const scan = t.fields * t.len / speed, total = scan + over;
+  return { want, speed, scan, total, wph: 3600 / total, capped: want >= t.vmax, scanShare: scan / total * 100, ratio: power / dose, atWafer: trans * power };
+}
+
+const M = { HC, EV, RAD, source, MO, reflect, GAMMA, scatter, mirror, WAFER_J, train, powerNeeded, cones, shadow, image, photonsPerNm2, resist, noise, FIELD_CM2, FIELDS, TOOLS, scanner };
+// Every word on the page. To add a language, copy `en` under a new key and translate it.
+// {name} is replaced by a live value.
+const TEXT = { en: {
+  lang: 'en',
+  title: 'EUV lithography',
+  intro: 'Follow the light through an extreme ultraviolet scanner: from a drop of tin, off a dozen mirrors, to a few hundred photons that decide the size of one hole.',
+  about: 'Nine problems built from numbers in EUV Lithography, 2nd edition, edited by Vivek Bakshi (SPIE Press, 2018). The book has no exercises, so every problem here is added, not from the book. Each one cites the section and printed page its numbers come from. Values that are not in the book are marked “added”.',
+  whyH: 'Why 13.5 nanometres needs a new machine',
+  why: 'Chips are printed by projecting a pattern with light, and shorter waves draw finer lines. EUV light has a wavelength of 13.5 nm, about 14 times shorter than the 193 nm light used before it. The price is that everything absorbs it, including air and glass. So the machine runs in vacuum, uses mirrors instead of lenses, and has little light to spare. Each problem below is one consequence of that.',
+  nav: 'Problems', skip: 'Skip to the problems',
+  h: { problem: 'The problem', predict: 'Predict first', work: 'Work it through', live: 'The numbers follow the controls above.', book: 'Against the book.', check: 'Check yourself', recap: 'What you now know', next: 'Next: ', left: 'Not covered here' },
+  ui: { result: 'Result', now: 'Now', start: 'Start', reset: 'Reset to starting values', idle: 'Change a control to see what it affects.', back: 'Everything is back at the starting values.', same: 'Unchanged: ', up: 'up', down: 'down', nothing: 'Nothing else moves.', legendNow: 'Your settings', legendStart: 'Starting values', table: 'Show the curve as a table', right: 'Right.', wrong: 'Not quite.', changed: '{name} {dir}, so ', fig: 'Fig', pause: 'Pause the wafer', play: 'Move the wafer', added: 'added', on: 'On', off: 'Off', limit: 'Limit: ' },
+  recap: ['Tin plasma turns about 5% of the laser power into useful light, and only part of that leaves the source.', 'A mirror for 13.5 nm is a stack of layers that must match one wavelength and a narrow range of angles.', 'Eleven reflections leave less than 1% of the light, so power at the wafer is about one watt.', 'The mask is a mirror too, so light must arrive tilted. That tilt casts shadows and limits the lens opening.', 'EUV photons carry 14 times the energy of 193 nm photons, so a given dose has 14 times fewer. The dose that calms the noise also slows the machine.'],
+  notCovered: 'History of the field and the EUV LLC programme (Ch. 1 and 2), discharge and metrology sources (Ch. 4A and 4B), illuminator design and flare (Ch. 5), contamination and tin cleaning (Ch. 6A and 6B), mask making, inspection and repair (Ch. 7), resist chemistry (Ch. 8), overlay (Ch. 9), mask roughness and full stochastic models (Ch. 10).',
+  foot: 'For learning only. The models are simplified and must not be used to set a real process or machine. High-power lasers, tin plasma, hydrogen and EUV light are hazardous.',
+  problems: {
+    source: {
+      fig: { title: "Tin-drop light source", caption: "Drops of tin cross from left to right. The laser rises through the hole in the bowl mirror and hits each drop at the focus. The bowl sends the glow up through the pinhole to the scanner. The scale reads delivered power from 1 to 1000 W, with equal steps for each factor of ten. The drop spacing is true to the numbers but magnified.", keys: [["laser", "Laser"], ["euv", "EUV light"]] },
+      nav: 'Light', title: 'How much light does a drop of tin give?',
+      ref: 'Added problem. Data: section 3A.3.1, equation (3A.1), pages 120–123',
+      problem: 'A laser hits 50,000 droplets of molten tin each second. Each drop becomes a plasma that glows at 13.5 nm. In one development system, 12 kW of laser power reached the drops and 2.5% of it became useful light. The controller held back 30% to keep the dose steady. The scanner received 50 W. What share of the usable light actually got out?',
+      predict: { q: 'You double the droplet rate but keep the average laser power the same. What happens to the light delivered?', o: ['It doubles', 'It stays the same', 'It halves'], a: 1, why: 'Twice as many drops each get half the laser energy. Only average power, conversion and losses set the average light.' },
+      controls: { laser: ['P', 'Laser power on the drops', 'kW'], ce: ['CE', 'Conversion to EUV light', '%'], overhead: ['h', 'Held back for dose control', '%'], share: ['f', 'Share that leaves the source', '%'], rate: ['r', 'Droplet rate', 'kHz'] },
+      outs: { plasma: ['EUV light made at the plasma', 'W'], usable: ['After the dose reserve', 'W'], atIF: ['Delivered to the scanner', 'W'], notEUV: ['Laser power not turned into EUV', 'kW'], pulse: ['Laser energy per drop', 'J'], gap: ['Distance between drops', 'mm'] },
+      theoryH: 'A chain of shares', theory: ['Each stage passes on only part of what it gets, so the shares multiply:', 'The share f covers how much of the glow the collector mirror catches, how well it reflects, and what the gas in the chamber absorbs. The light is delivered at the intermediate focus, the small opening between source and scanner.', 'Because the shares multiply, a gain in any one of them helps equally. The book’s history shows this: conversion went from 0.8% to over 5% once a weak first laser pulse was used to flatten the drop before the main pulse.'],
+      eq: '<i>P</i><sub>EUV</sub> = <i>P</i><sub>laser</sub> × CE × (1 − <i>h</i>) × <i>f</i>',
+      sym: [['P<sub>laser</sub>', 'average laser power that hits the tin'], ['CE', 'share of laser power radiated as 13.5 nm light into the half-sphere facing the collector'], ['h', 'share kept in reserve so that every pulse train gives the right dose'], ['f', 'share that travels from the plasma to the scanner']],
+      steps: ['Light made: {laser} kW × {ce}% = {plasma}', 'Keep the reserve back: {plasma} × (1 − {overhead}%) = {usable}', 'Leave the source: {usable} × {share}% = {atIF}', 'Energy per drop: {laser} kW ÷ {rate} kHz = {pulse}'],
+      book: '50 W from 12 kW, 2.5% and 30% (p. 123–124) gives f = 23.8%, the starting value here. The older system, with 8 kW, 0.8% and about 45%, gave up to 10 W (p. 122), which needs f = 28%. The share is worked out here; the book does not print it. The droplet speed of 80 m/s used for the spacing is inside the book’s range of 70–100 m/s (p. 130).',
+      plot: 'Light delivered as laser power changes',
+      check: { q: 'A source makes 300 W of EUV light at the plasma. To deliver more, would you rather raise CE from 5% to 6%, or raise laser power by 20%?', o: ['CE, because it gives more light', 'Laser power, because it gives more light', 'Both give the same light, but CE adds no heat'], a: 2, why: 'Both multiply the light by 1.2. More laser power also puts 20% more heat into the chamber, while better conversion does not.' },
+    },
+    mirror: {
+      fig: { title: "Layered mirror on a test arc", caption: "A lamp sends light down to the mirror and a detector catches what returns. The strip on the right is as wide as the share reflected. Dark layers are molybdenum. Both arms are drawn 9° further out than your angle, so that they stay apart at 0°. The scale reads 0 to 100% reflected.", keys: [["euv", "Light in"], ["euv2", "Light out"]] },
+      nav: 'One mirror', title: 'How do you reflect light that everything absorbs?',
+      ref: 'Added problem. Data: section 5.6.5.3, Figure 5.59 and equation (5.54), pages 299–303',
+      problem: 'A bare surface reflects almost no EUV light. The answer is a stack of 50 pairs of molybdenum and silicon, each pair 6.91 nm thick. Every boundary reflects a little, and the small waves add up. How much comes back, and what happens when the light arrives at an angle?',
+      predict: { q: 'At 13.5 nm the mirror reflects about 75%. You tilt the light from 0° to 15° from straight down. What happens?', o: ['It reflects slightly less', 'It reflects almost nothing', 'It reflects more'], a: 1, why: 'At 15° the reflections from different layers no longer line up. Only about 5% comes back, so mirror designers must keep angles small.' },
+      controls: { wave: ['λ', 'Wavelength', 'nm'], aoi: ['θ', 'Angle from straight down', '°'], pairs: ['N', 'Layer pairs', ''], period: ['d', 'Thickness of one pair', 'nm'], rough: ['σ', 'Roughness', 'nm'] },
+      outs: { real: ['Light reflected', '%'], ideal: ['With perfectly smooth layers', '%'], lost: ['Scattered away by roughness', '%'], peakAt: ['Wavelength it reflects best', 'nm'], depth: ['Stack thickness', 'nm'] },
+      theoryH: 'Many weak echoes in step', theory: ['Waves from neighbouring pairs add up when the extra path down and back is one full wavelength. For light arriving θ from straight down:', 'Here n is the average refractive index, slightly below 1. With d = 6.91 nm the condition is met near 13.5 nm at 0°. Tilt the light and the best wavelength gets shorter.', 'More pairs help only until the light is used up on the way down. After about 50 pairs almost none reaches deeper layers. Rough boundaries throw light out of the beam:'],
+      eq: '<i>λ</i> ≈ 2 <i>n</i> <i>d</i> cos <i>θ</i>', eq2: 'lost share = 1 − e<sup>−(4π<i>σ</i>/<i>λ</i>)²</sup>',
+      sym: [['d', 'thickness of one molybdenum and silicon pair'], ['θ', 'angle between the light and the line straight into the mirror'], ['σ', 'typical height error of the boundaries'], ['N', 'number of pairs']],
+      steps: ['Best wavelength for this stack and angle: {peakAt}', 'You are using {wave} nm, so {ideal} would reflect from smooth layers', 'Roughness of {rough} nm scatters {lost}', 'Reflected: {ideal} × (1 − {lost}) = {real}'],
+      book: 'Peak reflectance 75.2% for 50 pairs (p. 299), and about 20% lost for 0.5 nm roughness (p. 303). This model gives 75.2% and 19.5%. Real mirrors reach about 70%, because the layers mix at their boundaries (p. 301). The model takes molybdenum as 40% of each pair, which is added, and uses the 13.5 nm optical constants at every wavelength.',
+      plot: 'Reflectance as wavelength changes',
+      check: { q: 'You must build a mirror that receives 13.5 nm light at 10° instead of 0°. How should you change the pair thickness d?', o: ['Slightly thicker', 'Slightly thinner', 'No change, add more pairs'], a: 0, why: 'cos θ is smaller at 10°, so d must grow by the same factor to keep 2nd cos θ at 13.5 nm. Try 7.0 nm above.' },
+    },
+    train: {
+      fig: { title: "Mirror train", caption: "The height of the light strip is the power left, to scale, but never thinner than a line you can see. Red shows heat left in a mirror. The mirror with the black outline stands for the mask. The scale reads power at the wafer from 0.001 to 1000 W, with equal steps for each factor of ten.", keys: [["euv", "EUV light"], ["heat", "Heat"]] },
+      nav: 'Mirror train', title: 'What is left after eleven mirrors?',
+      ref: 'Added problem. Data: section 9.3.4, page 628, and section 3A.2, pages 114–117',
+      problem: 'A source delivers 250 W to the scanner. The light bounces off 11 surfaces, counting the mask, before it lands on the wafer. Each reflects about 60% on average. A full wafer needs about 16 J of light. How much power arrives, and how long must the light be on?',
+      predict: { q: 'Every mirror improves from 60% to 66%, a gain of one tenth. How much more light reaches the wafer?', o: ['One tenth more', 'Almost three times as much', 'Eleven times as much'], a: 1, why: 'The gain is repeated at every mirror: 1.1 multiplied by itself 11 times is 2.85.' },
+      controls: { power: ['P', 'Power from the source', 'W'], count: ['N', 'Reflecting surfaces', ''], refl: ['R', 'Reflected at each surface', '%'], pellicle: ['', 'Protective film over the mask', ''] },
+      outs: { total: ['Light that reaches the wafer', '%'], wafer: ['Power at the wafer', 'W'], lost: ['Absorbed on the way', 'W'], first: ['Heat in the first mirror', 'W'], seconds: ['Light-on time per wafer', 's'] },
+      theoryH: 'Losses that multiply', theory: ['Each surface passes on a share R of what it receives. After N surfaces:', 'Because of that power of N, one more percent of reflectance or one mirror fewer makes a clear difference. Every absorbed watt also heats a mirror whose shape must hold to less than a nanometre.', 'A pellicle is a thin film that keeps dust off the mask. The book expects it to cost 10–20% of the light (p. 116). The switch uses 15%.'],
+      eq: '<i>P</i><sub>wafer</sub> = <i>P</i> × <i>R</i><sup><i>N</i></sup>',
+      sym: [['P', 'power entering the scanner'], ['R', 'average reflectance over the angles used'], ['N', 'surfaces between source and wafer, with the mask']],
+      steps: ['Share left by the optics: {refl}% multiplied {count} times = {optics}', 'With the mask film as set: {total}', 'Power at the wafer: {power} W × {total} = {wafer}', 'Time for 16 J: 16 ÷ {wafer} = {seconds}'],
+      book: 'The book rounds 11 surfaces at about 60% to “around 0.5%” (p. 628). Exactly 60% gives 0.36%, and 62% gives 0.52%. For 10 surfaces at 67% it says about 2% (p. 117), and the formula gives 1.8%.',
+      plot: 'Power at the wafer as reflectance changes',
+      check: { q: 'A new design removes two mirrors. Each reflects 60%. How does the light at the wafer change?', o: ['It rises 20%', 'It rises by 1.2 times', 'It rises by 2.8 times'], a: 2, why: 'You remove two factors of 0.6. Dividing by 0.6 twice multiplies the light by 2.8.' },
+    },
+    cones: {
+      fig: { title: "Light cones at the mask", caption: "Light comes down one cone, bounces off the mask and leaves by the other. Angles are drawn three times too large. Red marks where the cones collide. On the right, the raised tile is the area printed by one exposure, inside the outline of a full field.", keys: [["euv", "Light in"], ["euv2", "Light out"], ["heat", "Collision"]] },
+      nav: 'Mask angle', title: 'Why does a sharper lens need a squeezed mask?',
+      ref: 'Added problem. Data: section 5.3.2, equation (5.3), pages 241–244, and section 9.2.4, pages 610–616',
+      problem: 'The mask is a mirror, so light comes in and goes out on the same side. The two cones of light must not overlap. In today’s scanner the lens opening at the wafer is NA 0.33, the image is shrunk 4 times, and the light arrives tilted by 6°. The next machine has NA 0.55. Does the light still fit?',
+      predict: { q: 'You raise NA from 0.33 to 0.55 and change nothing else. What happens at the mask?', o: ['The cones overlap', 'The cones get narrower', 'Nothing, NA only matters at the wafer'], a: 0, why: 'The cone at the mask has an opening of NA ÷ 4. At 0.55 its half-angle is 7.9°, more than the 6° tilt, so incoming and outgoing light collide.' },
+      controls: { na: ['NA', 'Lens opening at the wafer', ''], magy: ['M<sub>y</sub>', 'Shrink factor along the scan', '×'], magx: ['M<sub>x</sub>', 'Shrink factor across the scan', '×'], chief: ['α', 'Tilt of the light at the mask', '°'] },
+      outs: { half: ['Half-angle of each cone', '°'], gap: ['Gap between the cones', '°'], high: ['Steepest tilt at the mask', '°'], maxNA: ['Largest NA before they touch', ''], fieldY: ['Field height on the wafer', 'mm'], fieldX: ['Field width on the wafer', 'mm'], fields: ['Exposures for one full field', ''] },
+      theoryH: 'Shrink more, spread less', theory: ['A lens that shrinks the picture M times also shrinks the angles on the mask side:', 'The cones stay apart while the half-angle is below the tilt. Raising the tilt looks easy, but the mask’s mirror coating fades above about 11° (p. 248) and shadows grow.', 'The way out is to shrink 8 times along the scan, where the tilt is, and keep 4 times across it. This is called anamorphic projection. The mask cannot grow, so the printed field is cut in half and two exposures replace one.'],
+      eq: 'sin <i>β</i> = NA<sub>mask</sub> = NA ÷ <i>M</i>',
+      sym: [['β', 'half-angle of the cone of light at the mask'], ['M', 'how many times smaller the image is than the mask pattern'], ['α', 'tilt of the middle ray, called the chief ray angle']],
+      steps: ['Opening at the mask: {na} ÷ {magy} = {naMask}', 'Half-angle: {half}', 'Gap: 2 × ({chief}° − {half}) = {gap}', 'Printed field: 104 ÷ {magx} by 132 ÷ {magy} = {fieldX} by {fieldY}'],
+      book: 'NA at the mask is 0.0825 today (p. 241), and the cones collide above NA 0.4 (p. 611). The formula gives 0.0825 and 0.418. With 8 times along the scan, the field is 26 × 16.5 mm and the tilt drops to 5.355° (p. 616).',
+      plot: 'Gap between the cones as NA changes', limits: { touch: 'The cones overlap, so part of the light is blocked and the real opening is smaller than you set.', steep: 'The steepest rays pass 11°, where the standard mask coating starts to go dark (p. 248).' },
+      check: { q: 'Why not shrink 8 times in both directions?', o: ['The cones would overlap across the scan', 'The field would be a quarter, with four exposures instead of one', 'The mask would reflect no light'], a: 1, why: 'The optics would work, but the wafer stage would spend its time stepping. Across the scan there is no tilt, so 4 times is enough there.' },
+    },
+    shadow: {
+      fig: { title: "Absorber strip on a mask", caption: "A strip of absorber stands on the mirror. Grey bands beside it are in shadow. Dotted rays are stopped. The tray in front shows the printed line, enlarged to mask scale, with the width you asked for as a tile on top. Heights and widths share one scale, which changes to fit your settings.", keys: [["euv", "Rays that get through"], ["dark", "Shadow"]] },
+      nav: 'Shadow', title: 'How much wider does a shadow make a line?',
+      ref: 'Added problem. Data: section 7.8.1, equations (7.7) and (7.8), pages 459–460',
+      problem: 'Dark lines on the mask are strips of absorber standing on the mirror. The light arrives tilted, so each strip casts a shadow on the way in and again on the way out. Take a 100 nm tall absorber, a 6° tilt and a line meant to be 30 nm on the wafer. How wide does it print?',
+      predict: { q: 'You keep the same absorber and tilt but print a 15 nm line instead of a 30 nm line. The error in nanometres:', o: ['Halves', 'Stays the same', 'Doubles'], a: 1, why: 'The shadow depends only on height, tilt and shrink factor. The same error is therefore twice as large a share of the smaller line.' },
+      controls: { height: ['d', 'Absorber height', 'nm'], angle: ['θ', 'Tilt of the light', '°'], cd: ['CD', 'Width you want on the wafer', 'nm'], mag: ['M', 'Shrink factor', '×'] },
+      outs: { atMask: ['Shadow at the mask', 'nm'], bias: ['Shadow on the wafer', 'nm'], line: ['Printed line', 'nm'], space: ['Printed gap', 'nm'], share: ['Error as a share of the width', '%'] },
+      theoryH: 'In and out, two shadows', theory: ['A strip of height d with light tilted by θ hides d tan θ of mirror on the way in and the same on the way out. The lens then shrinks it M times:', 'Lines get this much wider and gaps this much narrower. Lines that run along the tilt cast no such shadow, so horizontal and vertical lines of one design print differently. Mask makers correct for it by drawing lines thinner.', 'Thinner absorbers help, but they must still be dark. That is why the book looks at nickel, palladium, platinum and cobalt, which absorb more in less height (p. 459).'],
+      eq: 'line = CD + <span class="fr"><span>2<i>d</i> tan <i>θ</i></span><span><i>M</i></span></span>',
+      sym: [['d', 'height of the absorber'], ['θ', 'tilt of the light at the mask'], ['CD', 'critical dimension: the width that must come out right'], ['M', 'shrink factor from mask to wafer']],
+      steps: ['One pass hides {height} × tan {angle}°, and two passes hide {atMask}', 'On the wafer: {atMask} ÷ {mag} = {bias}', 'Line: {cd} + {bias} = {line}', 'Gap of the same design: {cd} − {bias} = {space}'],
+      book: 'The straight “geometrical” line in Figure 7.60 (p. 460) reads about 34.4 nm at 100 nm height and 38.7 nm at 200 nm. The formula matches at a 5° tilt. At the standard 6° it gives 35.3 nm. Full simulations wiggle around this line because light also bends at the edges. The printed equations multiply by the reduction factor; that is right only if the factor is written as 1/4.',
+      plot: 'Printed line width as absorber height changes', limits: { closed: 'The shadow fills the whole gap, so a gap of this width does not print.' },
+      check: { q: 'You swap the absorber for one that is just as dark at half the height. What happens to the shadow?', o: ['It halves', 'It stays the same, since darkness is the same', 'It falls to a quarter'], a: 0, why: 'The shadow is proportional to height. Darkness decides contrast, and height decides shadow.' },
+    },
+    image: {
+      fig: { title: "Focus gauge", caption: "The cone narrows to the focus on the wafer. Its angle is true for your NA, up to about 0.5. On the right, a caliper opens to the depth of focus and the block is the focus budget. If the block is too tall, it turns red. The caliper stops at 400 nm. In front are the smallest lines, enlarged.", keys: [["euv", "Light"], ["heat", "Budget does not fit"]] },
+      nav: 'Focus', title: 'What do you pay for finer lines?',
+      ref: 'Added problem. Data: section 9.1.2, equations (9.1) and (9.4), Figure 9.9, pages 597–601',
+      problem: 'A scanner with NA 0.33 prints lines 13 nm wide. A new one with NA 0.55 should print 8 nm. But a wafer is never perfectly flat and the stage never stops exactly at focus. The book’s focus budget for the 0.33 machine is about 110 nm. Would that wafer still be in focus at 0.55?',
+      predict: { q: 'NA goes up from 0.33 to 0.55, or 1.67 times. How does the depth of focus change?', o: ['1.67 times smaller', '2.8 times smaller', 'It does not change'], a: 1, why: 'Depth of focus falls with the square of NA: 1.67 × 1.67 is 2.8. Resolution only improves 1.67 times.' },
+      controls: { wave: ['λ', 'Light', ''], na: ['NA', 'Lens opening', ''], k1: ['k₁', 'Process difficulty', ''], wobble: ['F', 'Focus budget needed', 'nm'] },
+      outs: { cd: ['Smallest line', 'nm'], pitch: ['Line plus gap', 'nm'], dof: ['Depth of focus', 'nm'], spare: ['Focus to spare', 'nm'] },
+      theoryH: 'Finer lines, less focus', theory: ['The smallest line and the depth over which it stays sharp both follow from wavelength and lens opening:', 'NA divides the line width once but the focus twice. A shorter wavelength improves lines and costs focus only once. This is the case for EUV: it reaches 13 nm with a modest NA.', 'k₁ describes how hard the process is pushed. Below 0.25 the pattern’s light misses the lens and no image forms. About 0.3 is the practical limit (p. 597).'],
+      eq: 'CD = <i>k</i><sub>1</sub> <span class="fr"><span><i>λ</i></span><span>NA</span></span>', eq2: 'DOF = <i>k</i><sub>2</sub> <span class="fr"><span><i>λ</i></span><span>NA²</span></span>, with <i>k</i><sub>2</sub> = 1',
+      sym: [['CD', 'width of the smallest line in a regular pattern'], ['DOF', 'depth of focus: how far the wafer may move and still print within 10%'], ['k₁, k₂', 'numbers that hold everything about the process']],
+      steps: ['Smallest line: {k1} × {wavev} nm ÷ {na} = {cd}', 'Depth of focus: {wavev} nm ÷ {na}² = {dof}', 'To spare: {dof} − {wobble} nm = {spare}'],
+      book: '13 nm lines at NA 0.33 (p. 609) and 8 nm at NA 0.55 (p. 610) both correspond to k₁ near 0.32. The book calls the loss of focus “approximately a factor of 3” (p. 600), and the formula gives 2.8. The focus target for NA 0.55 is 30 nm (p. 601). The 110 nm budget is read from Figure 9.9.',
+      plot: 'Depth of focus as NA changes', limits: { formed: 'k₁ is below 0.25, so the lens catches none of the light that carries the pattern. No image forms.', focus: 'The focus budget is larger than the depth of focus, so parts of the wafer print blurred.' },
+      check: { q: 'You need lines half as wide. Which change costs less depth of focus?', o: ['Doubling NA', 'Halving the wavelength', 'They cost the same'], a: 1, why: 'Halving λ halves the depth of focus. Doubling NA cuts it to a quarter.' },
+    },
+    resist: {
+      fig: { title: "Light fading in a resist film", caption: "The colour on the block shows how much light is left at each depth. Dots are caught photons, 6 for each photon caught per nm², up to 420. The left scale is the share caught and the right scale is the share left at the bottom.", keys: [["euv", "Light"], ["dots", "Caught photons"]] },
+      nav: 'Resist', title: 'How dark should the resist be?',
+      ref: 'Added problem. Data: equations (8.2)–(8.4), page 501, and section 10.4.4, page 681',
+      problem: 'The wafer is coated with resist, a film that changes where light is absorbed. Light that passes straight through is wasted. But if the film absorbs too much, the top gets more light than the bottom. A metal-containing resist absorbs 20 per micrometre and is 20 nm thick. How much light does it catch, and how much weaker is the light at the bottom?',
+      predict: { q: 'You make the film twice as thick. Does it absorb twice as much light?', o: ['Yes, exactly twice', 'More than twice', 'Less than twice'], a: 2, why: 'The lower half receives light that the upper half has already dimmed. The catch goes from 33% to 55%.' },
+      controls: { alpha: ['A', 'Absorption', '/µm'], thick: ['t', 'Film thickness', 'nm'], dose: ['D', 'Dose', 'mJ/cm²'] },
+      outs: { absorbed: ['Light caught by the film', '%'], bottom: ['Light left at the bottom', '%'], inc: ['Photons arriving per nm²', ''], used: ['Photons caught per nm²', ''] },
+      theoryH: 'Each layer dims the next', theory: ['Every thin slice absorbs the same share of the light that reaches it, so the light fades exponentially:', 'For the light to be used, At should be large. For straight walls it should be small, because the walls lean when the bottom gets less light than the top. The two goals conflict.', 'For years chemists tried to make EUV resists more transparent. Around 2008 they reversed course: films had become so thin that too few photons were caught, and rough edges followed (p. 502–503).'],
+      eq: '<span class="fr"><span><i>I</i></span><span><i>I</i><sub>0</sub></span></span> = e<sup>−<i>At</i></sup>',
+      sym: [['I ÷ I₀', 'share of the light that gets through'], ['A', 'absorption per micrometre (base e, not base 10)'], ['t', 'film thickness']],
+      steps: ['A × t = {alpha} × {thick} ÷ 1000 = {at}', 'Left at the bottom: e to the power −{at} = {bottom}', 'Caught: 100% − {bottom} = {absorbed}', 'Photons caught: {inc} × {absorbed} = {used} per nm²'],
+      book: 'For 20 per µm and 20 nm the bottom gets 33% less light (p. 681). The formula gives 33.0%. For 30 per µm the book says “nearly 50% less” (p. 683), and the formula gives 45%. An ordinary polymer resist absorbs about 4 per µm (p. 681). The starting dose of 60 mJ/cm² is the book’s value for this resist.',
+      plot: 'Light caught as the film gets thicker',
+      check: { q: 'A polymer resist at 4 per µm and 35 nm catches 13% of the light. What would catch about the same in a 7 nm film?', o: ['A resist at 20 per µm', 'A resist at 4 per µm with twice the dose', 'A resist at 8 per µm'], a: 0, why: 'Only the product A × t matters. A film 5 times thinner needs 5 times the absorption.' },
+    },
+    noise: {
+      fig: { title: "Photon counter and hole tray", caption: "Each dot in the dish is one photon that sets the edge of one hole, up to 700. The tray holds twenty holes printed with the same settings. Outlines show the size you wanted. The violet holes vary by the calculated amount, using one fixed set of random numbers.", keys: [["dots", "Photons"], ["hole", "Printed hole"]] },
+      nav: 'Shot noise', title: 'How many photons draw one hole?',
+      ref: 'Added problem. Data: section 9.1.2.1, pages 598–599, and equation (5.5), page 264',
+      problem: 'A contact hole 10 nm across is printed with 20 mJ/cm² of EUV light. About 30% of the photons are absorbed in the resist, and about half of those help to set where the edge falls. How many photons decide the size of this one hole, and how much does that number vary from hole to hole?',
+      predict: { q: 'You raise the dose four times. How does the random variation between holes change?', o: ['It falls to a quarter', 'It halves', 'It does not change'], a: 1, why: 'Random counts vary by their square root. Four times the photons gives half the relative variation.' },
+      controls: { dia: ['D', 'Hole diameter', 'nm'], dose: ['E', 'Dose', 'mJ/cm²'], absorb: ['a', 'Absorbed in the resist', '%'], nils: ['NILS', 'Image sharpness', ''], wave: ['λ', 'Light', ''] },
+      outs: { energy: ['Energy of one photon', 'eV'], arrive: ['Photons arriving at the hole', ''], edge: ['Photons that set the edge', ''], sigma: ['Random variation in light', '%'], size: ['Resulting variation in size', '%'] },
+      theoryH: 'Light arrives in lumps', theory: ['Photons land at random, like raindrops. If n arrive on average, the count typically varies by √n:', 'An EUV photon carries 92 eV and a 193 nm photon 6.4 eV, so the same dose holds 14 times fewer EUV photons. Smaller holes catch fewer still.', 'A sharp image protects the size from this noise. Its sharpness is measured by NILS, the normalized image log slope. EUV processes usually need at least 2 (p. 598). Counting only photons is the best case, since resist molecules also vary.'],
+      eq: '<span class="fr"><span>Δ<i>n</i></span><span><i>n</i></span></span> = <span class="fr"><span>1</span><span>√<i>n</i></span></span>', eq2: '<span class="fr"><span>ΔCD</span><span>CD</span></span> = <span class="fr"><span>2</span><span>NILS</span></span> · <span class="fr"><span>Δ<i>I</i></span><span><i>I</i></span></span>',
+      sym: [['n', 'photons that set the edge'], ['CD', 'width of the hole'], ['NILS', 'how steeply the light falls off at the edge, for the size of the feature'], ['ΔI ÷ I', 'relative change in light, here the photon noise']],
+      steps: ['Arriving on the hole: {arrive}', 'Absorbed: {arrive} × {absorb}% = {taken}', 'Setting the edge: half of that, {edge}', 'Variation: 1 ÷ √{edge} = {sigma}', 'Size: 2 ÷ {nils} × {sigma} = {size}'],
+      book: 'About 1000 photons arrive and about 150 set the edge (p. 599). Unrounded, the numbers are 1068 and 160. Joining the photon count with equation (5.5) is added here and gives one standard deviation. The book itself states only that the variation scales as 1/√dose and 1/NILS (p. 599).',
+      plot: 'Variation in size as dose changes', limits: { few: 'So few photons set this edge that some holes may not open at all. The simple square-root rule becomes rough here.', arf: 'The 193 nm setting compares photon counts only. That light cannot print a hole this small.' },
+      check: { q: 'Holes shrink from 20 nm to 10 nm across. What dose keeps the same photon count per hole?', o: ['The same dose', 'Twice the dose', 'Four times the dose'], a: 2, why: 'Half the diameter is a quarter of the area, so each square nanometre must receive four times the light.' },
+    },
+    scanner: {
+      fig: { title: "Step-and-scan stage", caption: "The light stays still and the wafer moves under it. Printed fields turn violet. The stage in the picture speeds up and slows down with the calculated scanning speed, but runs far slower than life. Each wafer in the rack stands for 10 wafers per hour. The scale reads power at the wafer from 0 to 3.5 W.", keys: [["euv", "EUV light and printed fields"]] },
+      nav: 'Wafers', title: 'How many wafers an hour?',
+      ref: 'Added problem. Data: Figure 3A.7, page 115; equation (9.7), page 628; and pages 128 and 613–615',
+      problem: 'Everything so far meets here. The wafer slides under a slit of light, and it must move slowly enough for each spot to collect its dose. Take a 250 W source, a 20 mJ/cm² resist and the NA 0.33 scanner. How many 300 mm wafers can it print each hour? Factories want more than 125.',
+      predict: { q: 'You double the source power. Does the machine print twice as many wafers?', o: ['Yes, twice as many', 'No, less than twice', 'No, it slows down'], a: 1, why: 'Light only shortens the scanning. Stepping between fields and changing wafers take the same time, and the stage has a top speed.' },
+      controls: { power: ['P', 'Source power', 'W'], dose: ['D', 'Dose', 'mJ/cm²'], over: ['t₀', 'Stepping and loading per wafer', 's'], tool: ['', 'Scanner', ''], pellicle: ['', 'Protective film over the mask', ''] },
+      outs: { wph: ['Wafers per hour', ''], speed: ['Wafer speed while scanning', 'mm/s'], scan: ['Scanning time per wafer', 's'], total: ['Total time per wafer', 's'], scanShare: ['Time spent scanning', '%'], atWafer: ['Power at the wafer', 'W'] },
+      theoryH: 'Two clocks: light and motion', theory: ['The slit is 26 mm wide. Power reaching the wafer must supply the dose over the strip swept each second, which sets the speed:', 'Scanning time shrinks as power rises or dose falls. The rest of the time, for stepping, turning around and loading, does not. When light is scarce, power matters most. When it is plentiful, better stages matter more.', 'The earlier problems pull against each other here. A higher dose calms shot noise but slows the wafer. A sharper lens lowers the dose needed, and its half-size field doubles the stepping.'],
+      eq: '<i>v</i> = <span class="fr"><span><i>T</i> <i>P</i></span><span><i>w</i> <i>D</i></span></span>', eq2: 'wafers per hour = <span class="fr"><span>3600</span><span><i>t</i><sub>scan</sub> + <i>t</i><sub>0</sub></span></span>',
+      sym: [['v', 'wafer speed under the slit'], ['T', 'share of source light that reaches the wafer'], ['w', 'slit width, 26 mm'], ['D', 'dose the resist needs'], ['t₀', 'time per wafer with no light on it']],
+      steps: ['Power at the wafer: {atWafer}', 'Speed the light allows: {want}', 'Speed used: {speed}', 'Scanning {fieldsn} fields: {scan}', 'Per hour: 3600 ÷ ({scan} + {over} s) = {wph}'],
+      book: 'Over 125 wafers per hour needs more than 205 W with the NXE:3400B (p. 128). The model gives 126 at 250 W and 112 at 205 W, because its light share and overhead are read from the curves in Figure 3A.7, which shows an earlier estimate. It follows those curves within 3 wafers per hour. The dose of 20 mJ/cm² covers 16 J per wafer (p. 116), which means about 93 fields.',
+      plot: 'Wafers per hour as source power changes', limits: { capped: 'The stage is at top speed. More light or a lower dose no longer helps.' },
+      check: { q: 'A process needs 60 mJ/cm² to control shot noise. Which upgrade helps most?', o: ['A faster robot for loading wafers', 'A stronger source', 'A higher top speed for the stage'], a: 1, why: 'At high dose the machine spends most of its time scanning slowly, waiting for light. The stage is far below its top speed.' },
+    },
+  },
+  options: { '13.5': 'EUV 13.5 nm', '193': 'ArF 193 nm', full: 'NA 0.33, full field', half: 'NA 0.55, half field', '4': '4×', '8': '8×', true: 'On', false: 'Off' },
+} };
+
+// The nine machines. Each has view(state, results) -> plain numbers, and draw(numbers) -> SVG.
+// `back` holds the parts that never change, drawn once.
+// The page eases the numbers, so every part moves together. Built with the Anatomy kit in ./kit.
+
+
+
+const W = 600, HT = 400, DEG = Math.PI / 180;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+function bench(pts, plate, azimuth, elevation = 30) {
+  const P = k.fitProjection([...k.boxCorners(plate, -17, 0), ...pts], W, HT, { pad: 26, azimuth, elevation });
+  const at = p => k.iso(p, P).map(v => +v.toFixed(1));
+  const T = {
+    P, at, S: (p, o) => k.solidSvg(p, o), L: (d, o) => k.lineSvg(d, o), D: (p, o) => k.dotsSvg(p, o),
+    box: (x, y, w, d, z, h, o = {}, r = 1.2) => k.solidSvg(k.slabOf({ x, y, w, d, r }, z, h, P, 3, Math.min(0.6, h / 4)), { tone: 'mid', ...o }),
+    can: (x, y, r, z, h, o = {}) => k.solidSvg(k.cylinder(x, y, r, z, h, P, r > 14 ? 60 : 26, Math.min(0.6, h / 4)), { tone: 'mid', ...o }),
+    dots: (ps, o) => k.dotsSvg(ps.map(p => k.iso(p, P)), { size: 0.5, ...o }),
+    poly: (ps, cls, op = 1) => `<path class="${cls}" style="opacity:${(+op).toFixed(3)}" d="M${ps.map(p => at(p).join(' ')).join('L')}Z"/>`,
+    ray: (a, b, cls, op = 1) => `<path class="${cls}" style="opacity:${(+op).toFixed(3)}" d="M${at(a).join(' ')}L${at(b).join(' ')}"/>`,
+    disc: (x, y, z, r, cls, op = 1) => `<path class="${cls}" style="opacity:${(+op).toFixed(3)}" d="${k.ring(x, y, r, z, P, 48)}"/>`,
+    hull: (ps, cls, op = 1) => { const h = G.hullOf(ps.map(p => k.iso(p, P))); return `<path class="${cls}" style="opacity:${(+op).toFixed(3)}" d="${k.pathOf(h, true)}"/>`; },
+    text: (x, y, z, s, size = 5) => k.faceTextSvg(k.topMatrix([x, y], z, P, 'x'), s, { size, tone: 'mid', anchor: 'middle' }),
+  };
+  // A post on a collar with seams and a cap.
+  T.post = (x, y, z, h, r = 3) => T.can(x, y, r + 2, z, 3) + T.dots([[x + r + 1, y, z + 3], [x, y + r + 1, z + 3]], { size: 0.35 }) + k.solidSvg(k.cylinder(x, y, r, z + 3, h - 3, P, 24), { tone: 'mid', crease: 'none', inner: T.L([0.35, 0.7].map(f => k.sideArc(x, y, r, z + 3 + (h - 3) * f, P, 14)).join(''), { tone: 'faint' }) }) + T.can(x, y, r + 0.7, z + h, 2);
+  T.knob = (x, y, r, z, h) => T.can(x, y, r, z, h) + T.L(k.knurl(x, y, r, z, z + h, Math.round(r * 6), P), { tone: 'lo' }) + T.L(k.lineOnTop([x, y], [x + r, y], z + h, P), { tone: 'hi' }) + T.dots([[x, y, z + h]], { tone: 'hi' });
+  // A clamp dog: block, screw and washer, holding a part down.
+  T.dog = (x, y, z, h = 5) => T.box(x - 3.5, y - 3, 7, 6, z, h, {}, 0.8) + T.can(x, y, 2, z + h, 1.6) + T.dots([[x, y, z + h + 1.6]], { size: 0.4 });
+  // A supply box with vents and two knobs.
+  T.supply = (x, y, w = 46, d = 22) => [[4, 4], [w - 4, 4], [4, d - 4], [w - 4, d - 4]].map(([a, b]) => T.can(x + a, y + b, 2, 0, 2)).join('') + T.box(x, y, w, d, 2, 18, { tone: 'hi' }) + T.L(k.sideSeam(plan(x, y, w, d, 1.2), 16, P, 3), { tone: 'faint' }) + T.knob(x + 10, y + d / 2, 4, 20, 3.4) + T.knob(x + 22, y + d / 2, 4, 20, 3.4)
+    + T.L([0, 1, 2, 3].map(i => k.planOutline(plan(x + 31, y + 4 + i * 4, 11, 1.8, 0.7), 20, P)).join(''), { tone: 'lo' }) + T.L([5, 8, 11].map(z => k.pathOf([[x + 6, y + d, z], [x + w - 6, y + d, z], [x + w - 6, y + d, z + 1.3], [x + 6, y + d, z + 1.3]].map(p => k.iso(p, P)), true)).join(''), { tone: 'lo' });
+  // An upright scale: slider at `f` (0 to 1) of the height, coloured bar below it.
+  T.gauge = (x, y, h, f, cls, major = 5) => {
+    const w = 13, d = 4, z = 5, top = y + d; let a = '', b = '';
+    for (let i = 0; i <= major * 5; i++) { const q = z + 3 + (h - 6) * i / (major * 5), l = k.segment([x, top, q], [x + (i % 5 ? 2.4 : 4.6), top, q], P); if (i % 5) a += l; else b += l; }
+    const q = z + 3 + (h - 6) * clamp(f, 0, 1);
+    return T.box(x - 4, y - 4, w + 8, d + 8, 0, 5, { tone: 'lo' }) + T.dots([[x - 1.5, top + 1.5, 5], [x + w + 1.5, top + 1.5, 5]], { size: 0.4 }) + T.box(x, y, w, d, z, h, {}, 0.6)
+      + T.poly([[x + 6.5, top, z + 3], [x + 10.5, top, z + 3], [x + 10.5, top, q], [x + 6.5, top, q]], cls, 0.85) + T.L(a, { tone: 'lo' }) + T.L(b, { tone: 'mid' })
+      + T.box(x - 1.2, y - 1, w + 2.4, d + 3, q - 1.1, 2.2, { lit: true, tone: 'hi' }, 0.6);
+  };
+  T.base = (() => {
+    const o = [`<path class="iso-halo" d="${k.haloOf(plate, -17, 12, P)}"/>`];
+    for (const [x, y] of k.corners(plate, 20).sort((a, b) => k.depthOf([...a, 0], P) - k.depthOf([...b, 0], P))) o.push(T.can(x, y, 7, -17, 1.6, { tone: 'lo' }), T.can(x, y, 5.2, -15.4, 3.4));
+    o.push(T.S(k.slabOf(plate, -12, 12, P, 8, 1.6), { tone: 'mid', inner: T.L(k.sideSeam(plate, -8.5, P, 8), { tone: 'faint' }) }), T.L(k.planOutline(k.insetPlan(plate, 4), 0, P), { tone: 'lo' }));
+    const sc = k.corners(plate, 9);
+    o.push(T.L(sc.map(([x, y]) => k.ring(x, y, 2.2, 0, P, 16)).join(''), { tone: 'lo' }), T.dots(sc.map(([x, y]) => [x, y, 0])));
+    const st = { x: plate.x + 18, y: plate.y + plate.d - 13, w: plate.w * 0.56, d: 6.5, r: 0.8 };
+    const t = k.topTicks(st.x + 3, st.x + st.w - 3, 4, 5, st.y, 0.6, [2.2, 4], P);
+    o.push(T.S(k.slabOf(st, 0, 0.6, P, 3), { tone: 'lo', crease: 'none' }), T.L(t.minor, { tone: 'lo' }), T.L(t.major, { tone: 'mid' }));
+    const lp = { x: plate.x + plate.w - 48, y: plate.y + plate.d - 15, w: 30, d: 10, r: 1.4 };
+    o.push(T.S(k.slabOf(lp, 0, 0.8, P, 4), { tone: 'lo' }), T.L(k.planOutline(k.insetPlan(lp, 1.4), 0.8, P), { tone: 'faint' }), T.L([18, 13, 20].map((w, i) => k.lineOnTop([lp.x + 4, lp.y + 3 + i * 2], [lp.x + 4 + w, lp.y + 3 + i * 2], 0.8, P)).join(''), { tone: 'lo', free: true }));
+    return o.join('');
+  })();
+  return T;
+}
+const plan = (x, y, w, d, r = 8) => ({ x, y, w, d, r });
+const FIGS = {};
+const lg = (v, lo, hi) => (Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo);
+
+/* 1. Tin drops cross the focus of a bowl mirror. The bowl throws the glow up through a pinhole. */
+{
+  const T = bench([[0, 0, 172], [-105, 0, 100], [105, 0, 95]], plan(-128, -64, 256, 128), 42), { P } = T;
+  const FZ = 74, IF = 144, F = G.frameOf([0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0]);
+  const bowl = [[8, 16], [9, 24, 1], [13, 34, 1], [19, 43, 1], [28, 50]];
+  const back = T.base
+    + T.post(0, -52, 0, IF + 8, 3.4) + T.box(-6, -58, 12, 12, IF - 8, 9)
+    + T.post(-104, 0, 0, 62) + T.box(-114, -10, 20, 20, 64, 20) + T.L(k.sideSeam(plan(-114, -10, 20, 20, 1.2), 78, P, 3), { tone: 'faint' }) + T.can(-104, 0, 7, 84, 7) + T.knob(-104, 0, 4, 91, 4)
+    + T.S(G.disc(-94, -78, 4, G.frameAlong([0, 0, FZ], [1, 0, 0]), P)) + T.S(G.disc(-78, -74, 2, G.frameAlong([0, 0, FZ], [1, 0, 0]), P))
+    + T.box(-70, -52, 34, 18, 0, 16) + T.dots([[-66, -37, 16], [-40, -37, 16], [-66, -49, 16], [-40, -49, 16]]) + T.L(k.planOutline(plan(-66, -48, 26, 10, 2), 16, P), { tone: 'faint' })
+    + T.can(0, 0, 24, 0, 5) + T.dots([[21, 0, 5], [0, 21, 5], [15, 15, 5]]) + T.can(0, 0, 17, 5, 4)
+    + T.S(G.lathe(bowl, F, P), { tone: 'hi' }) + `<path class="inside" d="${k.ring(0, 0, 50, 28, P, 72)}"/>` + `<path class="inside2" d="${k.ring(0, 0, 36, 19, P, 60)}"/>`
+    + T.L([[46, 26], [36, 19], [24, 14]].map(([r, z]) => k.ring(0, 0, r, z, P, 60)).join(''), { tone: 'faint' }) + T.L(k.ring(0, 0, 50, 28, P, 72), { tone: 'hi' }) + `<path class="bore" d="${k.ring(0, 0, 9, 13, P, 40)}"/>` + T.L(k.ring(0, 0, 9, 13, P, 40), { tone: 'mid' });
+  const gate = T.box(-5, -50, 10, 40, IF, 4) + T.dots([[0, -44, IF + 4], [0, -20, IF + 4]]) + T.can(0, 0, 15, IF, 4, { tone: 'hi' }) + T.L(k.ring(0, 0, 11, IF + 4, P, 40), { tone: 'lo' }) + T.dots([0, 1, 2, 3, 4, 5].map(i => [Math.cos(i * 1.047) * 13, Math.sin(i * 1.047) * 13, IF + 4]), { size: 0.4 }) + `<path class="bore" d="${k.ring(0, 0, 5, IF + 4, P, 30)}"/>` + T.L(k.ring(0, 0, 5, IF + 4, P, 30), { tone: 'mid' });
+  const front = T.post(104, 0, 0, 58) + T.can(104, 0, 9, 60, 26) + T.L(k.sideArc(104, 0, 9, 66, P, 24) + k.sideArc(104, 0, 9, 81, P, 24), { tone: 'faint' }) + T.S(G.ringBand(-96, -92, 3, 7, G.frameAlong([0, 0, FZ], [-1, 0, 0]), P)) + T.knob(104, 0, 3.6, 86, 4);
+  const circ = (z, r) => Array.from({ length: 40 }, (_, i) => [Math.cos(i * DEG * 9) * r, Math.sin(i * DEG * 9) * r, z]);
+  FIGS.source = {
+    back: back, view: (s, r) => ({ laser: s.laser, plasma: r.plasma, atIF: r.atIF, gap: r.gap }),
+    draw: v => {
+      const c = T.at([0, 0, FZ]), g = clamp(5 + 20 * Math.sqrt(v.plasma / 2400), 4, 26) * 1.2, step = v.gap * 10, w = 1.2 + 4 * Math.sqrt(v.laser / 40), o = [];
+      o.push(T.poly([[-w, w, 13], [w, -w, 13], [0.6, -0.6, FZ], [-0.6, 0.6, FZ]], 'laser', 0.8));
+      const lit = 0.12 + 0.5 * Math.sqrt(v.atIF / 840);
+      o.push(T.hull([...circ(28, 49), [0, 0, IF]], 'euv', lit * 0.5));
+      for (let x = -step; x > -73; x -= step) o.push(T.S(G.sphereOf([x, 0, FZ], 2, P), { tone: 'hi' }));
+      o.push(`<circle class="glow" cx="${c[0]}" cy="${c[1]}" r="${g.toFixed(1)}"/><circle class="core" cx="${c[0]}" cy="${c[1]}" r="${(g * 0.28).toFixed(1)}"/>`);
+      const e = 2 + 9 * Math.sqrt(v.atIF / 840);
+      o.push(gate, T.poly([[-1, 1, IF + 4], [1, -1, IF + 4], [e, -e, IF + 24], [-e, e, IF + 24]], 'euv', lit + 0.25));
+      o.push(T.gauge(80, -52, 84, lg(v.atIF, 0, 3), 'euvbar', 3), front);
+      return o.join('');
+    },
+  };
+}
+
+/* 2. A reflectometer: lamp and detector ride an arc over a layered mirror on a jack. */
+{
+  const TOP = 66, R = 98, T = bench([[0, -30, TOP + R + 12], [-95, -30, 120], [95, -30, 120]], plan(-126, -66, 252, 132), 62), { P } = T;
+  const pt = (a, r, y) => [Math.sin(a * DEG) * r, y, TOP + Math.cos(a * DEG) * r];
+  const arc = (r, y, a0, a1) => Array.from({ length: 41 }, (_, i) => pt(a0 + (a1 - a0) * i / 40, r, y));
+  const rail = `<path class="iso-fill" d="${k.pathOf([...arc(R + 8, -40, -50, 50), ...arc(R + 8, -34, 50, -50)].map(p => k.iso(p, P)), true)}"/>` + T.poly([...arc(R + 8, -40, -50, 50), ...arc(R + 8, -34, 50, -50)], 'rimtop')
+    + T.poly([...arc(R + 8, -34, -50, 50), ...arc(R - 6, -34, 50, -50)], 'railface') + T.L(k.pathOf([...arc(R + 8, -34, -50, 50), ...arc(R - 6, -34, 50, -50)].map(p => k.iso(p, P)), true) + k.pathOf([pt(-50, R + 8, -34), ...arc(R + 8, -40, -50, 50), pt(50, R + 8, -34)].map(p => k.iso(p, P))), { tone: 'mid' })
+    + T.L(Array.from({ length: 41 }, (_, i) => i - 20).filter(i => i % 4).map(i => k.segment(pt(i * 2, R + 8, -34), pt(i * 2, R + 4.5, -34), P)).join(''), { tone: 'lo' }) + T.L(k.pathOf(arc(R + 1, -34, -50, 50).map(p => k.iso(p, P))), { tone: 'lo' }) + T.L([-40, -32, -24, -16, -8, 0, 8, 16, 24, 32, 40].map(i => k.segment(pt(i, R + 8, -34), pt(i, R + 1, -34), P)).join(''), { tone: 'mid' });
+  const back = T.base + [-80, 80].map(x => T.box(x - 9, -47, 18, 18, 0, 8) + T.dots([[x - 6, -32, 8], [x + 6, -32, 8]]) + T.post(x, -38, 8, 118, 3.4) + T.box(x - 7, -44, 14, 12, 122, 14)).join('') + rail;
+  const block = (a, r0, r1, half, y0, y1, o) => { const u = [Math.cos(a * DEG), 0, -Math.sin(a * DEG)], q = [Math.sin(a * DEG), 0, Math.cos(a * DEG)]; return T.S(G.prismOf(G.frameOf([0, 0, TOP], [0, 1, 0], u, q), [[-half, r0], [half, r0], [half, r1], [-half, r1]], y0, y1, P), { tone: 'mid', ...o }); };
+  const head = a => block(a, R - 8, R + 12, 9, -34, -28) + block(a, R - 12, R + 8, 7, -28, 13, { tone: 'hi' }) + block(a, R - 17, R - 12, 4.5, -14, 12) + T.dots([pt(a - 3, R + 3, 13), pt(a + 3, R + 3, 13), pt(a - 3, R - 7, 13), pt(a + 3, R - 7, 13)], { size: 0.45 });
+  FIGS.mirror = {
+    back: back, view: (s, r) => ({ aoi: s.aoi, h: s.pairs * s.period * 0.14, pair: s.period * 0.14, real: r.real, rough: s.rough }),
+    draw: v => {
+      const a = v.aoi + 9, z0 = TOP - v.h, B = plan(-42, -28, 84, 56, 0.01), o = [];
+      o.push(T.box(-54, -40, 108, 80, 0, 4), T.dog(-50, -36, 4), T.dog(50, -36, 4));
+      const lift = z0 - 4; if (lift > 3) o.push(T.can(0, 0, 11, 4, lift - 3), T.L(k.knurl(0, 0, 11, 4, z0 - 3, 40, P), { tone: 'faint' }));
+      o.push(T.box(-46, -32, 92, 64, Math.max(4, z0 - 3), 3));
+      o.push(T.S(k.slabOf(B, z0, v.h, P, 1), { tone: 'hi' }));
+      let mo = ''; for (let z = z0; z < TOP - 0.05; z += v.pair) { const t = Math.min(TOP, z + v.pair * 0.4); mo += [[[-42, 28, z], [42, 28, z], [42, 28, t], [-42, 28, t]], [[42, 28, z], [42, -28, z], [42, -28, t], [42, 28, t]]].map(q => k.pathOf(q.map(p => k.iso(p, P)), true)).join(''); }
+      o.push(`<path class="moly" d="${mo}"/>`);
+      const w = 10, m = w * v.real / 100;
+      o.push(T.poly([[-1, -w, TOP], [-1, w, TOP], pt(-a, R - 14, w), pt(-a, R - 14, -w)], 'euv', 0.5), T.poly([[1, -m, TOP], [1, m, TOP], pt(a, R - 14, m), pt(a, R - 14, -m)], 'euv2', 0.75));
+      const j = rnd(7); o.push(...Array.from({ length: 14 }, () => { const x = (j() - 0.5) * 70, y = (j() - 0.5) * 44, l = 26 * v.rough * (0.4 + j()); return l > 0.6 ? T.ray([x * 0.2, y * 0.3, TOP], [x * 0.2 + x * l / 30, y * 0.3 + y * l / 30, TOP + l], 'stray', 0.6) : ''; }));
+      o.push(T.dog(-50, 36, 4), T.dog(50, 36, 4), head(-a), head(a));
+      return o.join('') + T.gauge(92, 14, 70, v.real / 100, 'euvbar', 4);
+    },
+  };
+}
+
+/* 3. Light zigzags between two rows of mirrors and ends on a wafer. */
+{
+  const T = bench([[-140, -30, 62], [140, 0, 70]], plan(-158, -60, 316, 120), 58), { P } = T;
+  const src = T.box(-150, 8, 26, 34, 0, 40, { tone: 'hi' }) + T.L(k.sideSeam(plan(-150, 8, 26, 34, 1.2), 32, P, 3), { tone: 'faint' }) + T.dots([[-147, 11, 40], [-127, 11, 40], [-147, 39, 40], [-127, 39, 40]]) + T.knob(-137, 25, 5, 40, 5) + T.L([14, 18, 22].map(z => k.pathOf([[-146, 42, z], [-130, 42, z], [-130, 42, z + 1.6], [-146, 42, z + 1.6]].map(p => k.iso(p, P)), true)).join(''), { tone: 'lo' });
+  FIGS.train = {
+    back: T.base + src, view: (s, r) => ({ power: s.power, count: s.count, refl: s.refl, film: s.pellicle ? 1 : 0, wafer: r.wafer }),
+    draw: v => {
+      const n = Math.max(2, Math.round(v.count)), dx = 226 / n, half = Math.min(9, dx * 0.42), Z = 26, mask = Math.floor(n / 2), o = [], R = v.refl / 100;
+      const xs = i => -114 + (i + 0.5) * dx, ys = i => i % 2 ? 32 : -32;
+      const strip = (a, b, p) => { const h = Math.max(0.35, 13 * p / 500); return T.poly([[a[0], a[1], a[2] - h], [b[0], b[1], b[2] - h], [b[0], b[1], b[2] + h], [a[0], a[1], a[2] + h]], 'euv', 0.62); };
+      const stand = i => {
+        const x = xs(i), y = ys(i), bk = i % 2 === 0, heat = v.power * R ** i * (1 - R), y0 = bk ? y - 5 : y, isMask = i === mask;
+        let q = T.box(x - half, y - 7, half * 2, 14, 0, 4) + T.dots([[x - half + 2, y + 5, 4], [x + half - 2, y + 5, 4]], { size: 0.35 }) + T.can(x, y0 + 2.5, 2.2, 4, 7);
+        q += T.box(x - half, y0, half * 2, 5, 11, 30, { tone: 'hi', lit: isMask }, 0.8);
+        const f = bk ? y0 + 5 : y0 + 5; q += T.poly([[x - half + 0.8, f, 12], [x + half - 0.8, f, 12], [x + half - 0.8, f, 40], [x - half + 0.8, f, 40]], 'heat', clamp(heat / 160, 0, 0.8));
+        q += T.dots([[x, y0 + 2.5, 41]], { size: 0.5 });
+        return q;
+      };
+      const film = i => { const bk = i % 2 === 0, x = xs(i), y = ys(i) + (bk ? 6 : -7) + (bk ? 2 : 0); return T.poly([[x - half - 1, y, 10], [x + half + 1, y, 10], [x + half + 1, y, 42], [x - half - 1, y, 42]], 'film', v.film); };
+      for (let i = 0; i < n; i += 2) o.push(stand(i));
+      if (mask % 2 === 0) o.push(film(mask));
+      let p = v.power, a = [-124, 16, Z];
+      const end = [138, 0, 22];
+      for (let i = 0; i < n; i++) { const b = [xs(i), ys(i) + (i % 2 ? 0 : 0.2), Z]; o.push(strip(a, b, p)); p *= R * (i === mask && v.film > 0.5 ? 0.85 : 1); a = b; }
+      const waf = T.can(138, 0, 17, 0, 6) + T.can(138, 0, 10, 6, 11) + T.L(k.sideArc(138, 0, 10, 12, P, 24), { tone: 'faint' }) + T.can(138, 0, 16, 17, 2) + T.can(138, 0, 15, 19, 1.2, { tone: 'hi' }) + T.L(k.ring(138, 0, 12, 20.2, P, 40), { tone: 'faint' });
+      o.push(waf, strip(a, end, p));
+      if (mask % 2) o.push(film(mask));
+      for (let i = 1; i < n; i += 2) o.push(stand(i));
+      o.push(T.gauge(132, -44, 74, lg(v.wafer, -3, 3), 'euvbar', 6));
+      return o.join('');
+    },
+  };
+}
+
+/* 4. Two cones of light meet on the mask. Angles are drawn three times too large. */
+{
+  const T = bench([[-70, -40, 150], [60, -40, 150]], plan(-118, -62, 250, 128), 62), { P } = T;
+  const AX = -28, Z0 = 20, LEN = 96;
+  const back = T.base + T.box(-112, -56, 168, 6, 0, 128, {}, 1) + T.L(k.sideSeam(plan(-112, -56, 168, 6, 1), 8, P, 3), { tone: 'faint' }) + T.dots([[-107, -50, 122], [51, -50, 122], [-107, -50, 14], [51, -50, 14]])
+    + (() => { const q = (a, r) => [AX + Math.sin(a * DEG) * r, -50, 14 + Math.cos(a * DEG) * r], n = [...Array(31).keys()].map(i => (i - 15) * 3); return T.L(k.pathOf(Array.from({ length: 61 }, (_, i) => q(-45 + i * 1.5, 104)).map(p => k.iso(p, P))) + k.pathOf(Array.from({ length: 61 }, (_, i) => q(-45 + i * 1.5, 96)).map(p => k.iso(p, P))) + k.segment(q(-45, 104), q(-45, 96), P) + k.segment(q(45, 104), q(45, 96), P), { tone: 'mid' }) + T.L(n.map(a => k.segment(q(a, 104), q(a, a % 15 ? 100 : 96), P)).join(''), { tone: 'lo' }); })() + T.supply(66, -56)
+    + T.box(-86, -34, 116, 68, 0, 6) + T.dots([[-82, 30, 6], [26, 30, 6], [-82, -30, 6], [26, -30, 6]]) + T.box(-68, -30, 80, 60, 6, 8, { tone: 'hi' }) + T.L(k.planOutline(plan(-60, -23, 64, 46, 1), 14, P), { tone: 'lo' })
+    + T.L([-20, -16, -12, 12, 16, 20].map(y => k.lineOnTop([-60, y], [4, y], 14, P)).join(''), { tone: 'faint' })
+    + [[-72, -8], [8, -8]].map(([x, y]) => T.box(x, y, 8, 16, 6, 11) + T.dots([[x + 4, 4, 17], [x + 4, -4, 17]], { size: 0.45 }) + T.knob(x + 4, 0, 2.6, 17, 3)).join('');
+  const stand = T.box(66, -30, 58, 72, 0, 5) + T.dots([[69, 38, 5], [121, 38, 5], [121, -26, 5]]) + T.can(95, 6, 24, 5, 5) + T.can(95, 6, 27, 10, 2) + T.can(95, 6, 25, 12, 1.2, { tone: 'hi' });
+  FIGS.cones = {
+    back: back, view: (s, r) => ({ chief: s.chief, half: r.half, fx: r.fieldX, fy: r.fieldY }),
+    draw: v => {
+      const o = [], a = v.chief * 3, b = v.half * 3, apex = [AX, 0, 14];
+      const cone = sg => { const ax = [sg * Math.sin(a * DEG), 0, Math.cos(a * DEG)], F = G.frameAlong(apex, ax), r = LEN * Math.tan(b * DEG); return { F, r, ring: Array.from({ length: 48 }, (_, i) => G.pointOf(F, LEN, r, i * 7.5 * DEG)), c: G.pointOf(F, LEN, 0, 0) }; };
+      const A = cone(-1), B = cone(1);
+      for (const c of [A, B]) o.push(T.box(c.c[0] - 5, -50, 10, Math.max(4, 48 - c.r), c.c[2] - 4, 8));
+      const beam = (c, cls) => T.hull([apex, ...c.ring], cls, 0.42) + T.ray(apex, c.c, 'axis', 0.8), rim = (c, tone) => T.S(G.ringBand(LEN, LEN + 5, c.r, c.r + 5, c.F, P), { tone });
+      o.push(beam(A, 'euv'), rim(A, 'mid'), beam(B, 'euv2'));
+      const lap = clamp((v.half - v.chief) * 3, 0, 30);
+      if (lap > 0) o.push(T.poly([apex, [AX + Math.sin(-lap * DEG) * LEN, 0, 14 + Math.cos(lap * DEG) * LEN], [AX + Math.sin(lap * DEG) * LEN, 0, 14 + Math.cos(lap * DEG) * LEN]], 'clash', 0.85));
+      o.push(rim(B, 'hi'));
+      o.push(T.dots([apex], { size: 1.4, tone: 'hi' }));
+      const s = 1.05, w = v.fx * s, d = v.fy * s;
+      o.push(stand, T.L(k.planOutline(plan(95 - 13 * s, 6 - 16.5 * s, 26 * s, 33 * s, 0.6), 13.2, P), { tone: 'mid' }), T.box(95 - w / 2, 6 - 16.5 * s, w, d, 13.2, 1.6, { lit: true, tone: 'hi' }, 0.6), T.poly([[95 - w / 2, 6 - 16.5 * s, 14.8], [95 + w / 2, 6 - 16.5 * s, 14.8], [95 + w / 2, 6 - 16.5 * s + d, 14.8], [95 - w / 2, 6 - 16.5 * s + d, 14.8]], 'euv', 0.35));
+      return o.join('');
+    },
+  };
+}
+
+/* 5. One absorber strip on the mirror, with rays that clear it and rays it stops. */
+{
+  const ZB = 128, T = bench([[-92, 0, ZB + 14], [92, 0, ZB + 14]], plan(-116, -60, 232, 142), 60), { P } = T, TOP = 36;
+  const back = T.base + T.box(-86, -42, 172, 84, 0, 6) + T.dots([[-82, 38, 6], [82, 38, 6], [82, -38, 6]]) + T.dog(-80.5, -20, 6) + T.dog(-80.5, 20, 6);
+  const beam = T.box(-98, -8, 196, 16, ZB, 9, { tone: 'hi' }) + T.L(k.sideSeam(plan(-98, -8, 196, 16, 1.2), ZB + 5, P, 3), { tone: 'faint' }) + T.dots([-92, 92].map(x => [x, 0, ZB + 9])) + [-68, -34, 0, 34, 68].map(x => T.box(x - 9, -6, 18, 12, ZB + 9, 5) + T.knob(x, 0, 3.4, ZB + 14, 3.4)).join('');
+  FIGS.shadow = {
+    back: back, view: (s, r) => ({ h: s.height, t: Math.tan(s.angle * DEG), w: s.cd * s.mag }),
+    draw: v => {
+      const u = Math.min(50 / v.w, 78 / v.h), w = v.w * u, h = v.h * u, sh = h * v.t, half = 75, o = [], B = plan(-half, -34, 150, 68, 0.01);
+      o.push(T.post(-92, 0, 0, ZB - 3, 3.6));
+      o.push(T.S(k.slabOf(B, 6, TOP - 6, P, 1), { tone: 'hi' }));
+      let mo = ''; for (let z = 7; z < TOP - 0.5; z += 2.4) mo += [[[-half, 34, z], [half, 34, z], [half, 34, z + 1], [-half, 34, z + 1]], [[half, 34, z], [half, -34, z], [half, -34, z + 1], [half, 34, z + 1]]].map(q => k.pathOf(q.map(p => k.iso(p, P)), true)).join('');
+      o.push(`<path class="moly" d="${mo}"/>`);
+      const band = (a, b) => T.poly([[a, -34, TOP], [b, -34, TOP], [b, 34, TOP], [a, 34, TOP]], 'dark', 0.55), lim = x => clamp(x, -half, half);
+      if (sh > 0.05) o.push(band(lim(-w / 2 - sh), -w / 2), band(w / 2, lim(w / 2 + sh)));
+      const front = [], behind = [];
+      for (let i = 0; i < 11; i++) {
+        const x = -66 + i * 13.2, up = z => (z - TOP) * v.t;
+        let endIn = [x, 0, TOP], out = [x + up(ZB), 0, ZB], stop = false;
+        if (Math.abs(x) <= w / 2) { endIn = [x - up(TOP + h), 0, TOP + h]; endIn[0] = Math.max(endIn[0], -w / 2); out = null; stop = true; }
+        else if (x > w / 2 && x - w / 2 < sh) { endIn = [w / 2, 0, TOP + (x - w / 2) / Math.max(v.t, 1e-6)]; out = null; stop = true; }
+        else if (x < -w / 2 && -w / 2 - x < sh) { out = [-w / 2, 0, TOP + (-w / 2 - x) / Math.max(v.t, 1e-6)]; stop = true; }
+        const st = [x - up(ZB), 0, ZB], q = T.ray(st, endIn, stop ? 'raystop' : 'rayin') + (out ? T.ray([x, 0, TOP], out, stop ? 'raystop' : 'rayout') : '');
+        (x >= -w / 2 ? front : behind).push(q);
+      }
+      const ridge = T.S(k.slabOf(plan(-w / 2, -34, w, 68, 0.01), TOP, h, P, 1, 0.6), { tone: 'hi', lit: true }) + T.poly([[-w / 2, 34, TOP], [w / 2, 34, TOP], [w / 2, 34, TOP + h], [-w / 2, 34, TOP + h]], 'dark', 0.55) + T.poly([[w / 2, 34, TOP], [w / 2, -34, TOP], [w / 2, -34, TOP + h], [w / 2, 34, TOP + h]], 'dark', 0.62) + T.poly([[-w / 2, -34, TOP + h], [w / 2, -34, TOP + h], [w / 2, 34, TOP + h], [-w / 2, 34, TOP + h]], 'dark', 0.35);
+      o.push(behind.join(''), ridge, front.join(''));
+      const pl = w + 2 * sh;
+      o.push(T.dog(80.5, -20, 6), T.dog(80.5, 20, 6), T.post(92, 0, 0, ZB - 3, 3.6), beam);
+      o.push(T.box(-76, 47, 152, 17, 0, 6), T.dots([[-73, 60, 6], [73, 60, 6]]), T.box(-pl / 2, 49, pl, 13, 6, 6, { tone: 'hi' }, 0.4), T.poly([[-pl / 2, 49, 12], [pl / 2, 49, 12], [pl / 2, 62, 12], [-pl / 2, 62, 12]], 'dark', 0.4), T.box(-w / 2, 49, w, 13, 12, 1.4, { lit: true, tone: 'hi' }, 0.3));
+      return o.join('');
+    },
+  };
+}
+
+/* 6. A lens focuses on a wafer. A caliper opened to the depth of focus is tried on a gauge block. */
+{
+  const T = bench([[0, 0, 170], [-20, -50, 168]], plan(-112, -66, 236, 134), 50), { P } = T, FZ = 52, LZ = 122;
+  const back = T.base + T.box(-34, -62, 40, 18, 0, 10) + T.dots([[-30, -47, 10], [2, -47, 10]]) + T.post(-14, -53, 10, 150, 4.4) + T.box(-24, -62, 20, 20, 128, 14) + T.knob(-14, -53, 5, 164, 4)
+    + T.box(-52, -30, 76, 60, 0, 8) + T.L(k.planOutline(plan(-48, -26, 68, 52, 1), 8, P), { tone: 'faint' }) + T.dots([[-49, 27, 8], [21, 27, 8], [21, -27, 8]]) + T.can(-14, 0, 14, 8, 26) + T.L(k.knurl(-14, 0, 14, 22, 34, 50, P) , { tone: 'faint' }) + T.L(k.sideArc(-14, 0, 14, 22, P, 30), { tone: 'lo' }) + T.can(-14, 0, 29, 34, 4) + T.can(-14, 0, 32, 38, 3) + T.can(-14, 0, 30, FZ - 11, 11, { tone: 'hi' }) + T.L(k.ring(-14, 0, 26, FZ, P, 60), { tone: 'faint' });
+  const lens = T.box(-20, -44, 12, 24, 130, 10) + T.can(-14, 0, 46, LZ, 6) + T.can(-14, 0, 42, LZ + 6, 14, { tone: 'hi' }) + T.L(k.knurl(-14, 0, 42, LZ + 11, LZ + 17, 90, P) + k.sideArc(-14, 0, 42, LZ + 11, P, 60) + k.sideArc(-14, 0, 42, LZ + 17, P, 60), { tone: 'lo' }) + T.can(-14, 0, 34, LZ + 20, 8) + T.can(-14, 0, 24, LZ + 28, 6) + T.L(k.ring(-14, 0, 18, LZ + 34, P, 50), { tone: 'lo' }) + `<path class="inside" d="${k.ring(-14, 0, 14, LZ + 34, P, 50)}"/>` + T.dots([0, 1, 2, 3, 4, 5, 6, 7].map(i => [-14 + Math.cos(i * 0.785) * 38, Math.sin(i * 0.785) * 38, LZ + 20]));
+  const circ = (z, r) => Array.from({ length: 48 }, (_, i) => [-14 + Math.cos(i * 7.5 * DEG) * r, Math.sin(i * 7.5 * DEG) * r, z]);
+  FIGS.image = {
+    back: back, view: (s, r) => ({ na: s.na, dof: Math.min(r.dof, 400), need: s.wobble, pitch: Math.min(r.pitch, 160), on: r.formed ? 1 : 0 }),
+    draw: v => {
+      const o = [], u = 0.25, d = v.dof * u, r = Math.min(40, (LZ - FZ) * Math.tan(Math.asin(v.na)));
+      o.push(T.hull([...circ(LZ, r), [-14, 0, FZ]], 'euv', 0.5), T.dots([[-14, 0, FZ]], { size: 1.4, tone: 'hi' }), lens);
+      const x = 66, y = -36, z0 = 14, up = z0 + 4 + d, bad = v.need > v.dof, h = v.need * u;
+      o.push(T.box(x - 6, y - 8, 54, 46, 0, 6), T.dots([[x - 3, y + 34, 6], [x + 44, y + 34, 6], [x + 44, y - 4, 6]]), T.box(x, y, 9, 7, 6, 116, {}, 0.8));
+      o.push(T.L(Array.from({ length: 21 }, (_, i) => k.segment([x, y + 7, 18 + i * 5], [x + (i % 5 ? 2.6 : 5), y + 7, 18 + i * 5], P)).join(''), { tone: 'lo' }));
+      o.push(T.box(x - 2, y - 2, 42, 30, z0, 4, { tone: 'hi' }));
+      const block = T.box(x + 14, y + 7, 18, 14, z0 + 4, h, { lit: true, tone: 'hi' }, 0.8) + (bad ? T.poly([[x + 14, y + 21, z0 + 4], [x + 32, y + 21, z0 + 4], [x + 32, y + 21, z0 + 4 + h], [x + 14, y + 21, z0 + 4 + h]], 'heat', 0.5) : '');
+      const jaw = T.box(x - 2, y - 2, 13, 30, up, 9) + T.box(x + 9, y - 2, 31, bad ? 7 : 30, up, 4, { tone: 'hi' }) + T.knob(x + 4.5, y + 20, 3.4, up + 9, 4);
+      o.push(bad ? jaw + block : block + jaw);
+      const L = 62, X = -78, Y = 40, p = v.pitch * 0.42;
+      o.push(T.box(X - 4, Y - 1, L + 8, 14, 0, 5), T.box(X, Y, L, 12, 5, 1.5, { tone: 'hi' }));
+      if (v.on > 0.5) for (let q = X; q + p / 2 <= X + L + 0.01; q += p) o.push(T.box(q, Y, p / 2, 12, 6.5, 5, { tone: 'hi' }, 0.2));
+      return o.join('');
+    },
+  };
+}
+
+/* 7. A block of resist on a wafer. Colour is light still present, dots are photons caught. */
+{
+  const T = bench([[-24, 0, 162], [80, -40, 100]], plan(-116, -62, 236, 128), 52), { P } = T, Z = 21, X0 = -66, X1 = 18, Y = 30, CX = -24;
+  const q = rnd(41), seeds = Array.from({ length: 420 }, () => [q(), q(), q()]);
+  const back = T.base + T.box(-40, -60, 32, 14, 0, 9) + T.post(-24, -53, 9, 134, 4) + T.box(-32, -60, 16, 16, 128, 13) + T.box(-29, -46, 10, 30, 131, 7)
+    + T.box(-76, -38, 104, 76, 0, 8) + T.dots([[-72, 34, 8], [24, 34, 8], [24, -34, 8]]) + T.box(-88, -14, 12, 28, 0, 7) + T.knob(-82, -7, 3.6, 7, 4) + T.knob(-82, 7, 3.6, 7, 4) + T.L(k.sideSeam(plan(-76, -38, 104, 76, 1.2), 4, P, 3), { tone: 'faint' }) + T.box(-72, -35, 96, 70, 8, 5) + T.box(-70, -33, 92, 66, 13, 8, { tone: 'hi' }) + T.L(k.sideSeam(plan(-70, -33, 92, 66, 1.2), 18, P, 3), { tone: 'lo' });
+  const lamp = T.box(CX - 20, -18, 40, 36, 124, 12, { tone: 'hi' }) + T.L(k.sideSeam(plan(CX - 20, -18, 40, 36, 1.2), 130, P, 3), { tone: 'faint' }) + T.box(CX - 14, -12, 28, 24, 136, 6) + T.L([-8, -4, 0, 4, 8].map(y => k.planOutline(plan(CX - 10, y - 0.8, 20, 1.6, 0.6), 142, P)).join(''), { tone: 'lo' }) + T.dots([[CX - 17, 15, 136], [CX + 17, 15, 136], [CX + 17, -15, 136], [CX - 17, -15, 136]]);
+  FIGS.resist = {
+    back: back, view: (s, r) => ({ a: s.alpha, t: s.thick, dose: s.dose, bottom: r.bottom, used: r.used }),
+    draw: v => {
+      const h = v.t * 0.9, top = Z + h, o = [], N = 16, k0 = 0.25 + 0.5 * v.dose / 100;
+      o.push(T.S(k.slabOf(plan(X0, -Y, X1 - X0, 2 * Y, 0.01), Z, h, P, 1), { tone: 'hi', lit: true }));
+      for (let i = 0; i < N; i++) { const z1 = top - h * i / N, z0 = top - h * (i + 1) / N, I = Math.exp(-v.a * v.t * (i + 0.5) / N / 1000); o.push(T.poly([[X0, Y, z0], [X1, Y, z0], [X1, Y, z1], [X0, Y, z1]], 'euv', k0 * I), T.poly([[X1, Y, z0], [X1, -Y, z0], [X1, -Y, z1], [X1, Y, z1]], 'euv', k0 * I * 0.8)); }
+      const n = Math.min(420, Math.round(v.used * 6)), b = v.bottom / 100;
+      o.push(`<g class="hits">${seeds.slice(0, n).map(([a, s, f]) => { const dz = -Math.log(1 - s * (1 - b)) / (v.a / 1000) * 0.9, z = clamp(top - dz, Z + 0.8, top - 0.8), c = T.at(f < 0.58 ? [X0 + 1 + a * (X1 - X0 - 2), Y, z] : [X1, -Y + 1 + a * (2 * Y - 2), z]); return `<circle cx="${c[0]}" cy="${c[1]}" r="1.1"/>`; }).join('')}</g>`);
+      o.push(T.poly([[X0, -Y, top], [X1, -Y, top], [X1, Y, top], [X0, Y, top]], 'euv', k0 * 0.6));
+      o.push(T.hull([[CX - 14, -12, 124], [CX + 14, -12, 124], [CX + 14, 12, 124], [CX - 14, 12, 124], [X0 + 6, -Y + 4, top], [X1 - 6, -Y + 4, top], [X1 - 6, Y - 4, top], [X0 + 6, Y - 4, top]], 'euv', k0 * 0.45), lamp);
+      o.push(T.gauge(62, -34, 92, 1 - b, 'euvbar', 4), T.gauge(92, -34, 92, b, 'euvbar2', 4), T.box(56, 8, 54, 20, 0, 4), T.knob(70, 18, 5, 4, 4), T.knob(94, 18, 5, 4, 4));
+      return o.join('');
+    },
+  };
+}
+
+/* 8. One dish shows the photons that set one edge. The tray shows twenty holes printed alike. */
+{
+  const T = bench([[-62, 0, 140], [110, -40, 40]], plan(-122, -64, 250, 130), 48), { P } = T, CX = -58;
+  const g = rnd(97), norm = () => { const a = Math.sqrt(-2 * Math.log(1 - g() * 0.9999)), b = 2 * Math.PI * g(); return a * Math.cos(b); };
+  const z = Array.from({ length: 20 }, () => clamp(norm(), -2.2, 2.2)), m = z.reduce((a, b) => a + b) / 20, sd = Math.sqrt(z.reduce((a, b) => a + (b - m) ** 2, 0) / 20), Zs = z.map(q => (q - m) / sd);
+  const seeds = Array.from({ length: 700 }, () => [Math.sqrt(g()), g() * 2 * Math.PI]), fall = Array.from({ length: 40 }, () => [Math.sqrt(g()), g() * 2 * Math.PI, g()]);
+  const back = T.base + T.box(CX - 14, -60, 28, 12, 0, 8) + T.post(CX, -54, 8, 112, 3.8) + T.box(CX - 7, -60, 14, 14, 104, 12)
+    + T.can(CX, 0, 51, 0, 5) + T.dots(Array.from({ length: 12 }, (_, i) => [CX + Math.cos(i * 30 * DEG) * 48.4, Math.sin(i * 30 * DEG) * 48.4, 5]), { size: 0.45 }) + T.box(CX - 60, -8, 11, 16, 0, 7) + T.knob(CX - 55, 0, 3.4, 7, 4) + T.can(CX, 0, 45, 5, 9, { tone: 'hi' }) + T.L(k.knurl(CX, 0, 45, 6, 10, 110, P) + k.sideArc(CX, 0, 45, 10, P, 60) + k.sideArc(CX, 0, 45, 6, P, 60), { tone: 'lo' }) + `<path class="inside" d="${k.ring(CX, 0, 40, 14, P, 72)}"/>` + T.L(k.ring(CX, 0, 40, 14, P, 72), { tone: 'hi' }) + (() => { const t = k.radialTicks(CX, 0, 44.5, 60, 5, 14, [2, 4.4], P); return T.L(t.minor, { tone: 'lo' }) + T.L(t.major, { tone: 'mid' }); })();
+  const lamp = T.box(CX - 4, -48, 8, 34, 108, 5) + T.can(CX, 0, 18, 104, 5) + T.can(CX, 0, 15, 109, 12, { tone: 'hi' }) + T.L(k.sideArc(CX, 0, 15, 113, P, 40) + k.sideArc(CX, 0, 15, 117, P, 40), { tone: 'faint' }) + T.can(CX, 0, 9, 121, 5) + T.dots([0, 1, 2, 3, 4, 5].map(i => [CX + Math.cos(i * 1.047) * 12, Math.sin(i * 1.047) * 12, 121]));
+  const tray = T.box(2, -58, 120, 100, 0, 6) + T.dog(6, -54, 6) + T.dog(118, -54, 6) + T.box(10, -50, 104, 84, 6, 8, { tone: 'hi' }) + T.L(k.sideSeam(plan(10, -50, 104, 84, 1.2), 10, P, 3), { tone: 'faint' }) + T.dog(6, 38, 6) + T.dog(118, 38, 6);
+  FIGS.noise = {
+    back: back, view: (s, r) => ({ edge: r.edge, size: r.size, dia: s.dia, dose: s.dose }),
+    draw: v => {
+      const n = Math.min(700, Math.round(v.edge)), o = [], c = 'hits';
+      o.push(`<g class="${c}">${seeds.slice(0, n).map(([r, a]) => { const q = T.at([CX + Math.cos(a) * r * 38.6, Math.sin(a) * r * 38.6, 14]); return `<circle cx="${q[0]}" cy="${q[1]}" r="1.25"/>`; }).join('')}</g>`);
+      o.push(T.hull([...Array.from({ length: 30 }, (_, i) => [CX + Math.cos(i * 12 * DEG) * 40, Math.sin(i * 12 * DEG) * 40, 14]), ...Array.from({ length: 20 }, (_, i) => [CX + Math.cos(i * 18 * DEG) * 14, Math.sin(i * 18 * DEG) * 14, 104])], 'euv', 0.1 + v.dose / 800));
+      o.push(`<g class="${c}">${fall.slice(0, Math.max(3, Math.round(Math.min(40, n / 12)))).map(([r, a, f]) => { const z = 20 + f * 80, R = 14 + (104 - z) / 90 * 24, q = T.at([CX + Math.cos(a) * r * R, Math.sin(a) * r * R, z]); return `<circle cx="${q[0]}" cy="${q[1]}" r="1.25"/>`; }).join('')}</g>`, lamp, tray);
+      const base = 4.4 + v.dia * 0.09;
+      for (let i = 0; i < 20; i++) { const x = 22 + (i % 5) * 20, y = -39 + Math.floor(i / 5) * 20.6, r = clamp(base * (1 + Zs[i] * v.size / 100), 0, 9.8); if (r > 0.3) o.push(`<path class="hole" d="${k.ring(x, y, r, 14, P, 32)}"/>`); o.push(T.L(k.ring(x, y, base, 14, P, 32), { tone: 'lit' })); }
+      return o.join('');
+    },
+  };
+}
+
+/* 9. The wafer steps and scans under a fixed slit of light. Printed wafers fill the rack. */
+{
+  const T = bench([[0, -66, 104], [-118, -50, 92], [118, -50, 96]], plan(-142, -78, 284, 156), 50), { P } = T, WZ = 20, RW = 31, FW = 5.2;
+  const list = fl => { const a = []; const nx = Math.ceil(RW / fl), ny = Math.ceil(RW / FW); for (let j = -ny; j <= ny; j++) { const row = []; for (let i = -nx; i <= nx; i++) { const x = i * fl, y = j * FW; if (Math.hypot(Math.abs(x) + fl / 2, Math.abs(y) + FW / 2) <= RW + 0.6) row.push([x, y]); } a.push(...(j % 2 ? row.reverse() : row)); } return a; };
+  const FULL = list(6.6), HALF = list(3.3);
+  const rack = n => { let q = T.box(-136, -66, 44, 44, 0, 5) + T.dots([[-133, -25, 5], [-95, -25, 5], [-95, -63, 5]]) + T.post(-131, -61, 5, 78, 1.8) + T.post(-97, -61, 5, 78, 1.8); for (let i = 0; i < Math.floor(n); i++) q += T.S(k.cylinder(-114, -44, 17, 9 + i * 3.6, 1.3, P, 40), { tone: 'hi' }); return q + T.post(-131, -27, 5, 78, 1.8) + T.post(-97, -27, 5, 78, 1.8) + T.box(-136, -66, 44, 44, 85, 4) + T.L(k.planOutline(plan(-131, -61, 34, 34, 3), 89, P), { tone: 'faint' }); };
+  const back = T.base + [-22, 16].map(y => T.box(-80, y, 160, 6, 0, 4, {}, 0.8) + T.dots([[-74, y + 3, 4], [74, y + 3, 4], [0, y + 3, 4]], { size: 0.4 })).join('') + [-84, 80].map(x => T.box(x, -26, 5, 52, 0, 8)).join('');
+  const gantryB = T.box(-9, -72, 18, 12, 0, 6) + T.post(0, -66, 6, 72, 3.4);
+  const gantryF = T.box(-9, 60, 18, 12, 0, 6) + T.dots([[-6, 69, 6], [6, 69, 6]]) + T.post(0, 66, 6, 72, 3.4) + T.box(-6, -72, 12, 144, 80, 8, { tone: 'hi' }) + T.L(k.sideSeam(plan(-6, -72, 12, 144, 1.2), 84, P, 3), { tone: 'faint' }) + T.dots([-66, -40, -20, 20, 40, 66].map(y => [0, y, 88])) + T.box(-10, -13, 20, 26, 78, 16, { tone: 'hi' }) + T.can(0, 0, 7, 94, 5) + T.L(k.ring(0, 0, 4.4, 99, P, 24), { tone: 'lo' });
+  FIGS.scanner = {
+    back: back, moving: true,
+    view: (s, r) => ({ speed: r.speed, wph: r.wph, at: r.atWafer, half: s.tool === 'half' ? 1 : 0 }),
+    // clock: seconds of scanning shown, already scaled by the wafer speed
+    draw: (v, clock = 0) => {
+      const L = v.half > 0.5 ? HALF : FULL, fl = v.half > 0.5 ? 3.3 : 6.6, per = 1.35, i = Math.floor(clock / per) % L.length, f = Math.min(1, clock / per % 1 * 1.35), n = L[(i + 1) % L.length], c = L[i], dir = i % 2 ? -1 : 1;
+      const mv = clamp((clock / per % 1 - 0.74) / 0.26, 0, 1), e = mv * mv * (3 - 2 * mv);
+      const px = q => q[0], ox = -(px(c) + (px(n) - px(c)) * e) + dir * (f - 0.5) * fl * (1 - 2 * e), oy = -(c[1] + (n[1] - c[1]) * e), o = [rack(v.wph / 10), T.gauge(104, -56, 78, clamp(v.at / 3.5, 0, 1), 'euvbar', 4), gantryB];
+      o.push(T.box(ox - 44, -28, 88, 56, 4, 5), T.dots([[ox - 40, 24, 9], [ox + 40, 24, 9], [ox + 40, -24, 9]]), T.box(ox - 38, oy - 36, 76, 72, 9, 6), T.dots([[ox - 34, oy + 32, 15], [ox + 34, oy + 32, 15], [ox + 34, oy - 32, 15]]), T.can(ox, oy, 34, 15, 3), T.can(ox, oy, RW + 1.4, 18, WZ - 18, { tone: 'hi' }));
+      let done = '', todo = ''; L.forEach((q, j) => { const x = ox + q[0], y = oy + q[1], d = k.pathOf([[x - fl / 2, y - FW / 2, WZ], [x + fl / 2, y - FW / 2, WZ], [x + fl / 2, y + FW / 2, WZ], [x - fl / 2, y + FW / 2, WZ]].map(p => k.iso(p, P)), true); if (j < i) done += d; todo += d; });
+      o.push(`<path class="done" d="${done}"/>`, T.L(todo, { tone: 'lo' }));
+      o.push(T.poly([[0, -FW / 2, WZ], [0, FW / 2, WZ], [0, 9, 78], [0, -9, 78]], 'euv', mv > 0 ? 0.12 : 0.3 + 0.5 * clamp(v.at / 3, 0, 1)), T.ray([0, -FW / 2, WZ], [0, FW / 2, WZ], 'slit', mv > 0 ? 0.2 : 1), gantryF);
+      return o.join('');
+    },
+  };
+}
+
+const SIZE = [W, HT];
+const frameSvg = (body, label) => k.figureSvg({ width: W, height: HT, label, body: `<defs><radialGradient id="glow"><stop offset="0" stop-color="#8a5cf0" stop-opacity=".95"/><stop offset=".45" stop-color="#8a5cf0" stop-opacity=".45"/><stop offset="1" stop-color="#8a5cf0" stop-opacity="0"/></radialGradient></defs><g>${body}</g><g data-live></g>` });
+const plate = k.plateHtml;
+
+// Controls (min, max, step, start), result order, plots and limits. Words live in text.mjs.
+
+const sl = (min, max, step, start, dp = 0) => ({ min, max, step, start, dp });
+const sw = (opts, start) => ({ opts, start });
+const ORDER = ['source', 'mirror', 'train', 'cones', 'shadow', 'image', 'resist', 'noise', 'scanner'];
+const PROBLEMS = {
+  source: { run: M.source, controls: { laser: sl(5, 40, 1, 12), ce: sl(0.5, 6, 0.1, 2.5, 1), overhead: sl(0, 50, 1, 30), share: sl(10, 35, 0.1, 23.8, 1), rate: sl(40, 100, 5, 50) },
+    dp: { plasma: 0, usable: 0, atIF: 0, notEUV: 1, pulse: 2, gap: 2 }, plot: ['laser', 'atIF'] },
+  mirror: { run: M.mirror, controls: { wave: sl(12.5, 14.5, 0.01, 13.5, 2), aoi: sl(0, 25, 0.5, 0, 1), pairs: sl(5, 60, 1, 50), period: sl(6.5, 7.4, 0.01, 6.91, 2), rough: sl(0, 1, 0.05, 0, 2) },
+    dp: { real: 1, ideal: 1, lost: 1, peakAt: 2, depth: 0 }, plot: ['wave', 'real', 100],
+    y: s => M.reflect(s.wave, s.aoi, s.pairs, s.period, M.GAMMA) * (1 - M.scatter(s.rough, s.wave)) * 100 },
+  train: { run: M.train, controls: { power: sl(50, 500, 10, 250), count: sl(2, 14, 1, 11), refl: sl(50, 75, 1, 60), pellicle: sw([false, true], false) },
+    dp: { total: 2, wafer: 2, lost: 0, first: 0, seconds: 1 }, plot: ['refl', 'wafer'], extra: { optics: ['%', 2] } },
+  cones: { run: M.cones, controls: { na: sl(0.2, 0.6, 0.01, 0.33, 2), chief: sl(4, 10, 0.005, 6, 2), magy: sl(4, 8, 0.5, 4, 1), magx: sw([4, 8], 4) },
+    dp: { half: 2, gap: 2, high: 1, maxNA: 2, fieldY: 1, fieldX: 1, fields: 1 }, plot: ['na', 'gap'], extra: { naMask: ['', 4] },
+    limits: r => [r.touch && 'touch', r.high > 11 && 'steep'] },
+  shadow: { run: M.shadow, controls: { height: sl(20, 200, 5, 100), angle: sl(0, 15, 0.5, 6, 1), cd: sl(8, 60, 1, 30), mag: sw([4, 8], 4) },
+    dp: { atMask: 1, bias: 1, line: 1, space: 1, share: 0 }, plot: ['height', 'line'], limits: r => [r.closed && 'closed'] },
+  image: { run: M.image, controls: { na: sl(0.2, 0.7, 0.01, 0.33, 2), k1: sl(0.2, 0.8, 0.01, 0.32, 2), wobble: sl(10, 200, 5, 110), wave: sw([13.5, 193], 13.5) },
+    dp: { cd: 1, pitch: 1, dof: 0, spare: 0 }, plot: ['na', 'dof'], limits: r => [!r.formed && 'formed', !r.fits && 'focus'] },
+  resist: { run: M.resist, controls: { alpha: sl(1, 40, 1, 20), thick: sl(10, 100, 1, 20), dose: sl(10, 100, 1, 60) },
+    dp: { absorbed: 1, bottom: 1, inc: 1, used: 1 }, plot: ['thick', 'absorbed', 100], extra: { at: ['', 2] } },
+  noise: { run: M.noise, controls: { dia: sl(8, 40, 1, 10), dose: sl(10, 100, 1, 20), absorb: sl(5, 60, 1, 30), nils: sl(1, 4, 0.1, 2, 1), wave: sw([13.5, 193], 13.5) },
+    dp: { energy: 1, arrive: 0, edge: 0, sigma: 1, size: 1 }, plot: ['dose', 'size'], extra: { taken: ['', 0] },
+    limits: (r, s) => [r.edge < 50 && 'few', s.wave === 193 && 'arf'] },
+  scanner: { run: M.scanner, controls: { power: sl(50, 600, 5, 250), dose: sl(10, 100, 1, 20), over: sl(5, 30, 0.1, 11.7, 1), tool: sw(['full', 'half'], 'full'), pellicle: sw([false, true], false) },
+    dp: { wph: 0, speed: 0, scan: 1, total: 1, scanShare: 0, atWafer: 2 }, plot: ['power', 'wph'], extra: { want: ['mm/s', 0] }, limits: r => [r.capped && 'capped'] },
+};
+const start = id => Object.fromEntries(Object.entries(PROBLEMS[id].controls).map(([k, c]) => [k, c.start]));
+const run = (id, s) => PROBLEMS[id].run(s);
+
+
+
+
+
+const T = TEXT.en, U = T.ui, H = T.h;
+document.documentElement.lang = T.lang;
+const $ = (s, r = document) => r.querySelector(s);
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+const num = (v, dp) => { const f = Math.abs(v) < 0.5 * 10 ** -dp ? 0 : v; return f.toLocaleString('en', { minimumFractionDigits: dp, maximumFractionDigits: dp }).replace('-', '−'); };
+const unit = (s, u) => u ? s + (/^[%°×]/.test(u) ? '' : '\u00a0') + u : s;
+const plain = s => s.replace(/<[^>]+>/g, '');
+const low = s => /^(EUV|NILS|NA)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+
+$('#top').innerHTML = `<h1>${T.title}</h1><p class="lead">${T.intro}</p>`;
+$('#why').innerHTML = `<div><h2>${T.whyH}</h2><p>${T.why}</p></div><p class="note">${T.about}</p>`;
+$('#nav').setAttribute('aria-label', U.nav || T.nav);
+$('#nav').innerHTML = `<ol>${ORDER.map(id => `<li><a href="#${id}">${T.problems[id].nav}</a></li>`).join('')}</ol>`;
+$('#skip').textContent = T.skip;
+
+for (const id of ORDER) build(id);
+$('#end').innerHTML = `<div><h2>${H.recap}</h2><ul>${T.recap.map(r => `<li>${r}</li>`).join('')}</ul></div><div><h2>${H.left}</h2><p>${T.notCovered}</p></div>`;
+$('#foot').textContent = T.foot;
+
+function quiz(q, name) {
+  return `<fieldset class="quiz"><legend>${q.q}</legend>${q.o.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="false">${o}</button>`).join('')}<p class="answer" role="status" data-q="${name}"></p></fieldset>`;
+}
+function build(id) {
+  const t = T.problems[id], p = PROBLEMS[id], el = document.createElement('section');
+  el.id = id; el.className = 'prob';
+  const next = ORDER[ORDER.indexOf(id) + 1];
+  const ctl = Object.entries(p.controls).map(([k, c]) => {
+    const [sym, name, u] = t.controls[k];
+    if (c.opts) return `<div class="ctl sw" role="group" aria-label="${name}"><span class="lab">${sym ? `<i>${sym}</i> ` : ''}${name}</span><span class="seg">${c.opts.map(o => `<button type="button" data-k="${k}" data-v="${o}">${T.options[o]}</button>`).join('')}</span></div>`;
+    return `<div class="ctl"><label for="${id}-${k}"><i>${sym}</i> ${name}</label><output id="${id}-${k}-o"></output><input type="range" id="${id}-${k}" data-k="${k}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`;
+  }).join('');
+  el.innerHTML = `<header><h2>${t.title}</h2><p class="ref">${t.ref}</p></header>
+  <div class="two"><div><h3>${H.problem}</h3><p>${t.problem}</p></div><div><h3>${H.predict}</h3>${quiz(t.predict, 'p')}</div></div>
+  <div class="bench"><div class="stage"><div class="fig" id="${id}-fig"></div><figure class="plot"><figcaption>${t.plot}</figcaption><p class="legend"><span class="k now"></span>${U.legendNow}<span class="k was"></span>${U.legendStart}</p><div class="chart"></div><p class="tip" aria-hidden="true"></p><details><summary>${U.table}</summary><div class="tbl"></div></details></figure></div>
+  <div class="panel">${ctl}<p class="effect" role="status">${U.idle}</p><div class="limits" role="status"></div><table><thead><tr><th scope="col">${U.result}</th><th scope="col">${U.now}</th><th scope="col">${U.start}</th></tr></thead><tbody></tbody></table><button type="button" class="reset">${U.reset}</button></div></div>
+  <div class="two"><div class="theory"><h3>${t.theoryH}</h3><p>${t.theory[0]}</p><p class="eq">${t.eq}</p><p>${t.theory[1]}</p><p>${t.theory[2] || ''}</p>${t.eq2 ? `<p class="eq">${t.eq2}</p>` : ''}<dl>${t.sym.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>
+  <div><h3>${H.work}</h3><p class="ref">${H.live}</p><ol class="steps"></ol><p class="note"><b>${H.book}</b> ${t.book}</p></div></div>
+  <div class="two last"><div><h3>${H.check}</h3>${quiz(t.check, 'c')}</div>${next ? `<p class="next">${H.next}<a href="#${next}">${T.problems[next].title}</a></p>` : ''}</div>`;
+  $('#problems').append(el);
+
+  const s0 = start(id), r0 = run(id, s0);
+  let s = { ...s0 };
+  el.querySelectorAll('.quiz').forEach((f, i) => {
+    const q = i ? t.check : t.predict, a = $('.answer', f);
+    f.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      f.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', x === b); x.className = x === b ? (+b.dataset.i === q.a ? 'ok' : 'no') : ''; });
+      a.textContent = `${+b.dataset.i === q.a ? U.right : U.wrong} ${q.why}`;
+    });
+  });
+  const yOf = p.y || (q => run(id, q)[p.plot[1]]);     // p.y is a quick path for slow models
+  const val = (k, v) => p.controls[k].opts ? T.options[v] : unit(num(v, p.controls[k].dp), t.controls[k][2]);
+  const out = (k, r) => {
+    const [u, dp] = t.outs[k] ? [t.outs[k][1], p.dp[k]] : p.extra[k];
+    if (k === 'space' && r.closed) return '0 nm';
+    return unit(num(r[k], dp), u);
+  };
+  const change = (k, v) => {
+    const old = s; s = { ...s, [k]: v };
+    paint();
+    const a = run(id, old), b = run(id, s);
+    if (old[k] === v) return;
+    const moves = [], still = [];
+    for (const o of Object.keys(p.dp)) {
+      const x = out(o, a), y = out(o, b), n = low(t.outs[o][0]);
+      if (x === y) still.push(n); else moves.push(`${n} ${b[o] > a[o] ? '↑' : '↓'}`);
+    }
+    const c = p.controls[k], name = t.controls[k][1];
+    const head = c.opts ? `${name}: ${T.options[v]}. ` : `${name} ${v > old[k] ? '↑' : '↓'} `;
+    $('.effect', el).textContent = head + (moves.length ? (c.opts ? '' : '→ ') + moves.join(', ') + '. ' : U.nothing + ' ') + (still.length ? U.same + still.join(', ') + '.' : '');
+  };
+  el.addEventListener('input', e => { if (e.target.dataset.k) change(e.target.dataset.k, +e.target.value); });
+  $('.panel', el).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.className === 'reset') { s = { ...s0 }; paint(); $('.effect', el).textContent = U.back; return; }
+    const o = p.controls[b.dataset.k].opts.find(x => String(x) === b.dataset.v); change(b.dataset.k, o);
+  });
+  const fig = $('.fig', el), F = FIGS[id], still = matchMedia('(prefers-reduced-motion: reduce)');
+  fig.innerHTML = `<figure class="iso" data-theme="light"><div class="card"><p class="fighead"><span>${U.fig} ${ORDER.indexOf(id) + 1}</span><span>${t.fig.title}</span></p>${frameSvg(F.back, t.fig.title + '. ' + t.fig.caption)}<p class="figread"></p></div><figcaption><p class="keys">${t.fig.keys.map(([c, n]) => `<span><i class="sw-${c}"></i>${n}</span>`).join('')}</p><p>${t.fig.caption}</p>${F.moving ? `<button type="button" class="play">${U.pause}</button>` : ''}</figcaption></figure>`;
+  const live = $('[data-live]', fig);
+  let shown = null, goal = null, frame = 0, last = 0, clock = 0.5, seen = false, playing = !still.matches;
+  const render = () => { live.innerHTML = F.draw(shown, clock); };
+  // Parts ease to the new values, so the eye can follow what moved. The stage also keeps scanning.
+  const tick = now => {
+    const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60; last = now;
+    let busy = false;
+    for (const q in goal) { const gap = goal[q] - shown[q]; if (Math.abs(gap) > Math.abs(goal[q]) * 0.002 + 1e-4 && !still.matches) { shown[q] += gap * (1 - Math.exp(-dt / 0.09)); busy = true; } else shown[q] = goal[q]; }
+    if (F.moving && playing) { clock += dt * shown.speed / 183; busy = true; }
+    render();
+    frame = busy && seen ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { if (!frame && seen) { last = 0; frame = requestAnimationFrame(tick); } };
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; go(); }, { rootMargin: '120px 0px' }).observe(fig);
+  const play = $('.play', fig);
+  if (play) { play.textContent = playing ? U.pause : U.play; play.onclick = () => { playing = !playing; play.textContent = playing ? U.pause : U.play; go(); }; }
+
+  function paint() {
+    const r = run(id, s), v = {};
+    for (const k in p.controls) {
+      const c = p.controls[k];
+      v[k] = c.opts ? String(s[k]) : num(s[k], c.dp);
+      if (c.opts) el.querySelectorAll(`[data-k="${k}"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(s[k])));
+      else { const i = $(`#${id}-${k}`, el); i.value = s[k]; i.style.setProperty('--p', (s[k] - c.min) / (c.max - c.min) * 100 + '%'); i.setAttribute('aria-valuetext', val(k, s[k])); $(`#${id}-${k}-o`, el).textContent = val(k, s[k]); }
+    }
+    for (const k of [...Object.keys(p.dp), ...Object.keys(p.extra || {})]) v[k] = `<b>${out(k, r)}</b>`;
+    v.wavev = String(s.wave); v.fieldsn = Math.round(s.tool === 'half' ? 2 * FIELDS : FIELDS);
+    $('.steps', el).innerHTML = t.steps.map(x => `<li>${fill(x, v)}</li>`).join('');
+    $('.panel tbody', el).innerHTML = Object.keys(p.dp).map(k => { const a = out(k, r), b = out(k, r0); return `<tr class="${a === b ? '' : 'moved'}"><th scope="row">${t.outs[k][0]}</th><td>${a}</td><td>${b}</td></tr>`; }).join('');
+    $('.limits', el).innerHTML = p.limits ? p.limits(r, s).filter(Boolean).map(k => `<p>${t.limits[k]}</p>`).join('') : '';
+    goal = F.view(s, r); if (!shown) { shown = { ...goal }; render(); } go();
+    $('.figread', fig).textContent = `${t.outs[p.plot[1]][0]}: ${out(p.plot[1], r)}`;
+    plot();
+  }
+  function plot() {
+    const [xk, yk, cap] = p.plot, c = p.controls[xk], n = xk === 'wave' ? 160 : 80;
+    const curve = st => Array.from({ length: n + 1 }, (_, i) => { const x = c.min + (c.max - c.min) * i / n; return [x, yOf({ ...st, [xk]: x })]; });
+    const now = curve(s), was = curve(s0), y = run(id, s)[yk];
+    const all = [...now, ...was].map(q => q[1]), ys = nice(Math.min(0, ...all), cap || Math.max(...all));
+    const W = Math.max(280, $('.chart', el).clientWidth || 560), Ht = 260, L = 54, R = 14, Tp = 12, B = 46;
+    const X = x => L + (x - c.min) / (c.max - c.min) * (W - L - R), Y = q => Ht - B - (q - ys.lo) / (ys.hi - ys.lo) * (Ht - B - Tp);
+    const path = a => a.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('');
+    const yt = []; for (let q = ys.lo; q <= ys.hi + ys.st / 9; q += ys.st) yt.push(q);
+    const dpY = Math.max(0, -Math.floor(Math.log10(ys.st) + 1e-9)), xt = nice(c.min, c.max), xs = [];
+    for (let q = xt.lo; q <= c.max + xt.st / 9; q += xt.st) if (q >= c.min - xt.st / 9) xs.push(q);
+    const xl = `${plain(t.controls[xk][1])}${t.controls[xk][2] ? ', ' + t.controls[xk][2] : ''}`, yl = `${t.outs[yk][0]}${t.outs[yk][1] ? ', ' + t.outs[yk][1] : ''}`;
+    const dx = [0, 1, 2, 3].find(d => Math.abs(xt.st * 10 ** d - Math.round(xt.st * 10 ** d)) < 1e-6);
+    $('.chart', el).innerHTML = `<p class="yl">${yl}</p><svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${t.plot}. ${val(xk, s[xk])}: ${out(yk, run(id, s))}">
+    ${yt.map(q => `<line class="${Math.abs(q) < 1e-9 ? 'base' : 'grid'}" x1="${L}" x2="${W - R}" y1="${Y(q)}" y2="${Y(q)}"/><text x="${L - 8}" y="${Y(q) + 4}" text-anchor="end">${num(q, dpY)}</text>`).join('')}
+    ${xs.map(x => `<text x="${X(x)}" y="${Ht - B + 18}" text-anchor="middle">${num(x, dx)}</text>`).join('')}
+    <text x="${(L + W - R) / 2}" y="${Ht - 4}" text-anchor="middle">${xl}</text>
+    <path class="was" d="${path(was)}"/><path class="now" d="${path(now)}"/><line class="cross" y1="${Tp}" y2="${Ht - B}" x1="-9" x2="-9"/><circle class="dot" cx="${X(s[xk])}" cy="${Y(y)}" r="6"/></svg>`;
+    const svg = $('.chart svg', el), tip = $('.tip', el), cross = $('.cross', el);
+    tip.textContent = '';
+    svg.onpointermove = e => { const b = svg.getBoundingClientRect(), x = Math.min(c.max, Math.max(c.min, c.min + ((e.clientX - b.left) / b.width * W - L) / (W - L - R) * (c.max - c.min)));
+      const f = st => out(yk, { [yk]: yOf({ ...st, [xk]: x }) }); cross.setAttribute('x1', X(x)); cross.setAttribute('x2', X(x)); tip.textContent = `${val(xk, x)}: ${f(s)} (${low(U.legendStart)}: ${f(s0)})`; };
+    svg.onpointerleave = () => { tip.textContent = ''; cross.setAttribute('x1', -9); cross.setAttribute('x2', -9); };
+    $('.tbl', el).innerHTML = `<table><thead><tr><th scope="col">${xl}</th><th scope="col">${U.now}</th><th scope="col">${U.start}</th></tr></thead><tbody>${Array.from({ length: 9 }, (_, i) => c.min + (c.max - c.min) * i / 8).map(x => `<tr><th scope="row">${num(x, Math.max(1, c.dp))}</th><td>${out(yk, { [yk]: yOf({ ...s, [xk]: x }) })}</td><td>${out(yk, { [yk]: yOf({ ...s0, [xk]: x }) })}</td></tr>`).join('')}</tbody></table>`;
+  }
+  paint();
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; plot(); } });
+}
+function nice(lo, hi) {
+  if (hi - lo < 1e-9) hi = lo + 1;
+  const raw = (hi - lo) / 4, m = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].find(k => k * m >= raw * 0.999) * m;
+  return { lo: Math.floor(lo / st + 1e-9) * st, hi: Math.ceil(hi / st - 1e-9) * st, st };
+}
+
+})();</script>
+</body>
+</html>
